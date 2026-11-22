@@ -165,13 +165,13 @@ export function calculateLocalStorageUsage(): {
     console.error('Lỗi tính dung lượng localStorage', e);
   }
 
-  // Count bills from vvf_orders
+  // Count bills from vv_anvat_orders
   let billImagesCount = 0;
   let archivedBillsCount = 0;
   let billImagesSizeBytes = 0;
 
   try {
-    const rawOrders = localStorage.getItem('vvf_orders');
+    const rawOrders = localStorage.getItem('vv_anvat_orders');
     if (rawOrders) {
       const parsedOrders: Order[] = JSON.parse(rawOrders);
       parsedOrders.forEach((o) => {

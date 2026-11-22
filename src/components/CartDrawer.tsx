@@ -829,7 +829,7 @@ export const CartDrawer: React.FC = () => {
     // Remove only the purchased items from cart (Shopee style)
     selectedCartItems.forEach((item) => removeFromCart(item.product.id));
 
-    showToast('Gửi đơn hoa thành công! Tiệm đang kiểm tra kho hoa và sẽ duyệt đơn cho bạn.', 'success');
+    showToast('Gửi đơn món thành công! Quán đang chuẩn bị và sẽ giao nóng hổi cho bạn.', 'success');
   };
 
   const handleBillFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -1529,9 +1529,9 @@ export const CartDrawer: React.FC = () => {
                     <div className="col-span-2 text-[11px] text-amber-900 bg-amber-50/95 border border-amber-300/80 rounded-xl p-2.5 flex items-start gap-2 shadow-2xs">
                       <Clock className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                       <div className="space-y-0.5 leading-relaxed">
-                        <span className="font-bold text-amber-950 block">⚠️ Lưu ý thời gian chuẩn bị hoa tươi:</span>
+                        <span className="font-bold text-amber-950 block">⚠️ Lưu ý thời gian chuẩn bị món ăn:</span>
                         <span>
-                          Đơn hàng có mẫu hoa <strong>"Chờ Cắm"</strong> cần tối thiểu <strong>90 phút</strong> để florist tuyển chọn hoa tươi mới và cắm hoa tỉ mỉ. Quý khách vui lòng chọn khung giờ hẹn sau ít nhất 90 phút để đảm bảo hoa tươi đẹp nhất nhé!
+                          Đơn hàng có món <strong>"Nấu Nóng"</strong> cần khoảng <strong>15 phút</strong> để bếp chế biến tươi ngon. Món ăn sẽ được đóng hộp giữ nhiệt và giao nóng hổi tới bạn!
                         </span>
                       </div>
                     </div>
@@ -1540,11 +1540,11 @@ export const CartDrawer: React.FC = () => {
 
                 <div>
                   <label className="text-[10px] text-slate-500 mb-0.5 block">
-                    Nội dung in thiệp / Ruy băng chúc mừng (Miễn phí)
+                    Ghi chú cho bếp / Khẩu vị riêng (Miễn phí)
                   </label>
                   <input
                     type="text"
-                    placeholder="VD: Chúc mừng sinh nhật chị yêu / Chúc mừng khai trương hồng phát..."
+                    placeholder="VD: Lấy nhiều kim chi, ít đá, không hành, giao nhanh giúp mình..."
                     value={generalCardMessage}
                     onChange={(e) => setGeneralCardMessage(e.target.value)}
                     className="glass-input w-full text-xs py-1.5 px-2 rounded-lg"
@@ -1654,7 +1654,7 @@ export const CartDrawer: React.FC = () => {
                   type="submit"
                   className="btn-primary flex-1 py-2.5 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 shadow-md shadow-emerald-600/20"
                 >
-                  <span>Gửi đơn hoa tới tiệm kiểm tra &amp; duyệt</span>
+                  <span>Gửi đơn món tới quán xác nhận</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -1664,13 +1664,13 @@ export const CartDrawer: React.FC = () => {
           {/* STEP 3: SUCCESS & BOUTIQUE PROCESS */}
           {step === 'success' && createdOrder && (
             <div className="space-y-3.5 text-center">
-              <div className="w-12 h-12 rounded-full bg-emerald-100 mx-auto flex items-center justify-center text-emerald-600">
+              <div className="w-12 h-12 rounded-full bg-orange-100 mx-auto flex items-center justify-center text-orange-600">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-extrabold text-slate-900 text-sm">Đã Gửi Đơn Hoa Tới Tiệm!</h4>
+                <h4 className="font-extrabold text-slate-900 text-sm">Đã Gửi Đơn Món Tới Quán!</h4>
                 <p className="text-[11px] text-slate-500 mt-0.5">
-                  Mã đơn hàng: <strong className="text-emerald-700 font-mono text-xs">#{createdOrder.id}</strong>
+                  Mã đơn hàng: <strong className="text-orange-600 font-mono text-xs">#{createdOrder.id}</strong>
                 </p>
               </div>
 
@@ -1678,20 +1678,20 @@ export const CartDrawer: React.FC = () => {
               <div className="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-left space-y-2">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-amber-900">
                   <Clock className="w-4 h-4 text-amber-600 shrink-0" />
-                  <span>Quy trình phục vụ chuẩn V&amp;V Florielle:</span>
+                  <span>Quy trình phục vụ Quán Ăn Vặt VV:</span>
                 </div>
                 <div className="space-y-1.5 text-[11px] text-amber-950 font-medium">
                   <div className="flex items-start gap-2">
                     <span className="w-4 h-4 rounded-full bg-amber-200 text-amber-900 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">1</span>
-                    <div><strong>Tiệm kiểm tra kho hoa &amp; lịch cắm:</strong> Florist đang xác nhận hoa trong kho và chuẩn bị phụ kiện (ước tính 3-5 phút).</div>
+                    <div><strong>Quán xác nhận món &amp; lên đơn:</strong> Bếp xác nhận đơn và chuẩn bị nguyên liệu tươi nóng (ước tính 1-2 phút).</div>
                   </div>
                   <div className="flex items-start gap-2">
                     <span className="w-4 h-4 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">2</span>
-                    <div><strong>Tiệm duyệt đơn &amp; Báo cọc:</strong> Sau khi tiệm duyệt nhận đơn, hệ thống sẽ gửi thông báo để bạn quét mã VietQR cọc 50%.</div>
+                    <div><strong>Xác nhận cọc &amp; Chuẩn bị món:</strong> Sau khi xác nhận cọc qua VietQR tự động, bếp tiến hành nấu nóng ngay.</div>
                   </div>
                   <div className="flex items-start gap-2">
                     <span className="w-4 h-4 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">3</span>
-                    <div><strong>Cắm hoa &amp; Giao tận tay:</strong> Nhận cọc xong, florist tiến hành cắm hoa và shipper giao nhanh chóng.</div>
+                    <div><strong>Đóng gói &amp; Giao hỏa tốc:</strong> Đóng hộp giữ nhiệt cẩn thận, shipper giao nhanh 20-35 phút tới tận bàn.</div>
                   </div>
                 </div>
 

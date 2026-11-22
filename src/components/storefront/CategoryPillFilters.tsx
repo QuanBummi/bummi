@@ -8,8 +8,8 @@ interface CategoryPillFiltersProps {
   setSelectedCategory: (id: CategoryId) => void;
   searchQuery: string;
   setSearchQuery: (q: string) => void;
-  priceFilter: 'all' | 'under-500' | '500-1000' | 'over-1000';
-  setPriceFilter: (p: 'all' | 'under-500' | '500-1000' | 'over-1000') => void;
+  priceFilter: 'all' | 'under-50' | '50-100' | 'over-100';
+  setPriceFilter: (p: 'all' | 'under-50' | '50-100' | 'over-100') => void;
   sortOption: 'popular' | 'price-asc' | 'price-desc' | 'newest';
   setSortOption: (s: 'popular' | 'price-asc' | 'price-desc' | 'newest') => void;
   currentCategoryName: string;
@@ -36,10 +36,10 @@ export const CategoryPillFilters: React.FC<CategoryPillFiltersProps> = ({
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pb-2">
         <div className="flex items-center gap-2">
           <h3 className="text-base sm:text-lg font-bold text-slate-900">
-            {selectedCategory === 'all' ? 'Tất Cả Mẫu Hoa' : currentCategoryName}
+            {selectedCategory === 'all' ? 'Tất Cả Món Ăn & Đồ Uống' : currentCategoryName}
           </h3>
           <span className="text-xs text-slate-400">
-            ({displayedCount} mẫu hiển thị{totalFilteredCount > 8 ? ` / ${totalFilteredCount} mẫu` : ''})
+            ({displayedCount} món hiển thị{totalFilteredCount > 8 ? ` / ${totalFilteredCount} món` : ''})
           </span>
         </div>
 
@@ -63,7 +63,7 @@ export const CategoryPillFilters: React.FC<CategoryPillFiltersProps> = ({
               : 'bg-white/95 text-slate-700 border border-slate-200/90 hover:bg-slate-50 hover:text-slate-900 hover:border-slate-300 shadow-2xs'
           }`}
         >
-          🌿 Tất Cả Mẫu Hoa
+          🍜 Tất Cả Món Ngon
         </button>
         {categories
           .filter((c) => c.id !== 'all')
@@ -101,34 +101,34 @@ export const CategoryPillFilters: React.FC<CategoryPillFiltersProps> = ({
             Tất cả
           </button>
           <button
-            onClick={() => setPriceFilter('under-500')}
+            onClick={() => setPriceFilter('under-50')}
             className={`px-3 py-1 rounded-xl transition-all text-xs cursor-pointer ${
-              priceFilter === 'under-500'
+              priceFilter === 'under-50'
                 ? 'glass-btn-emerald-jewel font-semibold'
                 : 'glass-btn-base text-slate-600'
             }`}
           >
-            Dưới 500k
+            Dưới 50k
           </button>
           <button
-            onClick={() => setPriceFilter('500-1000')}
+            onClick={() => setPriceFilter('50-100')}
             className={`px-3 py-1 rounded-xl transition-all text-xs cursor-pointer ${
-              priceFilter === '500-1000'
+              priceFilter === '50-100'
                 ? 'glass-btn-emerald-jewel font-semibold'
                 : 'glass-btn-base text-slate-600'
             }`}
           >
-            500k - 1 triệu
+            50k - 100k
           </button>
           <button
-            onClick={() => setPriceFilter('over-1000')}
+            onClick={() => setPriceFilter('over-100')}
             className={`px-3 py-1 rounded-xl transition-all text-xs cursor-pointer ${
-              priceFilter === 'over-1000'
+              priceFilter === 'over-100'
                 ? 'glass-btn-emerald-jewel font-semibold'
                 : 'glass-btn-base text-slate-600'
             }`}
           >
-            Trên 1 triệu
+            Trên 100k
           </button>
         </div>
 

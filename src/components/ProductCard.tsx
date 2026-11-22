@@ -30,7 +30,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     }
 
     // openDrawer = false: chỉ thêm giỏ, thông báo toast góc phải tự tắt sau 2s, không mở drawer
-    addToCart(product, 1, 'Đỏ Ruby', 'Chúc mừng hạnh phúc!', false);
+    addToCart(product, 1, 'Cay Vừa (Cấp 2)', 'Giao nóng giòn!', false);
   };
 
   const handleBuyNow = (e: React.MouseEvent) => {
@@ -46,7 +46,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     }
 
     // openDrawer = true: thêm giỏ và mở thẳng drawer điền thông tin đặt hàng
-    addToCart(product, 1, 'Đỏ Ruby', 'Chúc mừng hạnh phúc!', true);
+    addToCart(product, 1, 'Cay Vừa (Cấp 2)', 'Giao nóng giòn!', true);
   };
 
   return (
@@ -79,10 +79,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
                 <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600 animate-pulse" />
               </div>
               <span className="text-[10.5px] sm:text-[11.5px] font-bold text-slate-700 tracking-wide">
-                V&V Florielle Studio
+                Quán Ăn Vặt VV
               </span>
-              <span className="text-[8.5px] sm:text-[9.5px] text-emerald-700/80 font-medium mt-0.5">
-                Thiết Kế Thủ Công
+              <span className="text-[8.5px] sm:text-[9.5px] text-orange-600 font-medium mt-0.5">
+                Chế Biến Nóng
               </span>
             </div>
           )}
@@ -95,18 +95,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           )}
           {!product.isAvailable && (
             <span className="text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-700/90 text-white shadow-sm backdrop-blur-xs">
-              Tạm hết hoa
+              Tạm hết món
             </span>
           )}
         </div>
 
-        {/* Khung hoa đào trạng thái vận hành: Chờ Cắm vs Sẵn Giao bên phải */}
+        {/* Khung trạng thái vận hành: Nấu Nóng vs Sẵn Ship bên phải */}
         {product.fulfillmentType !== 'NONE' && (
           <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-10 pointer-events-none">
             {product.fulfillmentType === 'SAN_GIAO' ? (
-              <PeachBlossomTag tag="Sẵn Giao" theme="emerald" size="sm" iconPosition="right" />
+              <PeachBlossomTag tag="Sẵn Ship" theme="emerald" size="sm" iconPosition="right" />
             ) : (
-              <PeachBlossomTag tag="Chờ Cắm" theme="rose" size="sm" iconPosition="right" />
+              <PeachBlossomTag tag="Nấu Nóng" theme="rose" size="sm" iconPosition="right" />
             )}
           </div>
         )}

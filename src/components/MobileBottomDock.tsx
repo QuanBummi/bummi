@@ -14,7 +14,9 @@ import {
   FileSearch,
   PackageCheck,
   Compass,
-  Flower2,
+  UtensilsCrossed,
+  Flame,
+  Soup,
   Palette,
   Truck,
   BookOpen,
@@ -282,10 +284,10 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                     setIsExpanded(false);
                     handleCatalogClick();
                   }}
-                  title="Mẫu hoa tươi"
+                  title="Thực đơn món ngon"
                 >
-                  <img src="/icons/icon-catalog-3d.png" alt="Mẫu hoa" className="w-4 h-4 object-contain shrink-0" />
-                  <span className="text-[10.5px] font-bold">Mẫu Hoa</span>
+                  <img src="/icons/icon-catalog-3d.png" alt="Thực đơn" className="w-4 h-4 object-contain shrink-0" />
+                  <span className="text-[10.5px] font-bold">Thực Đơn</span>
                 </button>
 
                 <button
@@ -360,8 +362,8 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
             {/* Header popup */}
             <div className="relative flex items-center justify-between pb-2 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <img src="/icons/icon-catalog-3d.png" alt="Mẫu hoa" className="w-5 h-5 object-contain" />
-                <span className="font-extrabold text-xs text-slate-900 uppercase tracking-wider">Mẫu Hoa &amp; Dịch Vụ</span>
+                <img src="/icons/icon-catalog-3d.png" alt="Thực đơn" className="w-5 h-5 object-contain" />
+                <span className="font-extrabold text-xs text-slate-900 uppercase tracking-wider">Thực Đơn &amp; Dịch Vụ</span>
               </div>
               <button
                 type="button"
@@ -373,7 +375,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               </button>
             </div>
 
-            {/* Mục 1: Tất Cả Mẫu Hoa (Mở Trang Riêng) */}
+            {/* Mục 1: Tất Cả Món Ngon (Mở Trang Riêng) */}
             <div
               onClick={() => {
                 setIsCategorySheetOpen(false);
@@ -381,26 +383,26 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                 setCurrentView('catalog');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-700 to-teal-800 text-white cursor-pointer shadow-md flex items-center justify-between hover:shadow-lg transition-all active:scale-[0.98]"
+              className="p-3.5 rounded-2xl bg-gradient-to-r from-orange-600 to-amber-600 text-white cursor-pointer shadow-md flex items-center justify-between hover:shadow-lg transition-all active:scale-[0.98]"
             >
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
-                  <img src="/icons/icon-catalog-3d.png" alt="Tất cả hoa" className="w-5 h-5 object-contain" />
+                  <img src="/icons/icon-catalog-3d.png" alt="Tất cả món" className="w-5 h-5 object-contain" />
                 </div>
                 <div>
                   <div className="font-black text-xs flex items-center gap-1.5">
-                    <span>Tất Cả Mẫu Hoa</span>
-                    <span className="text-[9px] bg-emerald-300 text-emerald-950 font-black px-1.5 py-0.2 rounded-full">Trang riêng</span>
+                    <span>Tất Cả Món Ngon</span>
+                    <span className="text-[9px] bg-amber-200 text-amber-950 font-black px-1.5 py-0.2 rounded-full">Trang riêng</span>
                   </div>
-                  <div className="text-[10px] text-emerald-100">Bộ lọc chi tiết, sắp xếp giá &amp; tìm kiếm hoa</div>
+                  <div className="text-[10px] text-amber-100">Bộ lọc chi tiết, sắp xếp giá &amp; tìm kiếm món</div>
                 </div>
               </div>
               <ChevronRight className="w-4 h-4 text-white shrink-0" />
             </div>
 
-            {/* Mục 2: Danh Mục Mẫu Hoa Tươi */}
+            {/* Mục 2: Danh Mục Món Ăn */}
             <div className="space-y-1.5 pt-1">
-              <span className="text-[10.5px] font-bold text-slate-400 uppercase tracking-wider">Danh Mục Mẫu Hoa</span>
+              <span className="text-[10.5px] font-bold text-slate-400 uppercase tracking-wider">Danh Mục Món Ăn</span>
               <div className="grid grid-cols-2 gap-2">
                 {categories.map((cat) => (
                   <div
@@ -409,34 +411,34 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                       setIsCategorySheetOpen(false);
                       handleSelectCategory(cat.id);
                     }}
-                    className="p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-100 flex items-center gap-2 cursor-pointer active:scale-95 transition-all"
+                    className="p-2.5 rounded-xl bg-slate-50 hover:bg-orange-50 border border-slate-100 flex items-center gap-2 cursor-pointer active:scale-95 transition-all"
                   >
-                    <Flower2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <UtensilsCrossed className="w-3.5 h-3.5 text-orange-600 shrink-0" />
                     <span className="text-xs font-semibold text-slate-800 truncate">{cat.name}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Mục 3: Dịch Vụ Hoa Tươi Chuyên Nghiệp */}
+            {/* Mục 3: Tiện Ích Đặt Món Quán VV */}
             <div className="space-y-1.5 pt-1">
-              <span className="text-[10.5px] font-bold text-slate-400 uppercase tracking-wider">Dịch Vụ Hoa Chuyên Nghiệp</span>
+              <span className="text-[10.5px] font-bold text-slate-400 uppercase tracking-wider">Tiện Ích &amp; Đặt Món Quán VV</span>
               <div className="space-y-2">
                 <div
                   onClick={() => {
                     setIsCategorySheetOpen(false);
                     if (onOpenPopup) onOpenPopup('custom-design');
                   }}
-                  className="p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-100 flex items-center justify-between cursor-pointer active:scale-95 transition-all"
+                  className="p-2.5 rounded-xl bg-slate-50 hover:bg-orange-50 border border-slate-100 flex items-center justify-between cursor-pointer active:scale-95 transition-all"
                 >
                   <div className="flex items-center gap-2">
-                    <Palette className="w-4 h-4 text-rose-600 shrink-0" />
+                    <UtensilsCrossed className="w-4 h-4 text-orange-600 shrink-0" />
                     <div>
-                      <div className="text-xs font-bold text-slate-800">Hoa Thiết Kế Riêng Theo Yêu Cầu</div>
-                      <div className="text-[10px] text-slate-400">Gửi ảnh mẫu, chọn ngân sách &amp; duyệt mẫu</div>
+                      <div className="text-xs font-bold text-slate-800">Đặt Combo Tiệc / Nhóm Bạn</div>
+                      <div className="text-[10px] text-slate-400">Lên món theo yêu cầu, giảm giá theo set &amp; phục vụ nhanh</div>
                     </div>
                   </div>
-                  <span className="text-[10px] font-bold text-emerald-700 shrink-0">Mở mẫu →</span>
+                  <span className="text-[10px] font-bold text-orange-600 shrink-0">Lên món →</span>
                 </div>
 
                 <div
@@ -444,13 +446,13 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                     setIsCategorySheetOpen(false);
                     if (onOpenPopup) onOpenPopup('shipping');
                   }}
-                  className="p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-100 flex items-center justify-between cursor-pointer active:scale-95 transition-all"
+                  className="p-2.5 rounded-xl bg-slate-50 hover:bg-orange-50 border border-slate-100 flex items-center justify-between cursor-pointer active:scale-95 transition-all"
                 >
                   <div className="flex items-center gap-2">
                     <Truck className="w-4 h-4 text-sky-600 shrink-0" />
                     <div>
-                      <div className="text-xs font-bold text-slate-800">Giao Hoa Hỏa Tốc (Từ 15P)</div>
-                      <div className="text-[10px] text-slate-400">Từ 15P nội thành &amp; 60P ngoại thành Hà Nội</div>
+                      <div className="text-xs font-bold text-slate-800">Giao Nóng Hỏa Tốc (20P - 35P)</div>
+                      <div className="text-[10px] text-slate-400">Đóng hộp giữ nhiệt tráng bạc, freeship từ 150k</div>
                     </div>
                   </div>
                   <span className="text-[10px] font-bold text-sky-700 shrink-0">Giá ship →</span>
@@ -461,13 +463,13 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                     setIsCategorySheetOpen(false);
                     if (onOpenPopup) onOpenPopup('wedding-event');
                   }}
-                  className="p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-100 flex items-center justify-between cursor-pointer active:scale-95 transition-all"
+                  className="p-2.5 rounded-xl bg-slate-50 hover:bg-orange-50 border border-slate-100 flex items-center justify-between cursor-pointer active:scale-95 transition-all"
                 >
                   <div className="flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
                     <div>
-                      <div className="text-xs font-bold text-slate-800">Hoa Cưới &amp; Sự Kiện Doanh Nghiệp</div>
-                      <div className="text-[10px] text-slate-400">Hoa cô dâu, trang trí xe hoa, hội nghị &amp; xuất VAT</div>
+                      <div className="text-xs font-bold text-slate-800">Tiệc Sinh Nhật &amp; Liên Hoan Lớp</div>
+                      <div className="text-[10px] text-slate-400">Combo mỳ cay, lẩu mini, đồ chiên &amp; trà sữa ngập tràn</div>
                     </div>
                   </div>
                   <span className="text-[10px] font-bold text-amber-700 shrink-0">Chi tiết →</span>
@@ -513,21 +515,21 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                 setCurrentView('about');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="p-3 rounded-2xl bg-white hover:bg-emerald-50/80 border border-slate-200/80 flex items-center justify-between cursor-pointer active:scale-95 transition-all shadow-2xs"
+              className="p-3 rounded-2xl bg-white hover:bg-orange-50/80 border border-slate-200/80 flex items-center justify-between cursor-pointer active:scale-95 transition-all shadow-2xs"
             >
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                  <Flower2 className="w-4.5 h-4.5" />
+                <div className="w-9 h-9 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center shrink-0">
+                  <UtensilsCrossed className="w-4.5 h-4.5" />
                 </div>
                 <div>
-                  <div className="font-bold text-xs text-slate-900">Giới Thiệu Tiệm Hoa V&V Florielle</div>
-                  <div className="text-[10px] text-slate-500">Tiệm Hoa V&V Florielle • Câu chuyện nghệ thuật hoa</div>
+                  <div className="font-bold text-xs text-slate-900">Giới Thiệu Quán Ăn Vặt VV</div>
+                  <div className="text-[10px] text-slate-500">Quán Ăn Vặt VV • Món ngon hot trend giới trẻ</div>
                 </div>
               </div>
               <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
             </div>
 
-            {/* 2. Cẩm Nang Dưỡng Hoa (Mở Popup Thư Viện Kiến Thức) */}
+            {/* 2. Cẩm Nang Món Ngon (Mở Popup Thư Viện Kiến Thức) */}
             <div
               onClick={() => {
                 setIsUtilityMenuOpen(false);
@@ -582,7 +584,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                 </div>
                 <div>
                   <div className="font-bold text-xs text-slate-900">Tra Cứu Tình Trạng Đơn Hàng</div>
-                  <div className="text-[10px] text-slate-500">Xem tiến độ cắm hoa &amp; đối soát cọc VietQR</div>
+                  <div className="text-[10px] text-slate-500">Xem tiến độ nấu món &amp; đối soát cọc VietQR</div>
                 </div>
               </div>
               <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
@@ -644,12 +646,12 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               className={`min-w-0 flex-1 flex flex-col items-center justify-center h-[48px] py-0.5 px-0.5 rounded-2xl transition-all active:scale-95 cursor-pointer ${
                 currentView === 'catalog'
                   ? 'bg-white/75 backdrop-blur-md border border-white/90 shadow-[0_2px_8px_rgba(0,0,0,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] text-emerald-950 font-extrabold'
-                  : 'text-slate-600 hover:text-emerald-800'
+                  : 'text-slate-600 hover:text-orange-700'
               }`}
-              title="Khám phá mẫu hoa tươi"
+              title="Khám phá thực đơn món ngon"
             >
-              <img src="/icons/icon-catalog-3d.png" alt="Mẫu hoa" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
-              <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Mẫu Hoa</span>
+              <img src="/icons/icon-catalog-3d.png" alt="Thực đơn" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+              <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Thực Đơn</span>
             </button>
 
             {/* 3. NÚT FAB TRUNG TÂM NỔI LÊN (THEO VAI TRÒ KHÁCH / QUẢN TRỊ) */}
@@ -775,10 +777,10 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                   ? 'bg-white/75 backdrop-blur-md border border-white/90 shadow-[0_2px_8px_rgba(0,0,0,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] text-emerald-950 font-extrabold'
                   : 'text-slate-600 hover:text-emerald-800'
               }`}
-              title="Mẫu hoa & Dịch vụ"
+              title="Thực đơn & Dịch vụ"
             >
-              <img src="/icons/icon-catalog-3d.png" alt="Mẫu hoa" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
-              <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Mẫu Hoa</span>
+              <img src="/icons/icon-catalog-3d.png" alt="Thực đơn" className="w-6 h-6 object-contain drop-shadow-xs mb-0.5 shrink-0" />
+              <span className="text-[10px] sm:text-[10.5px] font-bold leading-snug tracking-tight truncate max-w-full text-center">Thực Đơn</span>
             </button>
 
             {/* 3. NÚT TRA CỨU ĐƠN HÀNG FAB TRUNG TÂM NỔI LÊN (GUEST) */}

@@ -68,12 +68,12 @@ export const CustomerOrdersTab: React.FC<CustomerOrdersTabProps> = ({
       {orders.length === 0 ? (
         <div className="glass-panel p-12 text-center text-slate-400 space-y-3 rounded-3xl border border-slate-200">
           <ShoppingBag className="w-12 h-12 mx-auto text-slate-300" />
-          <p className="text-sm font-medium">Chưa có đơn hoa nào trong mục này</p>
+          <p className="text-sm font-medium">Chưa có đơn món ăn nào trong mục này</p>
           <button
             onClick={onGoToStore}
             className="btn-primary text-xs py-2 px-5 rounded-xl cursor-pointer"
           >
-            Khám phá mẫu hoa tươi ngay
+            Khám phá thực đơn món ngon ngay
           </button>
         </div>
       ) : (
@@ -130,12 +130,12 @@ export const CustomerOrdersTab: React.FC<CustomerOrdersTabProps> = ({
                           : 'bg-rose-100 text-rose-800'
                       }`}
                     >
-                      {order.status === 'PENDING' && 'Tiệm đang duyệt kho'}
+                      {order.status === 'PENDING' && 'Quán đang duyệt đơn'}
                       {order.status === 'WAITING_DEPOSIT' && 'Chờ cọc 50%'}
-                      {order.status === 'ARRANGING' && 'Đang cắm hoa'}
+                      {order.status === 'ARRANGING' && 'Đang nấu món'}
                       {order.status === 'SHIPPING' && 'Shipper đang giao'}
                       {order.status === 'COMPLETED' && 'Đã hoàn thành'}
-                      {order.status === 'CANCELLED' && 'Tiệm từ chối / Đã hủy'}
+                      {order.status === 'CANCELLED' && 'Quán từ chối / Đã hủy'}
                     </span>
                   </div>
                 </div>
@@ -145,9 +145,9 @@ export const CustomerOrdersTab: React.FC<CustomerOrdersTabProps> = ({
                   <div className="py-2">
                     <div className="grid grid-cols-5 gap-1.5 text-center">
                       {[
-                        { label: 'Duyệt kho', icon: Clock },
+                        { label: 'Duyệt đơn', icon: Clock },
                         { label: 'Cọc 50%', icon: CreditCard },
-                        { label: 'Đang cắm', icon: Sparkles },
+                        { label: 'Đang nấu', icon: Sparkles },
                         { label: 'Đang giao', icon: Truck },
                         { label: 'Đã giao', icon: CheckCircle2 }
                       ].map((s, idx) => {
@@ -184,10 +184,10 @@ export const CustomerOrdersTab: React.FC<CustomerOrdersTabProps> = ({
                   <div className="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1">
                     <div className="flex items-center gap-1.5 font-bold">
                       <Clock className="w-4 h-4 text-amber-600 shrink-0" />
-                      <span>Tiệm đang kiểm tra kho hoa tươi &amp; lịch cắm (3-5 phút)</span>
+                      <span>Quán đang kiểm tra nguyên liệu &amp; lên bếp (3-5 phút)</span>
                     </div>
                     <p className="text-[11px] text-amber-800">
-                      Để đảm bảo hoa luôn tươi đẹp nhất, nghệ nhân đang đối soát kho hoa tươi. Khi tiệm duyệt nhận đơn, bạn sẽ nhận được thông báo để chuyển cọc 50%!
+                      Để đảm bảo món ăn luôn nóng hổi giòn rụm, bếp đang chuẩn bị nguyên liệu tươi. Khi quán duyệt nhận đơn, bạn sẽ nhận được thông báo để chuyển cọc 50%!
                     </p>
                   </div>
                 )}
@@ -266,7 +266,7 @@ export const CustomerOrdersTab: React.FC<CustomerOrdersTabProps> = ({
                   <div className="p-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs text-emerald-900">
                     <div className="flex items-center gap-1.5 font-bold">
                       <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                      <span>Giao hoa thành công!</span>
+                      <span>Giao món thành công!</span>
                     </div>
                     {order.pointsAwarded && order.pointsAwarded > 0 ? (
                       <span className="font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full text-[11px]">
@@ -292,7 +292,7 @@ export const CustomerOrdersTab: React.FC<CustomerOrdersTabProps> = ({
                       className="inline-flex items-center gap-1 text-[11px] font-semibold text-purple-700 hover:text-purple-900 bg-purple-50 px-2.5 py-1 rounded-lg border border-purple-200"
                     >
                       <ImageIcon className="w-3.5 h-3.5" />
-                      <span>Xem ảnh mẫu hoa yêu cầu</span>
+                      <span>Xem ảnh món yêu cầu</span>
                     </button>
                   </div>
                 )}
@@ -302,7 +302,7 @@ export const CustomerOrdersTab: React.FC<CustomerOrdersTabProps> = ({
                   {order.items.map((item, idx) => (
                     <div key={idx} className="flex items-center justify-between text-xs py-1">
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-emerald-700">{item.quantity}x</span>
+                        <span className="font-bold text-orange-600">{item.quantity}x</span>
                         <span className="font-semibold text-slate-800">{item.productName}</span>
                         <span className="text-[11px] text-slate-400">({item.ribbonColor})</span>
                       </div>
@@ -314,7 +314,7 @@ export const CustomerOrdersTab: React.FC<CustomerOrdersTabProps> = ({
                 {/* Delivery & Recipient Meta */}
                 <div className="p-3 rounded-2xl bg-slate-50/90 text-xs text-slate-600 space-y-1">
                   <div className="flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <MapPin className="w-3.5 h-3.5 text-orange-600 shrink-0" />
                     <span>
                       Người nhận: <strong>{order.recipientName}</strong> ({order.recipientPhone}) • {order.recipientAddress}
                     </span>
@@ -325,29 +325,29 @@ export const CustomerOrdersTab: React.FC<CustomerOrdersTabProps> = ({
                   </div>
                   {order.cardMessage && (
                     <div className="text-[11px] text-slate-500 italic pl-5">
-                      Thiệp: "{order.cardMessage}"
+                      Ghi chú: "{order.cardMessage}"
                     </div>
                   )}
                 </div>
 
-                {/* Actions: Mã QR Nhận Hoa & Reorder */}
+                {/* Actions: Mã QR Nhận Món & Reorder */}
                 <div className="flex items-center justify-between pt-1 border-t border-slate-100 flex-wrap gap-2">
                   <button
                     type="button"
                     onClick={() => setSelectedQrOrder(order)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200 transition-colors cursor-pointer shadow-2xs"
-                    title="Bấm để hiển thị mã QR xuất trình cho Florist/Shipper nhận hoa và tích điểm"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-900 text-xs font-bold border border-orange-200 transition-colors cursor-pointer shadow-2xs"
+                    title="Bấm để hiển thị mã QR xuất trình cho Shipper nhận món và tích điểm"
                   >
-                    <QrCode className="w-3.5 h-3.5 text-emerald-700" />
-                    <span>Mã QR Nhận Hoa</span>
+                    <QrCode className="w-3.5 h-3.5 text-orange-600" />
+                    <span>Mã QR Nhận Món</span>
                   </button>
 
                   <button
                     onClick={() => onReorder(order.items[0]?.productId, order.items[0]?.ribbonColor, order.cardMessage)}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:text-emerald-900 cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-orange-600 hover:text-orange-800 cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
-                    <span>Đặt lại mẫu hoa này</span>
+                    <span>Đặt lại món này</span>
                   </button>
                 </div>
               </div>

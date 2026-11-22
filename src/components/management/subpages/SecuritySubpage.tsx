@@ -117,9 +117,9 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
   const [confirmPinInput, setConfirmPinInput] = useState('');
 
   // Gmail config state: Phân định rành mạch giữa hòm thư gửi tiệm (vvflorielle) và hòm thư nhận admin (traivuho)
-  const [editSenderEmail, setEditSenderEmail] = useState(() => localStorage.getItem('vvf_sender_email') || 'vvflorielle@gmail.com');
+  const [editSenderEmail, setEditSenderEmail] = useState(() => localStorage.getItem('vv_anvat_sender_email') || 'vvflorielle@gmail.com');
   const [editAdminEmail, setEditAdminEmail] = useState(adminEmail);
-  const [editAppPassword, setEditAppPassword] = useState(() => localStorage.getItem('vvf_gmail_app_pw') || '');
+  const [editAppPassword, setEditAppPassword] = useState(() => localStorage.getItem('vv_anvat_gmail_app_pw') || '');
   const [editWebhookUrl, setEditWebhookUrl] = useState(() => settings?.googleDriveWebhookUrl || '');
 
   useEffect(() => {
@@ -268,12 +268,12 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
   };
 
   const handleRevokeTrustedDevices = () => {
-    localStorage.removeItem('vvf_trusted_device');
+    localStorage.removeItem('vv_anvat_trusted_device');
     showToast('Đã thu hồi mọi thiết bị tin cậy! Mọi phiên đăng nhập sau sẽ bắt buộc xác thực OTP 2FA.', 'success');
   };
 
   const handleBankSelect = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const selected = VIETNAMESE_BANKS.find((b) => b.id === e.target.value);
+    const selected = (VIETNAMESE_BANKS as any[]).find((b: any) => b.id === e.target.value);
     if (selected) {
       setBankId(selected.id);
       setBankName(selected.shortName);
@@ -526,7 +526,7 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
               onChange={handleBankSelect}
               className="glass-input w-full text-xs py-2 rounded-xl bg-white font-medium cursor-pointer"
             >
-              {VIETNAMESE_BANKS.map((b) => (
+              {(VIETNAMESE_BANKS as any[]).map((b: any) => (
                 <option key={b.id} value={b.id}>
                   {b.shortName} ({b.id}) - {b.name}
                 </option>
@@ -1006,8 +1006,8 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          localStorage.setItem('vvf_sender_email', editSenderEmail.trim());
-          localStorage.setItem('vvf_gmail_app_pw', editAppPassword.trim());
+          localStorage.setItem('vv_anvat_sender_email', editSenderEmail.trim());
+          localStorage.setItem('vv_anvat_gmail_app_pw', editAppPassword.trim());
           saveGmailConfig(editAdminEmail.trim(), editAppPassword.trim());
           if (updateSettings) {
             updateSettings({ googleDriveWebhookUrl: editWebhookUrl.trim() });

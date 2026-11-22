@@ -34,11 +34,11 @@ export const FloralBlogSection: React.FC<FloralBlogSectionProps> = ({
         <div className="flex items-center justify-between pb-3 sm:pb-4">
           <div>
             <h3 className="text-base sm:text-xl font-bold text-slate-900 flex items-center gap-2">
-              <BookOpen className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600" />
-              <span>Cẩm Nang &amp; Ý Nghĩa Hoa Tươi</span>
+              <BookOpen className="w-4 h-4 sm:w-5 sm:h-5 text-orange-600" />
+              <span>Cẩm Nang Món Ngon &amp; Ẩm Thực Giới Trẻ</span>
             </h3>
             <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
-              Kinh nghiệm chăm hoa, ý nghĩa các loài hoa và nghệ thuật tặng hoa tinh tế
+              Bí quyết chọn cấp độ mỳ cay, mỳ trộn chuẩn vị và thưởng thức lẩu mini tại gia
             </p>
           </div>
         </div>

@@ -232,7 +232,7 @@ export const OwnerPortal: React.FC = () => {
         {
           id: 'owner-orders',
           title: 'Quản lý đơn hàng',
-          description: 'Duyệt cọc 50%, phân công cắm hoa và vận chuyển hỏa tốc trong ngày.',
+          description: 'Duyệt cọc 50%, lên bếp nấu nóng và vận chuyển hỏa tốc trong 20-35P.',
           icon: <img src="/icons/icon-orders-3d.png" alt="Đơn hàng" className="w-4 h-4 object-contain drop-shadow-xs" />,
           actionType: 'page',
           actionLabel: 'Truy cập',
@@ -284,7 +284,7 @@ export const OwnerPortal: React.FC = () => {
         {
           id: 'owner-customers',
           title: 'Khách hàng',
-          description: 'Xem và hỗ trợ tài khoản khách, lịch sử đặt hoa và điểm tích lũy.',
+          description: 'Xem và hỗ trợ tài khoản khách, lịch sử đặt món và điểm tích lũy.',
           icon: <img src="/icons/icon-user-3d.png" alt="Khách hàng" className="w-4 h-4 object-contain drop-shadow-xs" />,
           actionType: 'page',
           actionLabel: 'Truy cập',
@@ -293,7 +293,7 @@ export const OwnerPortal: React.FC = () => {
         {
           id: 'owner-staff',
           title: 'Tài khoản nhân viên',
-          description: 'Quản lý tài khoản cắm hoa, điều phối đơn và phân công trực tiệm.',
+          description: 'Quản lý tài khoản bếp nấu, điều phối đơn và phân công trực quán.',
           icon: <img src="/icons/icon-user-3d.png" alt="Nhân viên" className="w-4 h-4 object-contain drop-shadow-xs" />,
           actionType: 'page',
           actionLabel: 'Truy cập',
@@ -338,7 +338,7 @@ export const OwnerPortal: React.FC = () => {
         {
           id: 'owner-branding',
           title: 'Branding & Hệ Màu Sắc',
-          description: 'Quản lý Logo chính, Favicon tab trình duyệt, hệ màu tiệm hoa và font chữ.',
+          description: 'Quản lý Logo chính, Favicon tab trình duyệt, hệ màu quán và font chữ.',
           icon: <Palette className="w-4 h-4" />,
           actionType: 'page',
           actionLabel: 'Truy cập',
@@ -347,7 +347,7 @@ export const OwnerPortal: React.FC = () => {
         {
           id: 'owner-mascot',
           title: 'Quản Lý Linh Vật',
-          description: 'Bật popup xem và đổi tức thì linh vật hoạt họa trợ lý ảo Flori của tiệm.',
+          description: 'Bật popup xem và đổi tức thì linh vật hoạt họa trợ lý ẩm thực AI Bé Vui Vẻ của quán.',
           icon: <Sparkles className="w-4 h-4" />,
           actionType: 'modal',
           actionLabel: 'Mở popup',
@@ -356,7 +356,7 @@ export const OwnerPortal: React.FC = () => {
         {
           id: 'owner-marquee',
           title: 'Bảng tin chạy chữ đỉnh trang',
-          description: 'Soạn thảo thông báo khuyến mãi và cam kết hoa tươi chạy mượt đầu website.',
+          description: 'Soạn thảo thông báo khuyến mãi và cam kết món ngon nóng hổi chạy mượt đầu website.',
           icon: <Megaphone className="w-4 h-4" />,
           actionType: 'page',
           actionLabel: 'Truy cập',
@@ -442,10 +442,10 @@ export const OwnerPortal: React.FC = () => {
             },
             {
               id: 'arranging',
-              title: 'Đang Cắm Hoa',
+              title: 'Đang Nấu Món',
               value: arrangingOrders.length,
-              subtext: 'Florist đang hoàn thiện',
-              icon: <img src="/icons/icon-catalog-3d.png" alt="Cắm hoa" className="w-4 h-4 object-contain" />,
+              subtext: 'Bếp đang chế biến nóng',
+              icon: <img src="/icons/icon-catalog-3d.png" alt="Nấu món" className="w-4 h-4 object-contain" />,
               color: 'emerald',
               onClick: () => navigateToTab('orders')
             },
@@ -491,7 +491,7 @@ export const OwnerPortal: React.FC = () => {
 
           <ManagementFunctionalGrid
             title="Danh Mục Chức Năng Quản Trị Hệ Thống"
-            subtitle="Phân nhóm quản trị chuẩn hóa theo quy trình vận hành tiệm hoa"
+            subtitle="Phân nhóm quản trị chuẩn hóa theo quy trình vận hành quán ăn vặt"
             groups={ownerActionGroups}
           />
         </div>
@@ -611,7 +611,7 @@ export const OwnerPortal: React.FC = () => {
           }}
           updatePromotions={updatePromotions}
           formatPrice={formatPrice}
-          title="Quản Lý Voucher & Mã Khuyến Mại Tiệm Hoa"
+          title="Quản Lý Voucher & Mã Khuyến Mại Quán Ăn Vặt"
         />
       )}
 
@@ -720,7 +720,7 @@ export const OwnerPortal: React.FC = () => {
         currentMascotId={settings.mascotImageUrl}
         onSelectMascot={(mascotUrl) => {
           updateSettings({ ...settings, mascotImageUrl: mascotUrl });
-          showToast('Đã cập nhật linh vật tiệm hoa mới!', 'success');
+          showToast('Đã cập nhật linh vật quán mới!', 'success');
         }}
       />
 

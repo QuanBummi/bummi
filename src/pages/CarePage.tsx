@@ -1,23 +1,21 @@
 import React, { useState } from 'react';
 import { useStore } from '../context/StoreContext';
-import { PeachBlossomTag } from '../components/PeachBlossomTag';
 import {
   Sparkles,
-  Heart,
-  Droplet,
-  Scissors,
-  Sun,
+  Flame,
+  Soup,
+  UtensilsCrossed,
   ShieldCheck,
   Home,
-  Flower2,
-  Wind,
-  Brush,
-  ThermometerSnowflake,
+  CheckCircle2,
+  Clock,
   Layers,
-  Sparkle
+  Thermometer,
+  Coffee,
+  HeartHandshake
 } from 'lucide-react';
 
-type FlowerTypeFilter = 'all' | 'fresh' | 'soap' | 'silk';
+type FoodTipCategory = 'all' | 'my-cay' | 'lau-mini' | 'an-vat' | 'tra-sua';
 
 interface CareTipItem {
   icon: React.ComponentType<{ className?: string }>;
@@ -28,143 +26,136 @@ interface CareTipItem {
 
 export const CarePage: React.FC = () => {
   const { setCurrentView } = useStore();
-  const [selectedType, setSelectedType] = useState<FlowerTypeFilter>('all');
+  const [selectedType, setSelectedType] = useState<FoodTipCategory>('all');
 
-  // 1. CẨM NANG HOA TƯƠI CẮT CÀNH & LẴNG HOA
-  const FRESH_FLOWER_TIPS: CareTipItem[] = [
+  // 1. CẨM NANG MỲ CAY & MỲ TRỘN
+  const MY_CAY_TIPS: CareTipItem[] = [
     {
-      icon: Scissors,
-      tag: 'Kích Thủy',
-      title: '1. Cắt vát gốc 45° dưới vòi nước',
-      desc: 'Dùng kéo hoặc dao thật sắc cắt vát chéo cuống hoa 45 độ. Thao tác dưới vòi nước chảy giúp tăng tối đa bề mặt tiếp xúc nước và chống bọt khí lọt vào mao mạch làm tắc nghẽn đường dẫn nước.'
+      icon: Flame,
+      tag: 'Bí Quyết',
+      title: '1. Chọn cấp độ cay phù hợp & Bảo vệ dạ dày',
+      desc: 'Nên bắt đầu từ Cấp 1 hoặc Cấp 2 nếu mới làm quen. Nhâm nhi một ngụm trà đào hoặc sữa chua trước khi ăn để tạo lớp màng bảo vệ niêm mạc dạ dày.'
     },
     {
-      icon: Droplet,
-      tag: 'Nước Sạch',
-      title: '2. Thay nước sạch mỗi sáng & Tỉa sạch lá chân',
-      desc: 'Thay nước bình hoa mỗi ngày một lần vào buổi sáng. Ngắt sạch toàn bộ lá hoa nằm dưới ngấn nước cắm để ngăn vi khuẩn lên men làm đục nước, bốc mùi và gây thối gốc hoa.'
+      icon: Clock,
+      tag: 'Ăn Ngay',
+      title: '2. Thưởng thức trong 15 - 20 phút khi giao tới',
+      desc: 'Sợi mỳ Koreno chuẩn Hàn Quốc giữ độ dai ngon nhất khi nước dùng còn sôi nóng. Mỳ trộn nên đảo đều sốt ngay khi mở hộp để phô mai và sốt bơ bám đều từng sợi.'
     },
     {
-      icon: ThermometerSnowflake,
-      tag: 'Dưỡng Xốp',
-      title: '3. Dưỡng Giỏ hoa & Lẵng hoa cắm xốp OASIS',
-      desc: 'Với giỏ hoa hoặc kệ hoa cắm trên xốp ngậm nước OASIS, nhẹ nhàng rót khoảng 100 - 150ml nước sạch vào phần tâm mút xốp mỗi ngày một lần để giữ hoa tươi lâu 5 - 7 ngày.'
-    },
-    {
-      icon: Sun,
-      tag: 'Vị Trí',
-      title: '4. Đặt nơi râm mát (22 - 26°C), tránh gió quạt',
-      desc: 'Trưng bày bình hoa ở nơi thoáng mát. Tránh luồng gió quạt mạnh hoặc gió điều hòa thổi thẳng vào cánh hoa, và đặt cách xa ánh nắng gắt hoặc đĩa quả chín (khí ethylene làm hoa nhanh rụng).'
-    }
-  ];
-
-  // 2. CẨM NANG HOA SÁP THƠM NGHỆ THUẬT
-  const SOAP_FLOWER_TIPS: CareTipItem[] = [
-    {
-      icon: ShieldCheck,
-      tag: 'Tuyệt Đối',
-      title: '1. Tuyệt đối tránh nước & nơi có độ ẩm cao',
-      desc: 'Cánh hoa sáp được chế tác từ sáp thơm tự nhiên tinh xảo. Nếu tiếp xúc với nước, sương mù hoặc đặt trong phòng ẩm mốc, cánh hoa sẽ bị mềm nhão, tan chảy và mất phom dáng ban đầu.'
+      icon: Thermometer,
+      tag: 'Hâm Nóng',
+      title: '3. Cách hâm nóng mỳ giữ trọn độ dai',
+      desc: 'Nếu để nguội, cho nước dùng vào nồi nhỏ đun sôi bùng lên rồi trút mỳ vào tắt bếp ngay. Với mỳ trộn, quay lò vi sóng ở công suất trung bình trong 45 giây.'
     },
     {
       icon: Sparkles,
-      tag: 'Lưu Hương',
-      title: '2. Bí quyết giữ hương thơm nồng nàn suốt 3 - 5 năm',
-      desc: 'Trưng bày hoa sáp trong hộp kính, tủ trưng bày hoặc phòng khách khô ráo ở nhiệt độ phòng. Hạn chế để hoa nơi có ánh nắng chiếu trực tiếp để cánh hoa không bị phai màu và bay mất tinh dầu thơm.'
-    },
-    {
-      icon: Wind,
-      tag: 'Vệ Sinh',
-      title: '3. Vệ sinh bụi bằng chổi cọ mềm hoặc máy sấy mát',
-      desc: 'Khi hoa sáp bám bụi sau một thời gian trưng bày, chỉ cần dùng cọ trang điểm lông mềm quét nhẹ hoặc bật máy sấy tóc ở CHẾ ĐỘ GIÓ MÁT (tuyệt đối không bật chế độ nóng) thổi nhẹ là hoa lại sạch bóng.'
-    },
-    {
-      icon: Sparkle,
-      tag: 'Bảo Quản',
-      title: '4. Tránh va đập mạnh làm vỡ vụn cánh sáp',
-      desc: 'Hoa sáp có độ giòn tự nhiên ở nhiệt độ thấp. Khi vận chuyển hoặc di chuyển vị trí trang trí, cần nhẹ tay để cánh hoa giữ nguyên các lớp cánh uốn lượn mềm mại hoàn hảo.'
+      tag: 'Topping',
+      title: '4. Kết hợp kim chi giòn & phô mai kéo sợi',
+      desc: 'Vị béo ngậy của phô mai mozzarella kết hợp cùng kim chi chua cay giòn sần sật giúp cân bằng vị giác, giảm cảm giác cay rát nơi đầu lưỡi.'
     }
   ];
 
-  // 3. CẨM NANG HOA LỤA NGHỆ THUẬT CAO CẤP
-  const SILK_FLOWER_TIPS: CareTipItem[] = [
+  // 2. CẨM NANG LẨU MINI MANG VỀ
+  const LAU_MINI_TIPS: CareTipItem[] = [
+    {
+      icon: Soup,
+      tag: 'Chuẩn Bị',
+      title: '1. Đun sôi nước dùng tomyum / hầm xương',
+      desc: 'Đổ túi nước dùng đặc biệt của quán vào nồi đun sôi lăn tăn. Có thể thêm 100ml nước lọc nếu bạn thích vị thanh nhạt hơn.'
+    },
     {
       icon: Layers,
-      tag: 'Chất Liệu',
-      title: '1. Vải lụa ép nhiệt cao cấp - Bền đẹp vĩnh cửu',
-      desc: 'Hoa lụa tại tiệm sử dụng chất liệu lụa phủ nano cao cấp, không bám bẩn sâu và giữ màu sắc rực rỡ như hoa thật qua nhiều năm tháng, là lựa chọn hoàn hảo cho không gian sang trọng.'
+      tag: 'Thứ Tự',
+      title: '2. Thứ tự nhúng topping chuẩn quán',
+      desc: 'Cho nấm kim châm, ngô ngọt và các viên thả lẩu vào trước để ngọt nước. Thịt bò ba chỉ Mỹ chỉ cần nhúng tái 30 - 45 giây là mềm tan ngọt thịt.'
     },
     {
-      icon: Brush,
-      tag: 'Làm Sạch',
-      title: '2. Vệ sinh định kỳ bằng khăn vi sợi hoặc cọ mềm',
-      desc: 'Sau 1 - 2 tháng trưng bày, dùng chổi lông vũ hoặc khăn ẩm vi sợi lau nhẹ từng cánh hoa. Có thể dùng bình xịt khí nén chuyên dụng để thổi sạch các khe hoa uốn lượn sâu bên trong.'
+      icon: ShieldCheck,
+      tag: 'Tiện Lợi',
+      title: '3. Thưởng thức trọn vẹn tại nhà hoặc văn phòng',
+      desc: 'Quán tặng kèm đầy đủ bát đũa dùng một lần, túi nước chấm muối tiêu chanh hoặc sốt bơ tỏi đặc trưng tiện lợi cho nhóm bạn.'
     },
     {
-      icon: Scissors,
-      tag: 'Tạo Dáng',
-      title: '3. Cách uốn nắn & định hình lại cành hoa linh hoạt',
-      desc: 'Cành hoa lụa có lõi thép mềm bọc nhựa silicon cao cấp. Bạn có thể thoải mái uốn cong, xòe rộng cành hoặc gập ngắn cuống hoa để tạo dáng bình hoa mới mẻ theo từng góc nhà.'
-    },
-    {
-      icon: Sun,
-      tag: 'Màu Sắc',
-      title: '4. Giữ màu sắc tươi mới không phai theo năm tháng',
-      desc: 'Để màu hoa lụa luôn giữ được sắc thái rạng rỡ nhất, nên trưng bày hoa ở khu vực trong nhà, tránh ánh nắng mặt trời gắt chiếu trực diện kéo dài nhiều giờ trong ngày.'
+      icon: UtensilsCrossed,
+      tag: 'Nước Chấm',
+      title: '4. Pha chế nước chấm lẩu bùng vị',
+      desc: 'Chấm thịt bò và hải sản cùng nước sốt ớt xanh hoặc muối ớt đỏ có sẵn trong combo để cảm nhận trọn vẹn vị chua cay ngọt hài hòa.'
     }
   ];
 
-  const MEANINGS = [
+  // 3. CẨM NANG ĐỒ ĂN VẶT & ĐỒ CHIÊN
+  const AN_VAT_TIPS: CareTipItem[] = [
     {
-      flower: 'Hoa Hồng Đỏ',
-      meaning: 'Biểu tượng kinh điển của tình yêu nồng cháy, say đắm và lòng thủy chung son sắt.'
+      icon: Thermometer,
+      tag: 'Chiên Giòn',
+      title: '1. Hâm nóng nem chua rán & khoai lắc bằng nồi chiên',
+      desc: 'Cho nem chua rán hoặc gà chiên vào nồi chiên không dầu ở nhiệt độ 160°C trong 3 - 4 phút. Món ăn sẽ nóng giòn rụm như vừa mới vớt khỏi chảo dầu!'
     },
     {
-      flower: 'Hoa Hồng Pastel / Kem Dâu',
-      meaning: 'Sự ngọt ngào, dịu dàng, lời tỏ tình e ấp và tình cảm chân thành trong sáng.'
+      icon: ShieldCheck,
+      tag: 'Bảo Quản',
+      title: '2. Giữ chân gà sả tắc giòn sần sật trong tủ mát',
+      desc: 'Chân gà sả tắc rút xương đậy kín hộp có thể để ngăn mát tủ lạnh 3 - 5 ngày. Càng ngấm vị nước sốt sả quất càng thơm cay đậm đà.'
     },
     {
-      flower: 'Hoa Lan Hồ Điệp',
-      meaning: 'Sự vương giả, tài lộc, quý phái và thịnh vượng bền lâu, món quà tuyệt vời cho dịp khai trương.'
+      icon: Sparkles,
+      tag: 'Bánh Tráng',
+      title: '3. Cách thưởng thức bánh tráng trộn / cuộn',
+      desc: 'Nên ăn bánh tráng trộn trong vòng 1 - 2 tiếng sau khi nhận để bánh không bị ỉu mềm hoặc khô cứng. Rưới nước sốt me bơ tỏi ngay trước khi ăn.'
     },
     {
-      flower: 'Hoa Hướng Dương',
-      meaning: 'Niềm tin, sự lạc quan, hy vọng vươn lên và lời chúc thành công rực rỡ trong tương lai.'
+      icon: UtensilsCrossed,
+      tag: 'Chấm Sốt',
+      title: '4. Kết hợp cùng tương ớt rim & sốt phô mai trứng muối',
+      desc: 'Chấm ngập nem chua rán vào sốt ớt cay ngọt để kích thích vị giác tối đa trong những buổi tối xem phim hay trò chuyện cùng bạn bè.'
+    }
+  ];
+
+  // 4. BẢNG CẤP ĐỘ CAY
+  const SPICE_LEVEL_EXPLANATIONS = [
+    {
+      level: 'Cấp 0 (Không Cay)',
+      desc: 'Nước dùng thanh ngọt từ xương hầm và rau củ, phù hợp cho bạn không ăn được ớt hoặc trẻ nhỏ.'
     },
     {
-      flower: 'Hoa Baby Trắng',
-      meaning: 'Tình yêu ngây thơ, sự tinh khôi và gắn kết vĩnh cửu như hàng ngàn ngôi sao nhỏ.'
+      level: 'Cấp 1 - 2 (Cay Nhẹ & Vừa)',
+      desc: 'Tê nhẹ đầu lưỡi, thơm nồng mùi ớt tươi và tiêu đen. Mức độ chuẩn vị được 70% thực khách lựa chọn.'
     },
     {
-      flower: 'Hoa Cẩm Tú Cầu',
-      meaning: 'Lời tri nhân chân thành, sự viên mãn và lòng biết ơn sâu sắc đối với người nhận.'
+      level: 'Cấp 3 - 4 (Cay Nồng)',
+      desc: 'Độ cay kích thích mồ hôi, vị cay thấm sâu vào thịt bò và hải sản, dành cho các tín đồ mê ăn cay thực thụ.'
+    },
+    {
+      level: 'Cấp 5 - 7 (Thách Thức Bùng Nổ)',
+      desc: 'Ớt cấp độ siêu cay Hàn Quốc bùng cháy mọi giác quan. Hãy chuẩn bị sẵn một ly trà sữa trân châu lớn!'
     }
   ];
 
   return (
     <div className="container py-6 space-y-8 animate-in fade-in duration-300">
       {/* 1. HERO BANNER */}
-      <div className="rounded-[36px] p-6 sm:p-10 bg-gradient-to-br from-emerald-50/95 via-white/95 to-amber-50/70 border border-emerald-200/80 shadow-xl relative overflow-hidden text-center flex flex-col items-center justify-center">
+      <div className="rounded-[36px] p-6 sm:p-10 bg-gradient-to-br from-orange-50/95 via-amber-50/90 to-rose-50/70 border border-orange-200/80 shadow-xl relative overflow-hidden text-center flex flex-col items-center justify-center">
         <div className="absolute top-0 right-0 w-80 h-80 bg-amber-400/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-3xl mx-auto space-y-3.5 text-center flex flex-col items-center">
-          <div className="flex items-center justify-center gap-2 text-xs font-semibold text-emerald-800">
+          <div className="flex items-center justify-center gap-2 text-xs font-semibold text-orange-800">
             <button
               onClick={() => setCurrentView('store')}
-              className="hover:underline flex items-center gap-1 text-slate-500 hover:text-emerald-700 cursor-pointer"
+              className="hover:underline flex items-center gap-1 text-slate-500 hover:text-orange-700 cursor-pointer"
             >
               <Home className="w-3.5 h-3.5" />
               <span>Trang chủ</span>
             </button>
             <span className="text-slate-300">/</span>
-            <span className="text-emerald-900 font-bold">Cẩm Nang Dưỡng Hoa</span>
+            <span className="text-orange-900 font-bold">Cẩm Nang Ẩm Thực</span>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-emerald-950 tracking-tight text-center">
-            Cẩm Nang Chăm Sóc Hoa Theo Từng Chủng Loại
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight text-center">
+            Cẩm Nang Thưởng Thức Món Ngon Giới Trẻ
           </h1>
           <p className="text-xs sm:text-base text-slate-600 leading-relaxed max-w-2xl text-center mx-auto">
-            Tổng hợp kinh nghiệm thực tế từ Florist V&amp;V Florielle: Phân tách rõ ràng hướng dẫn dưỡng hoa tươi cắt cành, bảo quản hoa sáp thơm giữ hương 3-5 năm và vệ sinh hoa lụa cao cấp bền đẹp vĩnh cửu.
+            Tổng hợp kinh nghiệm thực tế từ Bếp Quán Ăn Vặt VV: Bí quyết chọn cấp độ mỳ cay, cách hâm nóng đồ chiên giòn tan, hướng dẫn nhúng lẩu mini đậm đà và pha chế trà sữa chuẩn vị.
           </p>
 
           {/* Quick Category Filter Pills */}
@@ -174,83 +165,83 @@ export const CarePage: React.FC = () => {
               onClick={() => setSelectedType('all')}
               className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                 selectedType === 'all'
-                  ? 'bg-emerald-800 text-white shadow-md shadow-emerald-800/25 scale-105'
-                  : 'bg-white/80 text-slate-600 hover:bg-white border border-slate-200/80 hover:text-emerald-800'
+                  ? 'bg-orange-600 text-white shadow-md shadow-orange-600/25 scale-105'
+                  : 'bg-white/80 text-slate-600 hover:bg-white border border-slate-200/80 hover:text-orange-700'
               }`}
             >
-              🌸 Tất Cả ({FRESH_FLOWER_TIPS.length + SOAP_FLOWER_TIPS.length + SILK_FLOWER_TIPS.length} Bí Quyết)
+              🍜 Tất Cả ({MY_CAY_TIPS.length + LAU_MINI_TIPS.length + AN_VAT_TIPS.length} Mẹo Hay)
             </button>
             <button
               type="button"
-              onClick={() => setSelectedType('fresh')}
+              onClick={() => setSelectedType('my-cay')}
               className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                selectedType === 'fresh'
-                  ? 'bg-emerald-700 text-white shadow-md shadow-emerald-700/25 scale-105'
-                  : 'bg-white/80 text-slate-600 hover:bg-white border border-slate-200/80 hover:text-emerald-700'
+                selectedType === 'my-cay'
+                  ? 'bg-orange-600 text-white shadow-md shadow-orange-600/25 scale-105'
+                  : 'bg-white/80 text-slate-600 hover:bg-white border border-slate-200/80 hover:text-orange-700'
               }`}
             >
-              🌿 Hoa Tươi Cắt Cành
+              🌶️ Mỳ Cay &amp; Mỳ Trộn
             </button>
             <button
               type="button"
-              onClick={() => setSelectedType('soap')}
+              onClick={() => setSelectedType('lau-mini')}
               className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                selectedType === 'soap'
-                  ? 'bg-rose-600 text-white shadow-md shadow-rose-600/25 scale-105'
-                  : 'bg-white/80 text-slate-600 hover:bg-white border border-slate-200/80 hover:text-rose-600'
-              }`}
-            >
-              🧼 Hoa Sáp Thơm
-            </button>
-            <button
-              type="button"
-              onClick={() => setSelectedType('silk')}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                selectedType === 'silk'
+                selectedType === 'lau-mini'
                   ? 'bg-amber-600 text-white shadow-md shadow-amber-600/25 scale-105'
                   : 'bg-white/80 text-slate-600 hover:bg-white border border-slate-200/80 hover:text-amber-700'
               }`}
             >
-              🎀 Hoa Lụa Cao Cấp
+              🍲 Lẩu Mini Mang Về
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedType('an-vat')}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                selectedType === 'an-vat'
+                  ? 'bg-rose-600 text-white shadow-md shadow-rose-600/25 scale-105'
+                  : 'bg-white/80 text-slate-600 hover:bg-white border border-slate-200/80 hover:text-rose-600'
+              }`}
+            >
+              🍗 Đồ Chiên &amp; Ăn Vặt
             </button>
           </div>
         </div>
       </div>
 
-      {/* ========================================================
-          PHẦN 1: CẨM NANG HOA TƯƠI CẮT CÀNH & LẴNG HOA
-          ======================================================== */}
-      {(selectedType === 'all' || selectedType === 'fresh') && (
+      {/* PHẦN 1: MỲ CAY & MỲ TRỘN */}
+      {(selectedType === 'all' || selectedType === 'my-cay') && (
         <section className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2 border-b border-emerald-100">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2 border-b border-orange-100">
             <div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-800 uppercase tracking-widest">
-                <span className="w-2 h-2 rounded-full bg-emerald-600" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-orange-800 uppercase tracking-widest">
+                <span className="w-2 h-2 rounded-full bg-orange-600" />
                 Chuyên Mục 1
               </span>
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">
-                Bí Quyết Dưỡng Hoa Tươi Suốt 5 - 7 Ngày
+                Mẹo Ăn Mỳ Cay &amp; Mỳ Trộn Đúng Điệu
               </h2>
             </div>
             <span className="text-xs text-slate-500 font-medium">
-              Dành cho bó hoa tươi, giỏ hoa &amp; lẵng hoa cắm xốp
+              Dành cho mỳ cay 7 cấp độ, mỳ trộn sốt trứng muối &amp; phô mai
             </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {FRESH_FLOWER_TIPS.map((tip, idx) => {
+            {MY_CAY_TIPS.map((tip, idx) => {
               const Icon = tip.icon;
               return (
                 <div
                   key={idx}
-                  className="glass-panel p-5 sm:p-6 rounded-3xl border border-emerald-200/80 shadow-xs hover:shadow-md transition-all space-y-2.5 bg-gradient-to-br from-white/95 to-emerald-50/40"
+                  className="glass-panel p-5 sm:p-6 rounded-3xl border border-orange-200/80 shadow-xs hover:shadow-md transition-all space-y-2.5 bg-gradient-to-br from-white/95 to-orange-50/40"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center shadow-xs">
+                    <div className="w-10 h-10 rounded-2xl bg-orange-100 text-orange-800 flex items-center justify-center shadow-xs">
                       <Icon className="w-5 h-5" />
                     </div>
                     {tip.tag && (
-                      <PeachBlossomTag tag={tip.tag} size="sm" />
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-orange-800 border border-orange-200">
+                        {tip.tag}
+                      </span>
                     )}
                   </div>
                   <h3 className="font-bold text-sm text-slate-900">{tip.title}</h3>
@@ -262,73 +253,26 @@ export const CarePage: React.FC = () => {
         </section>
       )}
 
-      {/* ========================================================
-          PHẦN 2: CẨM NANG HOA SÁP THƠM NGHỆ THUẬT
-          ======================================================== */}
-      {(selectedType === 'all' || selectedType === 'soap') && (
-        <section className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2 border-b border-rose-100">
-            <div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-rose-700 uppercase tracking-widest">
-                <span className="w-2 h-2 rounded-full bg-rose-500" />
-                Chuyên Mục 2
-              </span>
-              <h2 className="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">
-                Bảo Quản Hoa Sáp Thơm Giữ Hương 3 - 5 Năm
-              </h2>
-            </div>
-            <span className="text-xs text-slate-500 font-medium">
-              Dành cho hoa sáp thơm nghệ thuật, hộp hoa sáp quà tặng
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {SOAP_FLOWER_TIPS.map((tip, idx) => {
-              const Icon = tip.icon;
-              return (
-                <div
-                  key={idx}
-                  className="glass-panel p-5 sm:p-6 rounded-3xl border border-rose-200/80 shadow-xs hover:shadow-md transition-all space-y-2.5 bg-gradient-to-br from-white/95 to-rose-50/40"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center shadow-xs">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    {tip.tag && (
-                      <PeachBlossomTag tag={tip.tag} size="sm" />
-                    )}
-                  </div>
-                  <h3 className="font-bold text-sm text-slate-900">{tip.title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{tip.desc}</p>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
-      {/* ========================================================
-          PHẦN 3: CẨM NANG HOA LỤA NGHỆ THUẬT CAO CẤP
-          ======================================================== */}
-      {(selectedType === 'all' || selectedType === 'silk') && (
+      {/* PHẦN 2: LẨU MINI MANG VỀ */}
+      {(selectedType === 'all' || selectedType === 'lau-mini') && (
         <section className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2 border-b border-amber-100">
             <div>
               <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-800 uppercase tracking-widest">
                 <span className="w-2 h-2 rounded-full bg-amber-600" />
-                Chuyên Mục 3
+                Chuyên Mục 2
               </span>
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">
-                Bảo Quản Hoa Lụa Cao Cấp Bền Đẹp Vĩnh Cửu
+                Bí Quyết Nấu &amp; Hâm Nóng Lẩu Mini Takeaway
               </h2>
             </div>
             <span className="text-xs text-slate-500 font-medium">
-              Dành cho bình hoa lụa để bàn, hoa lụa phòng khách &amp; sự kiện
+              Dành cho set lẩu mini bò ba chỉ, lẩu hải sản tomyum
             </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {SILK_FLOWER_TIPS.map((tip, idx) => {
+            {LAU_MINI_TIPS.map((tip, idx) => {
               const Icon = tip.icon;
               return (
                 <div
@@ -340,7 +284,9 @@ export const CarePage: React.FC = () => {
                       <Icon className="w-5 h-5" />
                     </div>
                     {tip.tag && (
-                      <PeachBlossomTag tag={tip.tag} size="sm" />
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                        {tip.tag}
+                      </span>
                     )}
                   </div>
                   <h3 className="font-bold text-sm text-slate-900">{tip.title}</h3>
@@ -352,44 +298,87 @@ export const CarePage: React.FC = () => {
         </section>
       )}
 
-      {/* ========================================================
-          PHẦN 4: Ý NGHĨA CÁC LOÀI HOA THÔNG DỤNG
-          ======================================================== */}
-      <div className="glass-panel p-6 sm:p-8 rounded-[32px] border border-emerald-200/70 shadow-sm space-y-5">
+      {/* PHẦN 3: ĐỒ ĂN VẶT & ĐỒ CHIÊN GIÒN */}
+      {(selectedType === 'all' || selectedType === 'an-vat') && (
+        <section className="space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2 border-b border-rose-100">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-rose-800 uppercase tracking-widest">
+                <span className="w-2 h-2 rounded-full bg-rose-600" />
+                Chuyên Mục 3
+              </span>
+              <h2 className="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">
+                Bảo Quản &amp; Thưởng Thức Đồ Ăn Vặt Nóng Giòn
+              </h2>
+            </div>
+            <span className="text-xs text-slate-500 font-medium">
+              Dành cho nem chua rán, chân gà sả tắc, bánh tráng &amp; khoai tây lắc
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {AN_VAT_TIPS.map((tip, idx) => {
+              const Icon = tip.icon;
+              return (
+                <div
+                  key={idx}
+                  className="glass-panel p-5 sm:p-6 rounded-3xl border border-rose-200/80 shadow-xs hover:shadow-md transition-all space-y-2.5 bg-gradient-to-br from-white/95 to-rose-50/40"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="w-10 h-10 rounded-2xl bg-rose-100 text-rose-800 flex items-center justify-center shadow-xs">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    {tip.tag && (
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200">
+                        {tip.tag}
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="font-bold text-sm text-slate-900">{tip.title}</h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">{tip.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* PHẦN 4: THANG ĐO CẤP ĐỘ CAY */}
+      <div className="glass-panel p-6 sm:p-8 rounded-[32px] border border-orange-200/70 shadow-sm space-y-5">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
-            <Heart className="w-5 h-5 text-rose-600" />
-            <span>Ý Nghĩa Ngôn Ngữ Của Các Loài Hoa</span>
+            <Flame className="w-5 h-5 text-orange-600" />
+            <span>Thang Đo Cấp Độ Cay Chuẩn Quán Ăn Vặt VV</span>
           </h2>
           <p className="text-xs text-slate-500 mt-1">
-            Hiểu được thông điệp ẩn giấu sau từng loài hoa sẽ giúp món quà trao tặng thêm phần tinh tế, sâu lắng và trọn vẹn cảm xúc.
+            Chọn đúng cấp độ cay sẽ giúp bạn tận hưởng trọn vẹn vị ngon của mỳ và topping mà không lo quá sức.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-          {MEANINGS.map((item, idx) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          {SPICE_LEVEL_EXPLANATIONS.map((item, idx) => (
             <div key={idx} className="p-4 rounded-2xl bg-white/90 border border-slate-200/80 shadow-xs space-y-1">
-              <h4 className="font-bold text-xs text-emerald-900 flex items-center gap-1.5">
-                <Flower2 className="w-3.5 h-3.5 text-emerald-600" />
-                <span>{item.flower}</span>
+              <h4 className="font-bold text-xs text-orange-900 flex items-center gap-1.5">
+                <Flame className="w-3.5 h-3.5 text-orange-600" />
+                <span>{item.level}</span>
               </h4>
-              <p className="text-[11px] text-slate-600 leading-relaxed">{item.meaning}</p>
+              <p className="text-[11px] text-slate-600 leading-relaxed">{item.desc}</p>
             </div>
           ))}
         </div>
       </div>
 
       {/* 5. FOOTER CTA */}
-      <div className="rounded-3xl p-6 sm:p-8 bg-emerald-800 text-white text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+      <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-orange-600 via-amber-600 to-orange-700 text-white text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
         <div className="space-y-1">
-          <h3 className="text-lg font-bold">Cần Tư Vấn Chọn Hoa Theo Dịp Đặc Biệt?</h3>
-          <p className="text-xs text-emerald-100">Florist tại V&amp;V Florielle luôn sẵn sàng tư vấn mẫu hoa và viết thiệp chúc mừng riêng cho bạn.</p>
+          <h3 className="text-lg font-bold">Thèm Món Ngon Nóng Hổi Ngay Bây Giờ?</h3>
+          <p className="text-xs text-orange-100">Bếp Quán Ăn Vặt VV luôn sẵn sàng nhận đơn và ship hỏa tốc 20 - 35 phút!</p>
         </div>
         <button
           onClick={() => setCurrentView('catalog')}
-          className="px-6 py-3 rounded-2xl bg-white text-emerald-900 font-extrabold text-xs shadow-md hover:bg-emerald-50 transition-all shrink-0 cursor-pointer"
+          className="px-6 py-3 rounded-2xl bg-white text-orange-900 font-extrabold text-xs shadow-md hover:bg-orange-50 transition-all shrink-0 cursor-pointer"
         >
-          Khám Phá Các Mẫu Hoa →
+          Đặt Món Ngay →
         </button>
       </div>
     </div>

@@ -132,12 +132,12 @@ export const CustomerHeroCard: React.FC<CustomerHeroCardProps> = ({
                   <span className="truncate">
                     {defaultSavedAddress
                       ? `${defaultSavedAddress.name}: ${defaultSavedAddress.recipientAddress}`
-                      : customer.address || 'Chưa thiết lập địa chỉ nhận hoa'}
+                      : customer.address || 'Chưa thiết lập địa chỉ nhận món'}
                   </span>
                 </div>
 
                 <div className="flex items-center gap-1.5 min-w-0">
-                  <Cake className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                  <Cake className="w-3.5 h-3.5 text-orange-600 shrink-0" />
                   <span>
                     {customer.birthday ? `Sinh nhật: ${customer.birthday}` : 'Chưa cập nhật sinh nhật'}
                   </span>
@@ -150,39 +150,39 @@ export const CustomerHeroCard: React.FC<CustomerHeroCardProps> = ({
           <div className="flex items-center gap-2 flex-wrap pt-1">
             <button
               onClick={onOpenEditProfile}
-              className="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white text-slate-700 hover:text-emerald-800 text-xs font-semibold border border-slate-200/80 shadow-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white text-slate-700 hover:text-orange-700 text-xs font-semibold border border-slate-200/80 shadow-xs flex items-center gap-1.5 transition-colors cursor-pointer"
             >
-              <Edit2 className="w-3.5 h-3.5 text-emerald-600" />
+              <Edit2 className="w-3.5 h-3.5 text-orange-600" />
               <span>Chỉnh Sửa Hồ Sơ</span>
             </button>
 
             <button
               onClick={onOpenAddressBook}
-              className="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white text-slate-700 hover:text-emerald-800 text-xs font-semibold border border-slate-200/80 shadow-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white text-slate-700 hover:text-orange-700 text-xs font-semibold border border-slate-200/80 shadow-xs flex items-center gap-1.5 transition-colors cursor-pointer"
             >
-              <MapPin className="w-3.5 h-3.5 text-emerald-600" />
+              <MapPin className="w-3.5 h-3.5 text-orange-600" />
               <span>Sổ Địa Chỉ ({customer.savedAddresses?.length || 0}/4)</span>
             </button>
 
             <button
               onClick={onOpenChangePass}
-              className="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white text-slate-700 hover:text-emerald-800 text-xs font-semibold border border-slate-200/80 shadow-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white text-slate-700 hover:text-orange-700 text-xs font-semibold border border-slate-200/80 shadow-xs flex items-center gap-1.5 transition-colors cursor-pointer"
             >
-              <KeyRound className="w-3.5 h-3.5 text-emerald-600" />
+              <KeyRound className="w-3.5 h-3.5 text-orange-600" />
               <span>Đổi Mật Khẩu</span>
             </button>
           </div>
         </div>
 
         {/* Column B: Loyalty Points & Total Spent (5 cols) */}
-        <div className="lg:col-span-5 bg-white/80 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-emerald-200/70 shadow-xs flex flex-col justify-between gap-4">
+        <div className="lg:col-span-5 bg-white/80 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-orange-200/70 shadow-xs flex flex-col justify-between gap-4">
           <div className="grid grid-cols-2 gap-3 divide-x divide-slate-100">
             <div className="pr-2">
               <div className="flex items-center gap-1.5 text-slate-500 text-xs font-medium mb-1">
                 <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                 <span>Điểm Thưởng Tích Luỹ</span>
               </div>
-              <div className="text-2xl sm:text-3xl font-black text-emerald-700 tracking-tight">
+              <div className="text-2xl sm:text-3xl font-black text-orange-600 tracking-tight">
                 {customer.points.toLocaleString('vi-VN')}
                 <span className="text-xs font-bold text-slate-500 ml-1">điểm</span>
               </div>
@@ -191,26 +191,26 @@ export const CustomerHeroCard: React.FC<CustomerHeroCardProps> = ({
 
             <div className="pl-3">
               <div className="flex items-center gap-1.5 text-slate-500 text-xs font-medium mb-1">
-                <Award className="w-3.5 h-3.5 text-emerald-600" />
-                <span>Tổng Chi Tiêu Hoa</span>
+                <Award className="w-3.5 h-3.5 text-orange-600" />
+                <span>Tổng Chi Tiêu Ăn Vặt</span>
               </div>
               <div className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
                 {formatPrice(customer.totalSpent)}
               </div>
-              <p className="text-[11px] text-emerald-700 font-medium mt-0.5">
+              <p className="text-[11px] text-orange-700 font-medium mt-0.5">
                 Hạng hiện tại: {customer.tier}
               </p>
             </div>
           </div>
 
           <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-            <span className="text-[11px] text-slate-500">Đổi voucher hoa & ship từ 10.000₫ đến 1.000.000₫</span>
+            <span className="text-[11px] text-slate-500">Đổi voucher giảm món &amp; freeship</span>
             <button
               onClick={() => onSwitchTab('rewards')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeTab === 'rewards'
-                  ? 'bg-emerald-700 text-white shadow-sm'
-                  : 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+                  ? 'bg-orange-600 text-white shadow-sm'
+                  : 'bg-orange-100 text-orange-800 hover:bg-orange-200'
               }`}
             >
               Đổi Mã Ngay →

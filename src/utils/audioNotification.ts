@@ -4,7 +4,7 @@
  * Không cần file .mp3 bên ngoài, không phụ thuộc kết nối mạng, độ trễ 0ms.
  */
 
-const CHIME_STORAGE_KEY = 'vvf_order_chime_enabled';
+const CHIME_STORAGE_KEY = 'vv_anvat_order_chime_enabled';
 
 /**
  * Kiểm tra trạng thái bật/tắt chuông báo đơn mới

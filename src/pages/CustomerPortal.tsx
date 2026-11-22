@@ -95,7 +95,7 @@ export const CustomerPortal: React.FC = () => {
           </div>
           <h2 className="text-xl font-bold text-slate-800">Cổng Thông Tin Thành Viên</h2>
           <p className="text-xs text-slate-500 leading-relaxed">
-            Đăng nhập bằng Số điện thoại hoặc Gmail để xem điểm thưởng, đổi mã freeship và theo dõi tiến độ cắm - giao đơn hoa.
+            Đăng nhập bằng Số điện thoại hoặc Gmail để xem điểm thưởng, đổi mã freeship và theo dõi tiến độ nấu món & ship hỏa tốc.
           </p>
           <button
             onClick={() => {
@@ -133,7 +133,7 @@ export const CustomerPortal: React.FC = () => {
       addToCart(product, 1, ribbonColor, cardMessage);
       setCurrentView('store');
     } else {
-      showToast('Mẫu hoa này hiện tạm hết, vui lòng chọn mẫu khác!', 'error');
+      showToast('Món ăn này hiện tạm hết, vui lòng chọn món khác!', 'error');
     }
   };
 
@@ -284,7 +284,7 @@ export const CustomerPortal: React.FC = () => {
             }`}
           >
             <ShoppingBag className="w-4 h-4" />
-            <span>Theo Dõi Đơn Hoa ({customerOrders.length})</span>
+            <span>Theo Dõi Đơn Món ({customerOrders.length})</span>
           </button>
 
           <button
@@ -348,7 +348,7 @@ export const CustomerPortal: React.FC = () => {
                 Minh Bạch &amp; Kiểm Soát Dữ Liệu Cá Nhân
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed">
-                Tiệm Hoa Tươi Nghệ Thuật V&amp;V Florielle cam kết bảo vệ dữ liệu cá nhân của quý khách theo các tiêu chuẩn pháp lý cao nhất của Việt Nam. Dữ liệu tài khoản của bạn được niêm phong chữ ký điện tử HMAC-SHA256 chống can thiệp trái phép.
+                Quán Ăn Vặt VV cam kết bảo vệ dữ liệu cá nhân của quý khách theo các tiêu chuẩn pháp lý cao nhất của Việt Nam. Dữ liệu tài khoản của bạn được niêm phong chữ ký điện tử HMAC-SHA256 chống can thiệp trái phép.
               </p>
             </div>
           </div>
@@ -362,7 +362,7 @@ export const CustomerPortal: React.FC = () => {
                 </div>
                 <h3 className="font-extrabold text-sm text-slate-900">Quyền Trích Xuất Dữ Liệu Cá Nhân (Data Portability)</h3>
                 <p className="text-xs text-slate-500 leading-relaxed">
-                  Tải về bản sao toàn bộ dữ liệu cá nhân của bạn đang lưu trữ trên hệ thống dưới định dạng JSON chuẩn: Hồ sơ hội viên, điểm thưởng, kho voucher, và toàn bộ lịch sử đơn đặt hoa.
+                  Tải về bản sao toàn bộ dữ liệu cá nhân của bạn đang lưu trữ trên hệ thống dưới định dạng JSON chuẩn: Hồ sơ hội viên, điểm thưởng, kho voucher, và toàn bộ lịch sử đơn đặt món.
                 </p>
               </div>
 
@@ -370,7 +370,7 @@ export const CustomerPortal: React.FC = () => {
                 <button
                   type="button"
                   onClick={exportCustomerPersonalDataJson}
-                  className="w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-xs cursor-pointer transition-all"
+                  className="w-full py-2.5 px-4 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-xs cursor-pointer transition-all"
                 >
                   <Download className="w-4 h-4" />
                   <span>Tải Bản Sao Dữ Liệu (.JSON)</span>
@@ -406,15 +406,15 @@ export const CustomerPortal: React.FC = () => {
           {/* Privacy Commitments */}
           <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1.5">
             <div className="flex items-center gap-1.5 font-bold text-slate-800">
-              <FileText className="w-4 h-4 text-emerald-600" />
-              <span>Cam kết tuân thủ Nghị định 13/2023/NĐ-CP của V&amp;V Florielle:</span>
+              <FileText className="w-4 h-4 text-orange-600" />
+              <span>Cam kết tuân thủ Nghị định 13/2023/NĐ-CP của Quán Ăn Vặt VV:</span>
             </div>
             <p className="text-[11px] text-slate-500 leading-relaxed">
-              1. Tiệm hoa chỉ thu thập thông tin cần thiết phục vụ giao nhận hoa tươi, thanh toán VietQR và chăm sóc hội viên.
+              1. Quán chỉ thu thập thông tin cần thiết phục vụ chế biến món ăn, giao nhận hỏa tốc, thanh toán VietQR và chăm sóc hội viên.
               <br />
               2. Không chia sẻ, buôn bán dữ liệu cá nhân cho bên thứ ba dưới bất kỳ hình thức nào.
               <br />
-              3. Chứng từ đơn hoa được lưu trữ phục vụ nghĩa vụ hóa đơn tài chính theo Luật Quản lý Thuế Việt Nam với các trường thông tin cá nhân được bảo vệ nghiêm ngặt.
+              3. Chứng từ đơn đặt món được lưu trữ phục vụ nghĩa vụ hóa đơn tài chính theo Luật Quản lý Thuế Việt Nam với các trường thông tin cá nhân được bảo vệ nghiêm ngặt.
             </p>
           </div>
         </div>

@@ -9,7 +9,7 @@ import {
   Search,
   Sparkles,
   LogOut,
-  Flower2,
+  UtensilsCrossed,
   Gift,
   MapPin,
   ChevronDown,
@@ -180,8 +180,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
             >
               <X className="w-4 h-4" />
             </button>
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-400 text-white flex items-center justify-center shrink-0 shadow-md">
-              <Flower2 className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-orange-600 to-amber-500 text-white flex items-center justify-center shrink-0 shadow-md">
+              <UtensilsCrossed className="w-5 h-5" />
             </div>
             <div className="flex-1 pr-6">
               <div className="flex items-center gap-1.5">
@@ -236,7 +236,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
             </div>
             <h3 className="text-lg font-bold text-slate-900">Chúc Mừng Bạn!</h3>
             <p className="text-xs text-slate-500 mt-1">
-              Đơn hàng hoa <span className="font-mono font-bold text-emerald-700">#{pointsCelebrationModal.orderId}</span> đã hoàn thành!
+              Đơn hàng món ăn <span className="font-mono font-bold text-orange-600">#{pointsCelebrationModal.orderId}</span> đã hoàn thành!
             </p>
             <div className="my-4 py-3 px-4 rounded-2xl bg-emerald-50/80 border border-emerald-200/60 inline-block w-full">
               <div className="text-2xl font-black text-emerald-700 tracking-tight">
@@ -295,10 +295,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                   onClick={() => setIsMobileSearchOpen(!isMobileSearchOpen)}
                   className={`w-8 h-8 rounded-full flex items-center justify-center transition-all shrink-0 cursor-pointer ${
                     isMobileSearchOpen
-                      ? 'bg-emerald-600 text-white shadow-sm'
+                      ? 'bg-orange-600 text-white shadow-sm'
                       : 'hover:bg-white/70 text-slate-700'
                   }`}
-                  title="Tìm kiếm mẫu hoa"
+                  title="Tìm kiếm món ăn"
                 >
                   <Search className="w-4 h-4" />
                 </button>
@@ -366,7 +366,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                               </span>
                             </div>
                             <p className="text-[10px] text-amber-800/90 mt-0.5 line-clamp-1">
-                              Cần xác nhận thanh toán cọc 50% để florist cắm hoa.
+                              Cần xác nhận thanh toán cọc để quán chuẩn bị món nóng hổi.
                             </p>
                           </div>
                         </div>
@@ -380,23 +380,23 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                             </div>
                             <p className="text-xs font-medium text-slate-600">Chưa có thông báo nghiệp vụ nào mới</p>
                             <p className="text-[10px] text-slate-400 leading-snug px-3">
-                              Hệ thống sẽ gửi chuông báo khi có đơn hoa mới hoặc giao dịch thanh toán cọc VietQR.
+                              Hệ thống sẽ gửi chuông báo khi có đơn món ăn mới hoặc giao dịch thanh toán cọc VietQR.
                             </p>
                           </div>
                         ) : (
                           <div className="p-3 text-left space-y-2.5">
-                            <div className="p-3 rounded-2xl bg-gradient-to-tr from-emerald-50 via-teal-50 to-emerald-100/60 border border-emerald-200/90 shadow-xs">
-                              <div className="flex items-center gap-1.5 font-bold text-xs text-emerald-950">
-                                <Gift className="w-4 h-4 text-emerald-600 shrink-0" />
+                            <div className="p-3 rounded-2xl bg-gradient-to-tr from-amber-50 via-orange-50 to-yellow-100/60 border border-amber-200/90 shadow-xs">
+                              <div className="flex items-center gap-1.5 font-bold text-xs text-amber-950">
+                                <Gift className="w-4 h-4 text-orange-600 shrink-0" />
                                 <span>Voucher Chào Mừng Khách Mới</span>
                               </div>
-                              <p className="text-[11px] text-emerald-800/90 mt-1 leading-snug">
-                                Nhập mã <strong className="font-black text-emerald-950 bg-emerald-200/80 px-1 py-0.2 rounded">FREESHIP30K</strong> giảm 30.000đ phí giao hoa tốc hành cho đơn đặt hôm nay!
+                              <p className="text-[11px] text-amber-900/90 mt-1 leading-snug">
+                                Nhập mã <strong className="font-black text-amber-950 bg-amber-200/80 px-1 py-0.2 rounded">ANVATNEW</strong> giảm 20.000đ cho đơn đầu tiên hoặc <strong className="font-black text-amber-950 bg-amber-200/80 px-1 py-0.2 rounded">FREESHIP15K</strong> hôm nay!
                               </p>
                             </div>
                             <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/60 text-slate-500 text-[10.5px] leading-snug flex items-center gap-2">
-                              <Flower2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                              <span>Tiến độ cắm hoa &amp; giao hoa sẽ được cập nhật liên tục tại đây sau khi bạn đặt hoa.</span>
+                              <Sparkles className="w-4 h-4 text-orange-600 shrink-0" />
+                              <span>Tiến độ nấu món &amp; giao hàng sẽ được cập nhật liên tục tại đây sau khi bạn đặt món.</span>
                             </div>
                           </div>
                         )
@@ -448,11 +448,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 className="flex items-center justify-center cursor-pointer select-none group transition-transform hover:scale-105 active:scale-95 p-1"
-                title={`${settings.name || 'V&V Florielle'} - Tiệm hoa nghệ thuật & thiết kế hoa`}
+                title={`${settings.name || 'Quán Ăn Vặt VV'} - Món ngon giới trẻ, mỳ cay & lẩu mini ship nóng`}
               >
                 <img
-                  src={settings.logoHorizontalUrl || '/logo-vvflorielle-horizontal.webp'}
-                  alt={settings.name || "V&V Florielle"}
+                  src={settings.logoHorizontalUrl || '/logo.png'}
+                  alt={settings.name || "Quán Ăn Vặt VV"}
                   className="h-10 min-[375px]:h-11 sm:h-14 w-auto max-w-[170px] sm:max-w-[240px] object-contain filter drop-shadow-[0_2px_10px_rgba(0,0,0,0.12)] transition-transform duration-300"
                 />
               </button>
@@ -581,10 +581,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                     <input
                       type="text"
                       autoFocus
-                      placeholder="Tìm hoa khai trương, sinh nhật, lan hồ điệp..."
+                      placeholder="Tìm mỳ cay, mỳ trộn, lẩu mini, chân gà, trà đào..."
                       value={localSearch}
                       onChange={(e) => setLocalSearch(e.target.value)}
-                      className="w-full pr-16 pl-3 text-xs py-2 rounded-xl bg-slate-50/90 border border-emerald-300/80 shadow-inner focus:outline-none focus:ring-2 focus:ring-emerald-500/30 text-slate-900 placeholder:text-slate-400"
+                      className="w-full pr-16 pl-3 text-xs py-2 rounded-xl bg-slate-50/90 border border-orange-300/80 shadow-inner focus:outline-none focus:ring-2 focus:ring-orange-500/30 text-slate-900 placeholder:text-slate-400"
                     />
                     {localSearch && (
                       <button
@@ -620,12 +620,12 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                 {localSearch.trim() && (
                   <div className="mt-2 p-2 rounded-2xl bg-white/95 backdrop-blur-2xl border border-white/95 shadow-[0_16px_36px_rgba(0,0,0,0.18)] max-h-72 overflow-y-auto space-y-1">
                     <div className="px-2 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center justify-between">
-                      <span>Mẫu hoa phù hợp</span>
-                      <span className="text-emerald-700 font-semibold">{storefrontSearchSuggestions.length} mẫu</span>
+                      <span>Món ăn phù hợp</span>
+                      <span className="text-orange-600 font-semibold">{storefrontSearchSuggestions.length} món</span>
                     </div>
                     {storefrontSearchSuggestions.length === 0 ? (
                       <div className="p-3 text-center text-xs text-slate-500">
-                        Không tìm thấy mẫu hoa nào khớp với "{localSearch}". Bạn thử gõ "hồng", "lan", "sinh nhật"...
+                        Không tìm thấy món nào khớp với "{localSearch}". Bạn thử gõ "mỳ cay", "lẩu mini", "nem chua", "trà sữa"...
                       </div>
                     ) : (
                       storefrontSearchSuggestions.map((product) => (
@@ -671,17 +671,17 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               className="flex items-center shrink-0 cursor-pointer select-none group py-0.5 px-0.5 transition-transform hover:scale-[1.03] active:scale-95"
-              title={`${settings.name || 'V&V Florielle'} - Tiệm hoa nghệ thuật & thiết kế hoa`}
+              title={`${settings.name || 'Quán Ăn Vặt VV'} - Món ngon giới trẻ, mỳ cay & lẩu mini ship nóng`}
             >
               <img
-                src={settings.logoHorizontalUrl || '/logo-vvflorielle-horizontal.webp'}
-                alt={settings.name || "Tiệm Hoa V&V Florielle"}
+                src={settings.logoHorizontalUrl || '/logo.png'}
+                alt={settings.name || "Quán Ăn Vặt VV"}
                 className="h-12 md:h-14 lg:h-18 xl:h-22 w-auto object-contain filter drop-shadow-[0_2px_10px_rgba(0,0,0,0.15)] transition-transform duration-300"
               />
             </div>
           </div>
 
-          {/* === ISLAND 2: ĐẦY ĐỦ CÁC MENU CHỨC NĂNG (TRANG CHỦ, MẪU HOA, DỊCH VỤ, GIỚI THIỆU, TIN TỨC, LIÊN HỆ & TÌM KIẾM) === */}
+          {/* === ISLAND 2: ĐẦY ĐỦ CÁC MENU CHỨC NĂNG (TRANG CHỦ, THỰC ĐƠN, DỊCH VỤ, GIỚI THIỆU, TIN TỨC, LIÊN HỆ & TÌM KIẾM) === */}
           <div className={`flex-1 rounded-2xl md:rounded-[24px] px-2 sm:px-2.5 lg:px-3 py-1.5 min-h-[46px] md:min-h-[48px] flex items-center justify-between gap-1 sm:gap-1.5 lg:gap-2 min-w-0 transition-all duration-300 relative ${
             isScrolledActive
               ? 'bg-white/12 backdrop-blur-md border border-white/40 shadow-none'
@@ -695,10 +695,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
               }}
               className={`px-2 lg:px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 currentView === 'store'
-                  ? 'text-emerald-900 bg-white/70 font-bold border border-white/85 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
-                  : 'text-slate-700 hover:text-emerald-700 hover:bg-white/40'
+                  ? 'text-orange-900 bg-white/70 font-bold border border-white/85 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
+                  : 'text-slate-700 hover:text-orange-700 hover:bg-white/40'
               }`}
-              title="Về trang chủ tiệm hoa"
+              title="Về trang chủ Quán Ăn Vặt VV"
             >
               <img src="/icons/icon-home-3d.png" alt="Trang chủ" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />
               <span className="hidden xl:inline">Trang Chủ</span>
@@ -727,7 +727,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                 }`}
                 style={currentView === 'catalog' || isCategoryMenuOpen ? { color: 'var(--primary-color, #059669)' } : undefined}
               >
-                {/* Bấm vào chữ "Mẫu Hoa" mở trang Mẫu Hoa mặc định Tất Cả */}
+                {/* Bấm vào chữ "Thực Đơn" mở trang Thực Đơn mặc định Tất Cả */}
                 <button
                   onClick={() => {
                     setSelectedCategory('all');
@@ -736,20 +736,20 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   className="px-2 lg:px-2.5 py-1.5 flex items-center gap-1.5 cursor-pointer whitespace-nowrap font-bold"
-                  title="Xem tất cả mẫu hoa nghệ thuật"
+                  title="Xem toàn bộ thực đơn món ăn & đồ uống"
                 >
-                  <img src="/icons/icon-catalog-3d.png" alt="Mẫu hoa" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />
-                  <span>Mẫu Hoa</span>
+                  <img src="/icons/icon-catalog-3d.png" alt="Thực đơn" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />
+                  <span>Thực Đơn</span>
                 </button>
-                {/* Bấm mũi tên mở menu chọn các dòng hoa khác */}
+                {/* Bấm mũi tên mở menu chọn các danh mục món khác */}
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
                     setIsCategoryMenuOpen(!isCategoryMenuOpen);
                     setIsServiceMenuOpen(false);
                   }}
-                  className="pr-2 pl-0.5 py-1.5 text-slate-500 hover:text-emerald-700 cursor-pointer"
-                  title="Danh mục các dòng hoa"
+                  className="pr-2 pl-0.5 py-1.5 text-slate-500 hover:text-orange-600 cursor-pointer"
+                  title="Danh mục các món ăn"
                 >
                   <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isCategoryMenuOpen ? 'rotate-180' : ''}`} />
                 </button>
@@ -769,7 +769,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                 >
                   <div className="w-72 p-2.5 rounded-2xl bg-white/95 backdrop-blur-2xl border border-white/90 shadow-2xl">
                     <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-2 py-1 flex items-center justify-between">
-                      <span>Các Dòng Hoa Tươi</span>
+                      <span>Danh Mục Món Ăn</span>
                       <span className="header-dropdown-badge text-[10px] font-semibold" style={{ color: 'var(--primary-color, #059669)' }}>
                         {categories.filter((c) => c.id !== 'all').length} danh mục
                       </span>
@@ -855,7 +855,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                 >
                   <div className="w-72 p-2.5 rounded-2xl bg-white/95 backdrop-blur-2xl border border-white/90 shadow-2xl space-y-1">
                     <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-2 py-1">
-                      Dịch Vụ Hoa Chuyên Nghiệp
+                      Dịch Vụ &amp; Tiện Ích Ăn Vặt
                     </div>
                     <div
                       onClick={() => {
@@ -865,23 +865,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                       }}
                       className="header-dropdown-item p-2 rounded-xl cursor-pointer flex items-center gap-2.5 group"
                     >
-                      <img src="/icons/icon-catalog-3d.png" alt="Hoa mẫu sẵn" className="w-5 h-5 object-contain shrink-0" />
+                      <img src="/icons/icon-catalog-3d.png" alt="Thực đơn" className="w-5 h-5 object-contain shrink-0" />
                       <div>
-                        <div className="item-title font-bold text-xs text-slate-800 transition-colors">Hoa Tươi Mẫu Sẵn</div>
-                        <div className="text-[10px] text-slate-400">Các mẫu hoa thiết kế sẵn mới mỗi ngày</div>
-                      </div>
-                    </div>
-                    <div
-                      onClick={() => {
-                        setIsServiceMenuOpen(false);
-                        if (onOpenPopup) onOpenPopup('custom-design');
-                      }}
-                      className="header-dropdown-item p-2 rounded-xl cursor-pointer flex items-center gap-2.5 group"
-                    >
-                      <img src="/icons/icon-services-3d.png" alt="Thiết kế riêng" className="w-5 h-5 object-contain shrink-0" />
-                      <div>
-                        <div className="item-title font-bold text-xs text-slate-800 transition-colors">Hoa Thiết Kế Theo Yêu Cầu</div>
-                        <div className="text-[10px] text-slate-400">Tự phối hoa &amp; tư vấn tone màu riêng</div>
+                        <div className="item-title font-bold text-xs text-slate-800 transition-colors">Thực Đơn Đặt Món Nhanh</div>
+                        <div className="text-[10px] text-slate-400">Đầy đủ mỳ cay, mỳ trộn, lẩu mini &amp; trà</div>
                       </div>
                     </div>
                     <div
@@ -891,23 +878,23 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                       }}
                       className="header-dropdown-item p-2 rounded-xl cursor-pointer flex items-center gap-2.5 group"
                     >
-                      <img src="/icons/icon-orders-3d.png" alt="Giao hỏa tốc" className="w-5 h-5 object-contain shrink-0" />
+                      <img src="/icons/icon-truck-3d.png" alt="Giao hỏa tốc" className="w-5 h-5 object-contain shrink-0" />
                       <div>
-                        <div className="item-title font-bold text-xs text-slate-800 transition-colors">Giao Hoa Hỏa Tốc (Từ 15P)</div>
-                        <div className="text-[10px] text-slate-400">Từ 15P nội thành &amp; 60P ngoại thành Hà Nội</div>
+                        <div className="item-title font-bold text-xs text-slate-800 transition-colors">Ship Nóng Hỏa Tốc (20-35P)</div>
+                        <div className="text-[10px] text-slate-400">Giao nhanh nội thành Hà Nội, đóng hộp giữ nhiệt</div>
                       </div>
                     </div>
                     <div
                       onClick={() => {
                         setIsServiceMenuOpen(false);
-                        if (onOpenPopup) onOpenPopup('wedding-event');
+                        if (onOpenPopup) onOpenPopup('voucher');
                       }}
                       className="header-dropdown-item p-2 rounded-xl cursor-pointer flex items-center gap-2.5 group"
                     >
-                      <img src="/icons/icon-pricing-3d.png" alt="Hoa cưới sự kiện" className="w-5 h-5 object-contain shrink-0" />
+                      <img src="/icons/icon-gift-3d.png" alt="Ưu đãi" className="w-5 h-5 object-contain shrink-0" />
                       <div>
-                        <div className="item-title font-bold text-xs text-slate-800 transition-colors">Hoa Cưới &amp; Sự Kiện</div>
-                        <div className="text-[10px] text-slate-400">Hoa cưới cầm tay, trang trí hội nghị &amp; xuất VAT</div>
+                        <div className="item-title font-bold text-xs text-slate-800 transition-colors">Voucher &amp; Tích Điểm Hội Viên</div>
+                        <div className="text-[10px] text-slate-400">Tích 1 điểm mỗi 10k, đổi mã Freeship 100%</div>
                       </div>
                     </div>
                     <div
@@ -942,7 +929,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                   ? 'text-emerald-900 bg-white/70 font-bold border border-white/85 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
                   : 'text-slate-700 hover:text-emerald-700 hover:bg-white/40'
               }`}
-              title="Về thương hiệu tiệm hoa V&V Florielle"
+              title="Về thương hiệu Quán Ăn Vặt VV"
             >
               <img src="/icons/icon-store-3d.png" alt="Giới thiệu" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />
               <span className="hidden lg:inline">Giới Thiệu</span>
@@ -953,8 +940,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
               onClick={() => {
                 if (onOpenPopup) onOpenPopup('care');
               }}
-              className="px-2 lg:px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 text-slate-700 hover:text-emerald-700 hover:bg-white/40 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-              title="Cẩm nang chăm sóc và ý nghĩa loài hoa"
+              className="px-2 lg:px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 text-slate-700 hover:text-orange-700 hover:bg-white/40 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              title="Cẩm nang món ngon & bí quyết ẩm thực"
             >
               <img src="/icons/icon-care-3d.png" alt="Cẩm nang" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />
               <span className="hidden xl:inline">Cẩm Nang</span>
@@ -968,10 +955,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
               }}
               className={`px-2 lg:px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 currentView === 'contact'
-                  ? 'text-emerald-900 bg-white/70 font-bold border border-white/85 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
-                  : 'text-slate-700 hover:text-emerald-700 hover:bg-white/40'
+                  ? 'text-orange-900 bg-white/70 font-bold border border-white/85 shadow-[0_2px_8px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]'
+                  : 'text-slate-700 hover:text-orange-700 hover:bg-white/40'
               }`}
-              title="Thông tin liên hệ & bản đồ showroom"
+              title="Thông tin liên hệ & bản đồ cơ sở"
             >
               <img src="/icons/icon-contact-3d.png" alt="Liên hệ" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />
               <span className="hidden lg:inline">Liên Hệ</span>
@@ -981,7 +968,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
             <form onSubmit={handleSearchSubmit} className="flex items-center relative flex-1 min-w-[70px] max-w-[120px] lg:max-w-[155px] xl:max-w-[185px] shrink">
               <input
                 type="text"
-                placeholder="Tìm hoa..."
+                placeholder="Tìm món ngon..."
                 value={localSearch}
                 onChange={(e) => setLocalSearch(e.target.value)}
                 className="glass-input w-full pr-8 pl-2.5 text-xs font-semibold py-1.5 rounded-xl transition-all h-[34px]"
@@ -1088,7 +1075,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                                 </span>
                               </div>
                               <p className="text-[10px] text-amber-800/90 mt-0.5 line-clamp-1">
-                                Cần xác nhận thanh toán cọc 50% để florist cắm hoa.
+                                Cần xác nhận thanh toán cọc 50% để bếp lên đơn và nấu nóng.
                               </p>
                             </div>
                           </div>
@@ -1102,23 +1089,23 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                               </div>
                               <p className="text-xs font-medium text-slate-600">Chưa có thông báo nghiệp vụ nào mới</p>
                               <p className="text-[10px] text-slate-400 leading-snug px-3">
-                                Hệ thống sẽ gửi chuông báo khi có đơn hoa mới hoặc giao dịch thanh toán cọc VietQR.
+                                Hệ thống sẽ gửi chuông báo khi có đơn món mới hoặc giao dịch thanh toán cọc VietQR.
                               </p>
                             </div>
                           ) : (
                             <div className="p-3 text-left space-y-2.5">
-                              <div className="p-3 rounded-2xl bg-gradient-to-tr from-emerald-50 via-teal-50 to-emerald-100/60 border border-emerald-200/90 shadow-xs">
-                                <div className="flex items-center gap-1.5 font-bold text-xs text-emerald-950">
-                                  <Gift className="w-4 h-4 text-emerald-600 shrink-0" />
+                              <div className="p-3 rounded-2xl bg-gradient-to-tr from-orange-50 via-amber-50 to-orange-100/60 border border-orange-200/90 shadow-xs">
+                                <div className="flex items-center gap-1.5 font-bold text-xs text-orange-950">
+                                  <Gift className="w-4 h-4 text-orange-600 shrink-0" />
                                   <span>Voucher Chào Mừng Khách Mới</span>
                                 </div>
-                                <p className="text-[11px] text-emerald-800/90 mt-1 leading-snug">
-                                  Nhập mã <strong className="font-black text-emerald-950 bg-emerald-200/80 px-1 py-0.2 rounded">FREESHIP30K</strong> giảm 30.000đ phí giao hoa tốc hành cho đơn đặt hôm nay!
+                                <p className="text-[11px] text-orange-800/90 mt-1 leading-snug">
+                                  Nhập mã <strong className="font-black text-orange-950 bg-orange-200/80 px-1 py-0.2 rounded">ANVATNEW</strong> giảm 20.000đ cho đơn đầu tiên hôm nay!
                                 </p>
                               </div>
                               <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/60 text-slate-500 text-[10.5px] leading-snug flex items-center gap-2">
-                                <Flower2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                                <span>Tiến độ cắm hoa &amp; giao hoa sẽ được cập nhật liên tục tại đây sau khi bạn đặt hoa.</span>
+                                <UtensilsCrossed className="w-4 h-4 text-orange-600 shrink-0" />
+                                <span>Tiến độ nấu món &amp; giao hỏa tốc sẽ được cập nhật liên tục tại đây sau khi bạn đặt món.</span>
                               </div>
                             </div>
                           )

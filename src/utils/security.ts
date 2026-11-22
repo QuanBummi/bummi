@@ -111,7 +111,7 @@ export function isDeviceTrusted(): boolean {
   if (typeof window === 'undefined') return true;
   try {
     const currentFp = getDeviceFingerprint();
-    const raw = localStorage.getItem('vvf_trusted_admin_devices');
+    const raw = localStorage.getItem('vv_anvat_trusted_admin_devices');
     if (!raw) return false;
     const devices: TrustedAdminDevice[] = JSON.parse(raw);
     const now = Date.now();
@@ -125,7 +125,7 @@ export function trustCurrentDevice(days = 30, deviceName?: string): void {
   if (typeof window === 'undefined') return;
   try {
     const currentFp = getDeviceFingerprint();
-    const raw = localStorage.getItem('vvf_trusted_admin_devices');
+    const raw = localStorage.getItem('vv_anvat_trusted_admin_devices');
     const devices: TrustedAdminDevice[] = raw ? JSON.parse(raw) : [];
     const now = Date.now();
     const filtered = devices.filter((d) => d.expiresAt > now && d.fingerprint !== currentFp);
@@ -133,9 +133,9 @@ export function trustCurrentDevice(days = 30, deviceName?: string): void {
       fingerprint: currentFp,
       trustedAt: now,
       expiresAt: now + days * 24 * 60 * 60 * 1000,
-      deviceName: deviceName || 'Thiết bị Quản Trị V&V'
+      deviceName: deviceName || 'Thiết bị Quản Trị Quán VV'
     });
-    localStorage.setItem('vvf_trusted_admin_devices', JSON.stringify(filtered));
+    localStorage.setItem('vv_anvat_trusted_admin_devices', JSON.stringify(filtered));
   } catch (e) {}
 }
 
@@ -150,8 +150,8 @@ export interface BruteForceState {
   remainingSeconds: number;
 }
 
-const BRUTE_FORCE_KEY_ATTEMPTS = 'vvf_admin_failed_attempts';
-const BRUTE_FORCE_KEY_LOCKOUT = 'vvf_admin_lockout_until';
+const BRUTE_FORCE_KEY_ATTEMPTS = 'vv_anvat_admin_failed_attempts';
+const BRUTE_FORCE_KEY_LOCKOUT = 'vv_anvat_admin_lockout_until';
 const MAX_FAILED_ATTEMPTS = 5;
 const LOCKOUT_DURATION_MS = 15 * 60 * 1000; // 15 phút
 
@@ -204,7 +204,7 @@ export function resetBruteForceAttempts(): void {
 // 3. HMAC DATA INTEGRITY CHECKSUM (Chống sửa điểm & voucher F12)
 // -------------------------------------------------------------
 
-const SECRET_INTEGRITY_SALT = 'VVF_SECURE_HMAC_SALT_2026_KEY_FLORIELLE';
+const SECRET_INTEGRITY_SALT = 'VV_ANVAT_SECURE_HMAC_SALT_2026';
 
 export function generateDataSignature(data: {
   accountCode?: string;

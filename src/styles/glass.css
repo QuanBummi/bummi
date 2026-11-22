@@ -4,20 +4,20 @@
    ========================================================================== */
 
 :root {
-  --primary-color: #059669;
-  --primary-hover: #047857;
-  --primary-light: #ecfdf5;
-  --primary-glow: rgba(5, 150, 105, 0.22);
+  --primary-color: #ea580c;
+  --primary-hover: #c2410c;
+  --primary-light: #fff7ed;
+  --primary-glow: rgba(234, 88, 12, 0.25);
   
   --accent-rose: #e11d48;
-  --accent-gold: #d97706;
+  --accent-gold: #f59e0b;
   --accent-purple: #7c3aed;
 
   --text-main: #0f172a;
   --text-muted: #64748b;
   --text-light: #94a3b8;
 
-  /* Frosted Glass Layers (Luminous Botanical Glass) */
+  /* Frosted Glass Layers (Luminous Botanical & Snack Glass) */
   --glass-bg: rgba(255, 255, 255, 0.72);
   --glass-bg-subtle: rgba(255, 255, 255, 0.55);
   --glass-bg-card: rgba(255, 255, 255, 0.75);
@@ -27,10 +27,10 @@
   --glass-border: rgba(255, 255, 255, 0.9);
   --glass-border-subtle: rgba(255, 255, 255, 0.75);
   
-  /* Specular Highlight Shadows (Apple-level Glossy Beveled Glass) */
-  --glass-shadow: 0 12px 36px -8px rgba(16, 185, 129, 0.09), 0 4px 14px -2px rgba(15, 23, 42, 0.04), inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.95);
-  --glass-shadow-lg: 0 25px 60px -15px rgba(15, 23, 42, 0.12), 0 10px 25px -5px rgba(5, 150, 105, 0.08), inset 0 1.5px 1px 0 rgba(255, 255, 255, 1);
-  --glass-shadow-hover: 0 20px 48px -10px rgba(5, 150, 105, 0.18), 0 8px 18px -4px rgba(15, 23, 42, 0.06), inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 1);
+  /* Specular Highlight Shadows (Apple-level Glossy Beveled Glass with Warm Golden Amber Glow) */
+  --glass-shadow: 0 12px 36px -8px rgba(245, 158, 11, 0.12), 0 4px 14px -2px rgba(15, 23, 42, 0.04), inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.95);
+  --glass-shadow-lg: 0 25px 60px -15px rgba(15, 23, 42, 0.12), 0 10px 25px -5px rgba(234, 88, 12, 0.10), inset 0 1.5px 1px 0 rgba(255, 255, 255, 1);
+  --glass-shadow-hover: 0 20px 48px -10px rgba(234, 88, 12, 0.20), 0 8px 18px -4px rgba(15, 23, 42, 0.06), inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 1);
 
   /* Soft Rounded Radiuses */
   --radius-xs: 10px;
@@ -137,15 +137,15 @@
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
 }
 
-/* Glowing Emerald Jewel Glass Button (Cart, Primary CTA) */
+/* Glowing Golden Amber Jewel Glass Button (Cart, Primary CTA) */
 .glass-btn-emerald-jewel {
-  background: linear-gradient(135deg, #059669 0%, #10b981 55%, #14b8a6 100%);
+  background: linear-gradient(135deg, #ea580c 0%, #f97316 50%, #f59e0b 100%);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.45);
   box-shadow: 
     inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.6),
     inset 0 -1.5px 1px 0 rgba(0, 0, 0, 0.15),
-    0 8px 25px -4px rgba(5, 150, 105, 0.42);
+    0 8px 25px -4px rgba(234, 88, 12, 0.42);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -154,11 +154,11 @@
 }
 
 .glass-btn-emerald-jewel:hover {
-  background: linear-gradient(135deg, #047857 0%, #059669 55%, #0d9488 100%);
+  background: linear-gradient(135deg, #c2410c 0%, #ea580c 50%, #d97706 100%);
   transform: translateY(-1.5px) scale(1.03);
   box-shadow: 
     inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.75),
-    0 12px 30px -2px rgba(5, 150, 105, 0.52);
+    0 12px 30px -2px rgba(234, 88, 12, 0.52);
 }
 
 .glass-btn-emerald-jewel:active {
@@ -193,16 +193,16 @@
     0 8px 22px 0 rgba(244, 63, 94, 0.22);
 }
 
-/* Emerald Translucent Glass Pill (VIP Customer Profile, Active State) */
+/* Amber/Orange Translucent Glass Pill (VIP Customer Profile, Active State) */
 .glass-btn-emerald-pill {
-  background: linear-gradient(135deg, rgba(236, 253, 245, 0.94) 0%, rgba(209, 250, 229, 0.82) 100%);
+  background: linear-gradient(135deg, rgba(255, 247, 237, 0.94) 0%, rgba(254, 243, 199, 0.82) 100%);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(167, 243, 208, 0.95);
-  color: #065f46;
+  border: 1px solid rgba(253, 186, 116, 0.95);
+  color: #9a3412;
   box-shadow: 
     inset 0 1.5px 1px 0 rgba(255, 255, 255, 1),
-    0 4px 14px 0 rgba(5, 150, 105, 0.12);
+    0 4px 14px 0 rgba(234, 88, 12, 0.12);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -212,13 +212,13 @@
 }
 
 .glass-btn-emerald-pill:hover {
-  background: linear-gradient(135deg, rgba(209, 250, 229, 0.98) 0%, rgba(167, 243, 208, 0.92) 100%);
-  border-color: rgba(5, 150, 105, 0.5);
-  color: #047857;
+  background: linear-gradient(135deg, rgba(254, 237, 213, 0.98) 0%, rgba(253, 186, 116, 0.92) 100%);
+  border-color: rgba(234, 88, 12, 0.5);
+  color: #7c2d12;
   transform: translateY(-1.5px);
   box-shadow: 
     inset 0 1.5px 1px 0 rgba(255, 255, 255, 1),
-    0 8px 22px 0 rgba(5, 150, 105, 0.2);
+    0 8px 22px 0 rgba(234, 88, 12, 0.2);
 }
 
 /* Purple Translucent Glass Pill (Admin Portal Button) */

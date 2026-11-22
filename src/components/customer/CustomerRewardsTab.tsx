@@ -78,7 +78,7 @@ export const CustomerRewardsTab: React.FC<CustomerRewardsTabProps> = ({
           <h4 className="font-bold text-sm text-slate-900 mt-1">{item.title}</h4>
 
           <p className="text-[11px] text-slate-500 mt-0.5">
-            Áp dụng cho đơn hoa từ {formatPrice(item.minOrder)} tại Hà Nội.
+            Áp dụng cho đơn ăn vặt từ {formatPrice(item.minOrder)} tại Hà Nội.
           </p>
 
           {isHighValue && (
@@ -137,12 +137,12 @@ export const CustomerRewardsTab: React.FC<CustomerRewardsTabProps> = ({
         </div>
       )}
 
-      {/* Group 2: Voucher Hoa Tươi */}
+      {/* Group 2: Voucher Ăn Vặt */}
       {flowerRewards.length > 0 && (
         <div className="space-y-3 pt-2">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-800">
-            <Tag className="w-4 h-4 text-emerald-600" />
-            <span>🌸 Voucher Giảm Trực Tiếp Tiền Hoa (50K - 1.000.000₫)</span>
+          <div className="flex items-center gap-1.5 text-xs font-bold text-orange-800">
+            <Tag className="w-4 h-4 text-orange-600" />
+            <span>🍜 Voucher Giảm Trực Tiếp Tiền Món (10K - 100.000₫)</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {flowerRewards.map(renderRewardCard)}

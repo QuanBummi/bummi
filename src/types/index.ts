@@ -1,4 +1,4 @@
-export type CategoryId = 'all' | 'khai-truong' | 'sinh-nhat' | 'tinh-yeu' | 'lan-ho-diep' | 'chuc-mung' | 'chia-buon' | string;
+export type CategoryId = 'all' | 'my-cay' | 'my-tron' | 'lau-mini' | 'an-vat-chien' | 'tra-tra-sua' | 'combo-nhom' | 'khai-truong' | 'sinh-nhat' | 'tinh-yeu' | 'lan-ho-diep' | 'chuc-mung' | 'chia-buon' | string;
 
 export interface FlowerCategory {
   id: CategoryId;

@@ -11,6 +11,7 @@ import {
   Eye,
   Sliders,
   Flower2,
+  UtensilsCrossed,
   Layout,
   Globe
 } from 'lucide-react';
@@ -161,51 +162,51 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
   const { settings, updateSettings } = useStore();
 
   const [draft, setDraft] = useState<BrandingData>(() => {
-    const saved = localStorage.getItem('vvf_branding_config');
+    const saved = localStorage.getItem('vv_anvat_branding_config');
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
         return {
-          brandName: parsed.brandName || settings?.name || 'V&V Florielle',
-          tagline: parsed.tagline || settings?.tagline || settings?.slogan || 'Flowers that speak from the heart',
-          logoHorizontalUrl: parsed.logoHorizontalUrl || parsed.logoUrl || settings?.logoHorizontalUrl || '/logo-vvflorielle-horizontal.webp',
+          brandName: parsed.brandName || settings?.name || 'Quán Ăn Vặt VV',
+          tagline: parsed.tagline || settings?.tagline || settings?.slogan || 'Món Ngon Giới Trẻ • Mỳ Cay & Lẩu Mini Ship Nóng',
+          logoHorizontalUrl: parsed.logoHorizontalUrl || parsed.logoUrl || settings?.logoHorizontalUrl || '/logo.png',
           logoVerticalUrl: parsed.logoVerticalUrl || settings?.logoVerticalUrl || '/logo.png',
-          faviconUrl: parsed.faviconUrl || parsed.miniLogoUrl || settings?.faviconUrl || '/logo-vvflorielle-square.webp',
-          floralCornerTopImage: parsed.floralCornerTopImage || settings?.floralCornerTopImage || '/images/floral/floral-corner-rose-peony.webp',
-          floralCornerTopLeftImage: parsed.floralCornerTopLeftImage || settings?.floralCornerTopLeftImage || parsed.floralCornerTopImage || settings?.floralCornerTopImage || '/images/floral/floral-corner-rose-peony.webp',
-          floralCornerTopRightImage: parsed.floralCornerTopRightImage || settings?.floralCornerTopRightImage || parsed.floralCornerTopImage || settings?.floralCornerTopImage || '/images/floral/floral-corner-rose-peony.webp',
-          floralCornerTopRightFlip: parsed.floralCornerTopRightFlip !== undefined ? parsed.floralCornerTopRightFlip : settings?.floralCornerTopRightFlip !== undefined ? settings.floralCornerTopRightFlip : true,
-          primaryColor: parsed.primaryColor || settings?.primaryColor || '#059669',
-          secondaryColor: parsed.secondaryColor || settings?.secondaryColor || '#047857',
-          bgColor: parsed.bgColor || '#f0fdf4',
+          faviconUrl: parsed.faviconUrl || parsed.miniLogoUrl || settings?.faviconUrl || '/logo.png',
+          floralCornerTopImage: parsed.floralCornerTopImage || settings?.floralCornerTopImage || '',
+          floralCornerTopLeftImage: parsed.floralCornerTopLeftImage || settings?.floralCornerTopLeftImage || '',
+          floralCornerTopRightImage: parsed.floralCornerTopRightImage || settings?.floralCornerTopRightImage || '',
+          floralCornerTopRightFlip: parsed.floralCornerTopRightFlip !== undefined ? parsed.floralCornerTopRightFlip : false,
+          primaryColor: parsed.primaryColor || settings?.primaryColor || '#ea580c',
+          secondaryColor: parsed.secondaryColor || settings?.secondaryColor || '#f59e0b',
+          bgColor: parsed.bgColor || '#fff7ed',
           navGlassColor: parsed.navGlassColor || 'rgba(255, 255, 255, 0.94)',
-          fontFamily: parsed.fontFamily || settings?.fontFamily || 'Playfair Display',
+          fontFamily: parsed.fontFamily || settings?.fontFamily || 'Plus Jakarta Sans',
           customFontUrl: parsed.customFontUrl,
           customFontName: parsed.customFontName
         };
       } catch {}
     }
     return {
-      brandName: settings?.name || 'V&V Florielle',
-      tagline: settings?.tagline || settings?.slogan || 'Flowers that speak from the heart',
-      logoHorizontalUrl: settings?.logoHorizontalUrl || '/logo-vvflorielle-horizontal.webp',
+      brandName: settings?.name || 'Quán Ăn Vặt VV',
+      tagline: settings?.tagline || settings?.slogan || 'Món Ngon Giới Trẻ • Mỳ Cay & Lẩu Mini Ship Nóng',
+      logoHorizontalUrl: settings?.logoHorizontalUrl || '/logo.png',
       logoVerticalUrl: settings?.logoVerticalUrl || '/logo.png',
-      faviconUrl: settings?.faviconUrl || '/logo-vvflorielle-square.webp',
-      floralCornerTopImage: settings?.floralCornerTopImage || '/images/floral/floral-corner-rose-peony.webp',
-      floralCornerTopLeftImage: settings?.floralCornerTopLeftImage || settings?.floralCornerTopImage || '/images/floral/floral-corner-rose-peony.webp',
-      floralCornerTopRightImage: settings?.floralCornerTopRightImage || settings?.floralCornerTopImage || '/images/floral/floral-corner-rose-peony.webp',
-      floralCornerTopRightFlip: settings?.floralCornerTopRightFlip !== undefined ? settings.floralCornerTopRightFlip : true,
-      primaryColor: settings?.primaryColor || '#059669',
-      secondaryColor: settings?.secondaryColor || '#047857',
-      bgColor: '#f0fdf4',
+      faviconUrl: settings?.faviconUrl || '/logo.png',
+      floralCornerTopImage: settings?.floralCornerTopImage || '',
+      floralCornerTopLeftImage: settings?.floralCornerTopLeftImage || '',
+      floralCornerTopRightImage: settings?.floralCornerTopRightImage || '',
+      floralCornerTopRightFlip: false,
+      primaryColor: settings?.primaryColor || '#ea580c',
+      secondaryColor: settings?.secondaryColor || '#f59e0b',
+      bgColor: '#fff7ed',
       navGlassColor: 'rgba(255, 255, 255, 0.94)',
-      fontFamily: settings?.fontFamily || 'Playfair Display'
+      fontFamily: settings?.fontFamily || 'Plus Jakarta Sans'
     };
   });
 
   const [saving, setSaving] = useState(false);
   const [activeFloralTab, setActiveFloralTab] = useState<'both' | 'left' | 'right'>('both');
-  const [demoText, setDemoText] = useState('V&V Florielle - Tiệm Hoa Nghệ Thuật');
+  const [demoText, setDemoText] = useState('Quán Ăn Vặt VV - Món Ngon Giới Trẻ');
 
   // Apply font to DOM dynamically for preview
   const applyFont = (fontFamily: string, customDataUrl?: string, customName?: string) => {
@@ -368,7 +369,7 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
   const handleSave = () => {
     setSaving(true);
     try {
-      localStorage.setItem('vvf_branding_config', JSON.stringify(draft));
+      localStorage.setItem('vv_anvat_branding_config', JSON.stringify(draft));
 
       // Cập nhật cấu hình cửa hàng toàn cục (Đồng bộ Logo Ngang, Dọc, Favicon, Hệ Màu, Font & Cụm Hoa Góc)
       updateSettings({
@@ -415,22 +416,22 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
 
   const handleResetDefaults = () => {
     const def: BrandingData = {
-      brandName: 'V&V Florielle',
-      tagline: 'Flowers that speak from the heart',
-      logoHorizontalUrl: '/logo-vvflorielle-horizontal.webp',
+      brandName: 'Quán Ăn Vặt VV',
+      tagline: 'Món Ngon Giới Trẻ • Mỳ Cay & Lẩu Mini Ship Nóng',
+      logoHorizontalUrl: '/logo.png',
       logoVerticalUrl: '/logo.png',
-      faviconUrl: '/logo-vvflorielle-square.webp',
-      floralCornerTopImage: '/images/floral/floral-corner-rose-peony.webp',
-      floralCornerTopLeftImage: '/images/floral/floral-corner-rose-peony.webp',
-      floralCornerTopRightImage: '/images/floral/floral-corner-rose-peony.webp',
-      primaryColor: '#059669',
-      secondaryColor: '#047857',
-      bgColor: '#f0fdf4',
+      faviconUrl: '/logo.png',
+      floralCornerTopImage: '',
+      floralCornerTopLeftImage: '',
+      floralCornerTopRightImage: '',
+      primaryColor: '#ea580c',
+      secondaryColor: '#f59e0b',
+      bgColor: '#fff7ed',
       navGlassColor: 'rgba(255, 255, 255, 0.94)',
-      fontFamily: 'Playfair Display'
+      fontFamily: 'Plus Jakarta Sans'
     };
     setDraft(def);
-    localStorage.removeItem('vvf_branding_config');
+    localStorage.removeItem('vv_anvat_branding_config');
     applyTheme({
       primaryColor: def.primaryColor,
       secondaryColor: def.secondaryColor,
@@ -502,7 +503,7 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-t-xl bg-slate-200/90 border-t border-x border-slate-300 text-xs font-semibold text-slate-700 shadow-2xs">
             <img src={draft.faviconUrl} alt="Favicon preview" className="w-4 h-4 rounded-full object-contain border border-slate-300 bg-white" />
             <span className="text-[11px] font-bold truncate max-w-[220px]">
-              {draft.brandName} - Tiệm Hoa Nghệ Thuật &amp; Thiết Kế Hoa
+              {draft.brandName} - Món Ngon Giới Trẻ &amp; Mỳ Cay Lẩu Mini
             </span>
           </div>
         </div>
@@ -523,29 +524,29 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] text-slate-400 font-semibold hidden md:inline">Trang chủ • Mẫu hoa • Dịch vụ</span>
+              <span className="text-[10px] text-slate-400 font-semibold hidden md:inline">Trang chủ • Thực đơn • Tiện ích</span>
               <span
                 className="text-[11px] font-bold px-3 py-1 rounded-full text-white shadow-2xs"
                 style={{ backgroundColor: draft.primaryColor }}
               >
-                Đặt hoa ngay
+                Đặt món ngay
               </span>
             </div>
           </div>
         </div>
 
-        {/* Row 3: Mô phỏng Footer / Thiệp hoa với Logo Dọc */}
+        {/* Row 3: Mô phỏng Footer / Tem nhãn với Logo Dọc */}
         <div>
           <span className="text-[10.5px] font-bold text-slate-600 mb-1.5 block">
-            3. Mô phỏng Chân Trang (Footer) &amp; Thiệp Hoa với Logo Dọc / Khối Vuông:
+            3. Mô phỏng Chân Trang (Footer) &amp; Tem Dán Hộp Món Ăn với Logo Dọc / Khối Vuông:
           </span>
           <div className="p-3 rounded-2xl bg-slate-50/90 border border-slate-200/80 shadow-xs flex items-center gap-3">
             <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 shadow-2xs flex items-center justify-center p-1 shrink-0">
               <img src={draft.logoVerticalUrl} alt="Logo Dọc preview" className="w-full h-full object-contain" />
             </div>
             <div className="text-[11px] text-slate-600 leading-relaxed min-w-0">
-              <p className="font-bold text-slate-800">{draft.brandName} • Tiệm Hoa Nghệ Thuật</p>
-              <p className="text-[10px] text-slate-500">Logo dọc tối ưu in thiệp chúc mừng, phong bì và chân trang website.</p>
+              <p className="font-bold text-slate-800">{draft.brandName} • Món Ngon Giới Trẻ</p>
+              <p className="text-[10px] text-slate-500">Logo dọc tối ưu in tem dán hộp giữ nhiệt, bao bì và chân trang website.</p>
             </div>
           </div>
         </div>
@@ -556,21 +557,21 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
         {/* Khối 1: Thông tin thương hiệu & Slogan */}
         <div className="glass-panel p-5 rounded-[24px] space-y-4 border border-slate-200/80 bg-white/90">
           <div className="flex items-center gap-2 border-b border-slate-100 pb-2.5">
-            <span className="p-1.5 rounded-lg bg-emerald-100 text-emerald-800">
-              <Flower2 className="w-4 h-4" />
+            <span className="p-1.5 rounded-lg bg-orange-100 text-orange-800">
+              <UtensilsCrossed className="w-4 h-4" />
             </span>
             <h3 className="text-sm font-bold text-slate-900">1. Thông Tin Thương Hiệu</h3>
           </div>
 
           <div className="space-y-3 text-xs">
             <div>
-              <label className="block text-slate-600 font-bold mb-1">Tên Tiệm Hoa (Thương hiệu công khai)</label>
+              <label className="block text-slate-600 font-bold mb-1">Tên Quán Ăn (Thương hiệu công khai)</label>
               <input
                 type="text"
                 value={draft.brandName}
                 onChange={(e) => setDraft({ ...draft, brandName: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-emerald-500 focus:outline-none text-xs font-medium"
-                placeholder="V&V Florielle"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-orange-500 focus:outline-none text-xs font-medium"
+                placeholder="Quán Ăn Vặt VV"
               />
             </div>
 
@@ -580,8 +581,8 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
                 type="text"
                 value={draft.tagline}
                 onChange={(e) => setDraft({ ...draft, tagline: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-emerald-500 focus:outline-none text-xs font-medium"
-                placeholder="Flowers that speak from the heart"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-orange-500 focus:outline-none text-xs font-medium"
+                placeholder="Món Ngon Giới Trẻ • Mỳ Cay & Lẩu Mini Ship Nóng"
               />
             </div>
           </div>
@@ -682,7 +683,7 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
 
           {/* Preset Buttons */}
           <div className="space-y-2">
-            <label className="block text-[11px] text-slate-500 font-bold">Chọn Bảng Màu Mẫu Của Tiệm Hoa:</label>
+            <label className="block text-[11px] text-slate-500 font-bold">Chọn Bảng Màu Mẫu Của Quán:</label>
             <div className="grid grid-cols-2 gap-2">
               {PRESET_THEMES.map((theme) => (
                 <button
@@ -776,12 +777,12 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
                   type="text"
                   value={demoText}
                   onChange={(e) => setDemoText(e.target.value)}
-                  placeholder="Ví dụ: V&V Florielle - Tiệm Hoa Nghệ Thuật Hà Nội"
+                  placeholder="Ví dụ: Quán Ăn Vặt VV - Món Ngon Cầu Giấy"
                   className="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-200 focus:border-sky-500 focus:outline-none bg-slate-50/80 font-medium text-slate-800"
                 />
                 <button
                   type="button"
-                  onClick={() => setDemoText('V&V Florielle - Tiệm Hoa Nghệ Thuật')}
+                  onClick={() => setDemoText('Quán Ăn Vặt VV - Món Ngon Giới Trẻ')}
                   className="px-3 py-2 text-[11px] rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 font-bold shrink-0 transition-colors cursor-pointer"
                 >
                   Mặc định
@@ -935,7 +936,7 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
 
             {/* Center title demo */}
             <div className="text-center px-2">
-              <span className="text-[10px] uppercase font-extrabold tracking-wider text-emerald-700 block">V&amp;V Florielle</span>
+              <span className="text-[10px] uppercase font-extrabold tracking-wider text-orange-700 block">Quán Ăn Vặt VV</span>
               <span className="text-xs sm:text-sm font-bold text-slate-800" style={{ fontFamily: draft.fontFamily }}>
                 Mẫu Xem Trước Góc Đầu Trang
               </span>

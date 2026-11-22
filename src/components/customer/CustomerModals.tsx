@@ -90,7 +90,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
                 Chỉnh Sửa Hồ Sơ Cá Nhân
               </h3>
               <p className="text-[11px] text-slate-500">
-                Cập nhật thông tin để tiệm hoa phục vụ bạn chu đáo nhất
+                Cập nhật thông tin để quán phục vụ bạn chu đáo nhất
               </p>
             </div>
           </div>
@@ -189,13 +189,13 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
 
             <div>
               <label className="text-xs font-semibold text-slate-700 block mb-1">
-                Sở thích / Phong cách hoa tươi ưa chuộng
+                Món ăn ưa thích & khẩu vị riêng
               </label>
               <input
                 type="text"
                 value={editNotes}
                 onChange={(e) => setEditNotes(e.target.value)}
-                placeholder="VD: Tone pastel, hoa hồng Ohara, cúc họa mi..."
+                placeholder="VD: Mỳ cay cấp 2, nhiều sốt bơ tỏi, ít đá, nhiều kim chi..."
                 className="glass-input w-full text-xs py-2 px-3 rounded-xl"
               />
             </div>
@@ -305,7 +305,7 @@ export const AddressBookModal: React.FC<AddressBookModalProps> = ({
                 Sổ Địa Chỉ Người Nhận ({savedAddresses.length}/3)
               </h3>
               <p className="text-[11px] text-slate-500">
-                Chọn nhanh người nhận khi đặt hoa hoặc gửi hoa giấu tên bí mật
+                Chọn nhanh người nhận khi đặt món hoặc giao tặng bạn bè
               </p>
             </div>
           </div>
@@ -586,7 +586,7 @@ export const AddEditAddressModal: React.FC<AddEditAddressModalProps> = ({
                   onChange={(e) => setAddrIsDefault(e.target.checked)}
                   className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 w-4 h-4 cursor-pointer"
                 />
-                <span>Đặt làm địa chỉ nhận hoa mặc định</span>
+                <span>Đặt làm địa chỉ nhận món mặc định</span>
               </label>
             </div>
           </div>

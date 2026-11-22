@@ -4,7 +4,7 @@ import {
   Eye,
   LogOut,
   ShieldCheck,
-  Flower2,
+  UtensilsCrossed,
   Layers,
   Sparkles,
   Store,
@@ -47,22 +47,22 @@ export const ManagementDock: React.FC<ManagementDockProps> = ({ role }) => {
           <div
             onClick={handleReturnToStore}
             className="flex items-center gap-2 cursor-pointer group py-1"
-            title="Bấm để xem giao diện khách mua hoa"
+            title="Bấm để xem giao diện khách đặt món"
           >
-            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-emerald-700/15 group-hover:scale-105 transition-transform shrink-0">
-              {isOwner ? <Flower2 className="w-4.5 h-4.5 sm:w-5 sm:h-5" /> : <Layers className="w-4.5 h-4.5 sm:w-5 sm:h-5" />}
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-orange-600 to-amber-500 flex items-center justify-center text-white shadow-md shadow-orange-700/15 group-hover:scale-105 transition-transform shrink-0">
+              {isOwner ? <UtensilsCrossed className="w-4.5 h-4.5 sm:w-5 sm:h-5" /> : <Layers className="w-4.5 h-4.5 sm:w-5 sm:h-5" />}
             </div>
             <div>
               <div className="flex items-center gap-1.5 sm:gap-2">
-                <span className="font-serif font-black text-xs sm:text-base tracking-wide text-emerald-950">
-                  V&amp;V Florielle
+                <span className="font-sans font-black text-xs sm:text-base tracking-wide text-slate-900">
+                  Quán Ăn Vặt VV
                 </span>
-                <span className="text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/80">
-                  {isOwner ? 'Boutique' : 'Studio'}
+                <span className="text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full bg-orange-50 text-orange-800 border border-orange-200/80">
+                  {isOwner ? 'Bếp Quán' : 'Admin'}
                 </span>
               </div>
               <div className="text-[9.5px] sm:text-[11px] text-slate-500 font-medium">
-                {isOwner ? 'Bảng Quản Lý Chủ Tiệm' : 'Trung Tâm Quản Trị'}
+                {isOwner ? 'Bảng Quản Lý Chủ Quán' : 'Trung Tâm Quản Trị'}
               </div>
             </div>
           </div>

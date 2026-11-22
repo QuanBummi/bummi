@@ -63,11 +63,11 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
     let searchKeywords: string[] = [];
     if (typeof window !== 'undefined') {
       try {
-        const rawViewed = localStorage.getItem('vvf_recently_viewed_product_ids');
+        const rawViewed = localStorage.getItem('vv_anvat_recently_viewed_product_ids');
         if (rawViewed) viewedIds = JSON.parse(rawViewed);
       } catch {}
       try {
-        const rawSearch = localStorage.getItem('vvf_search_history');
+        const rawSearch = localStorage.getItem('vv_anvat_search_history');
         if (rawSearch) searchKeywords = JSON.parse(rawSearch);
       } catch {}
     }

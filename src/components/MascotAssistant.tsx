@@ -30,43 +30,42 @@ interface MascotMessage {
 
 const FAQ_CHIPS = [
   {
-    q: 'Giao hoa trong bao lâu?',
-    a: 'V&V Florielle giao hoa hỏa tốc chỉ từ 15 phút tại nội thành và 60 phút ngoại thành Hà Nội. Trước khi shipper giao đi, Florist luôn chụp ảnh gửi mẫu hoàn thiện thực tế qua Zalo cho bạn duyệt ưng ý 100% mới xuất phát bạn nhé! 💕'
+    q: 'Giao đồ ăn trong bao lâu?',
+    a: 'Quán Ăn Vặt VV giao nhanh chỉ từ 20 đến 35 phút tại nội thành Hà Nội. Mọi món ăn đều được đóng hộp giữ nhiệt cẩn thận, tách nước dùng riêng và tặng kèm sốt bơ tỏi, kim chi giòn ngon bạn nhé! 🍜'
   },
   {
-    q: 'Khoảng cách ship & phí giao?',
-    a: 'Tiệm xuất phát từ cửa hàng trung tâm. Bán kính dưới 3km đơn từ 400.000đ được Miễn Phí Vận Chuyển (Freeship). Từ 3 - 7km: 35k; 7 - 12km: 50k. Từ 20 - 50km có cảnh báo chất lượng hoa tươi. Trên 50km vui lòng liên hệ Hotline tiệm để được phục vụ chuyến xe chuyên dụng!'
+    q: 'Chọn cấp độ cay thế nào?',
+    a: 'Quán có 7 cấp độ mỳ cay: Cấp 0 (không cay cho bạn thích vị thanh ngọt), Cấp 1 (cay the nhẹ dễ ăn), Cấp 2 (cay vừa chuẩn vị Hàn, được ưa chuộng nhất), Cấp 3 (cay xé lưỡi cho cao thủ), Cấp 5-7 (thử thách bản lĩnh cực hạn)! 🌶️'
   },
   {
-    q: 'Chất lượng hoa tại tiệm thế nào?',
-    a: 'V&V Florielle tuyển chọn hoa tươi loại 1 nhập mới mỗi sáng tại Hà Nội & hoa ngoại nhập khẩu, cùng các dòng hoa sáp thơm nghệ thuật lưu hương 3-5 năm và hoa lụa cao cấp tinh tế. Tiệm cam kết bảo hành đổi mới 100% trong 2H nếu hoa bị lỗi hoặc không đúng mẫu yêu cầu!'
+    q: 'Đồ ăn có đảm bảo vệ sinh?',
+    a: 'Quán Ăn Vặt VV cam kết 100% nguyên liệu tươi mới nhập trong ngày: thịt bò Mỹ, tôm mực tươi giòn, rau củ sạch. Đồ chiên sử dụng dầu mới ráo dầu, đạt chuẩn an toàn vệ sinh thực phẩm!'
   },
   {
-    q: 'Cách cọc đơn qua VietQR?',
-    a: 'Sau khi chọn hoa và bấm Đặt hàng, bạn chỉ cần quét mã VietQR tự động. Tiệm hỗ trợ cọc trước 50% hoặc thanh toán đủ 100%. Trợ lý AI và Florist sẽ đối soát biên lai tự động trong 2 phút và chuyển sang cắm hoa ngay nha!'
+    q: 'Phí ship & mã giảm giá?',
+    a: 'Đơn từ 150.000đ trong bán kính 3km được Miễn Phí Vận Chuyển (Freeship)! Bạn nhớ áp dụng mã ANVATNEW giảm 20k cho khách mới và FREESHIP15K nhé!'
   },
   {
-    q: 'Gửi hoa tặng hộ & Giấu tên?',
-    a: 'Bạn chỉ cần tích chọn "Gửi hoa tặng hộ", sau đó chọn "Tặng bí mật (Ẩn danh)". Tiệm hoa sẽ giữ kín 100% danh tính của bạn, người nhận sẽ không biết ai gửi hoa mà chỉ nhận được bó hoa xinh cùng lời chúc ngọt ngào!'
+    q: 'Lẩu mini mang về có tặng bếp?',
+    a: 'Có bạn nha! Mỗi set lẩu mini mang về đều được quán tặng kèm bếp cồn mini, cồn thạch và nước dùng đóng chai tiện lợi, chỉ cần châm lửa là sôi sùng sục ngay tại phòng trọ hoặc công ty!'
   },
   {
     q: 'Đặc quyền Hội viên & Tích điểm?',
-    a: 'Mỗi 10.000đ khi mua hoa bạn được tích lũy 1 điểm. Xác thực OTP sẽ mở khóa 100% giá trị điểm để đổi mã Freeship, nhận quà sinh nhật 100% Freeship và lưu sẵn tối đa 3 mẫu địa chỉ người nhận không cần OTP lại!'
+    a: 'Mỗi 10.000đ khi đặt món bạn được tích lũy 1 điểm thưởng. Điểm thưởng dùng để đổi mã Freeship 100%, voucher giảm giá và nhận quà sinh nhật bất ngờ!'
   },
   {
-    q: 'Địa chỉ tiệm hoa ở đâu?',
-    a: 'Tiệm Hoa V&V Florielle mở cửa đón khách từ 06:30 đến 21:30 tất cả các ngày trong tuần. Bạn có thể ghé mục Liên Hệ để xem vị trí Showroom trên bản đồ chỉ đường nhé!'
+    q: 'Địa chỉ quán ở đâu?',
+    a: 'Quán Ăn Vặt VV tọa lạc tại 105 Doãn Kế Thiện, Cầu Giấy, Hà Nội. Quán mở cửa đón khách và nhận ship từ 09:00 đến 23:00 tất cả các ngày trong tuần nhé!'
   }
 ];
 
 const MASCOT_TIPS = [
-  '🌸 Tiệm Hoa V&V Florielle chào bạn nha! 💕',
-  '⚡ Giao hoa hỏa tốc chỉ từ 15 phút nội thành & 60 phút ngoại thành nè!',
-  '🎁 Tặng Voucher Freeship 100% khi tích đủ 100 điểm thưởng!',
-  '📸 Florist chụp ảnh gửi mẫu hoàn thiện qua Zalo trước khi giao nha!',
-  '🎀 Tặng kèm thiệp chúc mừng viết tay & ruy băng lụa cao cấp!',
-  '✨ Cậu cần tư vấn chọn hoa (hoa tươi, hoa sáp, hoa lụa) cứ nhắn tớ nhé! 💕',
-  '🌷 Cậu cần tư vấn chọn hoa dịp gì? Chạm vào tớ nhé! 💬'
+  '🍜 Quán Ăn Vặt VV chào bạn nha! Món ngon đang sẵn sàng nè! 😋',
+  '⚡ Giao hỏa tốc 20 - 35 phút nóng hổi nội thành Hà Nội!',
+  '🌶️ Thử thách Mỳ cay 7 cấp độ và Mỳ trộn phô mai kéo sợi cực đỉnh!',
+  '🍲 Lẩu mini mang về: Đầy đặn thịt tôm, tặng kèm bếp cồn tiện lợi!',
+  '🎁 Nhập mã ANVATNEW giảm ngay 20.000đ cho đơn đầu tiên!',
+  '🧋 Cậu cần gợi ý món ngon hay cấp độ cay? Chạm vào tớ nhé! 💬'
 ];
 
 export const MascotAssistant: React.FC = () => {
@@ -269,13 +268,13 @@ export const MascotAssistant: React.FC = () => {
       if (!replyText && settings?.geminiApiKey) {
         setIsAiThinking(true);
         try {
-          const systemPrompt = `Bạn là Flori 🌸 - Trợ lý ảo AI siêu dễ thương, am hiểu sâu sắc về hoa tươi nghệ thuật và tận tâm của "Tiệm Hoa V&V Florielle" (Hà Nội, Hotline/Zalo: ${settings.hotline || '0906.721.442'}, Địa chỉ: ${settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội'}).
-Đặc điểm trả lời của Flori:
-- Xưng hô ngọt ngào, gần gũi: "Flori chào bạn nè 💕", "Flori tư vấn cho bạn nha 🌸", dùng emoji hoa lá xinh xắn.
-- Tư vấn chọn hoa theo ngân sách và dịp tặng: Hoa khai trương hồng phát, hoa sinh nhật ngọt ngào, hoa tình yêu lãng mạn, lan hồ điệp quý phái, hoa chia buồn trang trọng.
-- Gợi ý câu chúc, lời nhắn thiệp mừng ý nghĩa, cảm xúc theo từng người nhận (người yêu, mẹ, sếp, bạn thân).
-- Tư vấn cách chăm sóc hoa tươi bền lâu (thay nước mỗi ngày, cắt vát gốc 45 độ, tránh ánh nắng gắt).
-- Trả lời súc tích, ấm áp, dưới 100 từ, tự nhiên và khuyến khích đặt hoa tại tiệm.`;
+          const systemPrompt = `Bạn là Bé Vui Vẻ 🍜 - Trợ lý ẩm thực AI siêu sành ăn, thân thiện và am hiểu tường tận về các món ăn vặt giới trẻ của "Quán Ăn Vặt VV" (Hà Nội, Hotline/Zalo: ${settings.hotline || '0906.721.442'}, Địa chỉ: ${settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội'}).
+Đặc điểm trả lời của Bé Vui Vẻ:
+- Xưng hô trẻ trung, nhiệt tình: "Bé Vui Vẻ chào bạn nè 🍜", "Ăn Vặt VV xin chào bạn nha!", dùng emoji đồ ăn hấp dẫn (🍜, 🥘, 🍢, 🧋, 🌶️).
+- Am hiểu món ăn: Mỳ cay 7 cấp độ (từ cấp 0 đến cấp 7), Mỳ trộn Indomie phô mai trứng lòng đào, Lẩu mini mang về (Lẩu Thái Tomyum, Lẩu Kim Chi), Chân gà sả tắc, Nem chua rán, Bánh tráng trộn sốt bơ, Trà đào cam sả, Trà sữa trân châu.
+- Tư vấn chọn cấp độ cay phù hợp khẩu vị khách (Cấp 1-2 cho bạn ăn cay vừa, Cấp 3-5 cho cao thủ ăn cay).
+- Gợi ý combo tiết kiệm cho nhóm bạn, cặp đôi, liên hoan lớp/văn phòng.
+- Trả lời súc tích, ấm áp, dưới 100 từ, tự nhiên và mời gọi order nóng hổi.`;
 
           const chatModels = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.8-flash'];
           for (const model of chatModels) {
@@ -338,11 +337,11 @@ export const MascotAssistant: React.FC = () => {
         if (matchedFaq) {
           replyText = matchedFaq.a;
         } else if (lower.includes('giá') || lower.includes('bao nhiêu')) {
-          replyText = 'Hoa tại V&V Florielle có mức giá niêm yết minh bạch từ 350.000đ đến hơn 2.000.000đ cho các dòng kệ khai trương, giỏ hoa thiết kế và lan hồ điệp. Bạn có thể duyệt các mẫu hoa ngay trên trang chủ nha! 💕';
+          replyText = 'Món ăn tại Quán Ăn Vặt VV có mức giá học sinh - sinh viên cực kỳ hợp lý chỉ từ 28.000đ đến 159.000đ cho các set lẩu mini mang về và combo nhóm bạn. Bạn có thể xem thực đơn chi tiết ngay trên web nha! 🍜';
         } else if (lower.includes('hotline') || lower.includes('liên hệ') || lower.includes('sđt') || lower.includes('zalo')) {
-          replyText = `Hotline và Zalo tư vấn 24/7 của tiệm là: ${settings.hotline}. Bạn có thể bấm gọi ngay hoặc nhắn tin để Florist hỗ trợ thiết kế mẫu riêng nha!`;
+          replyText = `Hotline và Zalo đặt món hỏa tốc của quán là: ${settings.hotline}. Bạn có thể bấm gọi ngay hoặc nhắn tin để quán chuẩn bị món nóng hổi giao ngay nha!`;
         } else {
-          replyText = `Cảm ơn bạn đã hỏi nè! Flori ghi nhận câu hỏi "${questionText}". Tiệm Hoa V&V Florielle luôn sẵn sàng hỗ trợ bạn giao hoa tươi hỏa tốc và tư vấn mẫu riêng qua Hotline: ${settings.hotline} nha! 💕`;
+          replyText = `Cảm ơn bạn đã hỏi nè! Bé Vui Vẻ ghi nhận câu hỏi "${questionText}". Quán Ăn Vặt VV luôn sẵn sàng phục vụ món ngon nóng hổi và ship nhanh qua Hotline: ${settings.hotline} nha! 🍜`;
         }
       }
 

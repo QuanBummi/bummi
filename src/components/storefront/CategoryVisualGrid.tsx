@@ -18,11 +18,11 @@ export const CategoryVisualGrid: React.FC<CategoryVisualGridProps> = ({
       <div className="flex items-center justify-between pb-4">
         <div>
           <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
-            <Layers className="w-5 h-5 text-emerald-600" />
-            <span>Danh Mục Hoa Tươi Nghệ Thuật</span>
+            <Layers className="w-5 h-5 text-orange-600" />
+            <span>Danh Mục Món Ngon Giới Trẻ</span>
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            Tuyển chọn theo từng sự kiện ý nghĩa, thiết kế sang trọng &amp; hoa tươi mới mỗi ngày
+            Mỳ cay 7 cấp độ, mỳ trộn sốt bơ phô mai, lẩu mini mang về &amp; đồ ăn vặt chiên giòn nóng hổi
           </p>
         </div>
       </div>
@@ -44,12 +44,12 @@ export const CategoryVisualGrid: React.FC<CategoryVisualGridProps> = ({
                   loading="lazy"
                 />
                 <div className="absolute top-2 right-2 bg-slate-900/60 backdrop-blur-md text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
-                  {count} mẫu
+                  {count} món
                 </div>
               </div>
 
               <div className="p-2 pt-2.5 text-center">
-                <h3 className="font-bold text-xs sm:text-sm text-slate-900 group-hover:text-emerald-700 transition-colors">
+                <h3 className="font-bold text-xs sm:text-sm text-slate-900 group-hover:text-orange-600 transition-colors">
                   {cat.name}
                 </h3>
                 <p className="text-[10px] text-slate-400 line-clamp-1 mt-0.5">

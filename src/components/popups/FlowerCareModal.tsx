@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import {
   BookOpen,
-  Scissors,
-  Droplets,
-  Sun,
+  Flame,
+  Soup,
+  UtensilsCrossed,
   Sparkles,
   ShieldCheck,
-  Heart
+  Heart,
+  Clock,
+  Thermometer
 } from 'lucide-react';
 
 interface FlowerCareModalProps {
@@ -14,19 +16,19 @@ interface FlowerCareModalProps {
 }
 
 export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => {
-  const [careTab, setCareTab] = useState<'tips' | 'meaning' | 'occasions'>('tips');
+  const [careTab, setCareTab] = useState<'noodles' | 'hotpot' | 'snacks'>('noodles');
 
   return (
     <div className="space-y-4">
       <div className="text-center space-y-1">
-        <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 mx-auto flex items-center justify-center mb-1 shadow-sm border border-amber-200 shrink-0">
+        <div className="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 mx-auto flex items-center justify-center mb-1 shadow-sm border border-orange-200 shrink-0">
           <BookOpen className="w-6 h-6" />
         </div>
         <h3 className="font-extrabold text-lg sm:text-xl text-slate-900">
-          Thư Viện Cẩm Nang Chăm Sóc &amp; Ý Nghĩa Hoa
+          Cẩm Nang Thưởng Thức Món Ngon Quán VV
         </h3>
         <p className="text-xs text-slate-500 max-w-md mx-auto">
-          Kiến thức hữu ích từ các nghệ nhân cắm hoa V&amp;V Florielle Hà Nội
+          Bí quyết ăn ngon chuẩn vị từ Bếp Quán Ăn Vặt VV Cầu Giấy
         </p>
       </div>
 
@@ -34,168 +36,121 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
       <div className="flex p-1 bg-slate-100/90 rounded-2xl border border-white max-w-md mx-auto">
         <button
           type="button"
-          onClick={() => setCareTab('tips')}
+          onClick={() => setCareTab('noodles')}
           className={`flex-1 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-            careTab === 'tips' ? 'bg-white text-emerald-800 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+            careTab === 'noodles' ? 'bg-white text-orange-600 shadow-sm' : 'text-slate-500 hover:text-slate-800'
           }`}
         >
-          🌿 Giữ Hoa Tươi 7 Ngày
+          🍜 Mỳ Cay &amp; Mỳ Trộn
         </button>
         <button
           type="button"
-          onClick={() => setCareTab('meaning')}
+          onClick={() => setCareTab('hotpot')}
           className={`flex-1 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-            careTab === 'meaning' ? 'bg-white text-emerald-800 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+            careTab === 'hotpot' ? 'bg-white text-orange-600 shadow-sm' : 'text-slate-500 hover:text-slate-800'
           }`}
         >
-          ✨ Ý Nghĩa Loài Hoa
+          🍲 Lẩu Mini Mang Về
         </button>
         <button
           type="button"
-          onClick={() => setCareTab('occasions')}
+          onClick={() => setCareTab('snacks')}
           className={`flex-1 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-            careTab === 'occasions' ? 'bg-white text-emerald-800 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+            careTab === 'snacks' ? 'bg-white text-orange-600 shadow-sm' : 'text-slate-500 hover:text-slate-800'
           }`}
         >
-          🎁 Chọn Theo Dịp
+          🍗 Đồ Chiên &amp; Ăn Vặt
         </button>
       </div>
 
-      {/* Tab 1: Tips Chăm Sóc Hoa */}
-      {careTab === 'tips' && (
+      {/* Tab 1: Mỳ Cay & Mỳ Trộn */}
+      {careTab === 'noodles' && (
         <div className="space-y-2.5">
           <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+            <div className="w-8 h-8 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center shrink-0">
+              <Flame className="w-4 h-4" />
+            </div>
+            <div className="text-xs text-slate-700 space-y-0.5">
+              <strong className="text-slate-900 block">1. Chọn cấp độ cay phù hợp:</strong>
+              <p className="text-slate-500 leading-relaxed">
+                Nên bắt đầu ở Cấp 1 hoặc 2 để cảm nhận trọn vị ngọt thanh của nước hầm xương. Dùng kèm một ly trà đào để làm dịu độ cay nhanh chóng.
+              </p>
+            </div>
+          </div>
+
+          <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
             <div className="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-              <Scissors className="w-4 h-4" />
+              <Clock className="w-4 h-4" />
             </div>
             <div className="text-xs text-slate-700 space-y-0.5">
-              <strong className="text-slate-900 block">1. Cắt vát gốc 45 độ trước khi cắm:</strong>
+              <strong className="text-slate-900 block">2. Ăn nóng trong 15 - 20 phút:</strong>
               <p className="text-slate-500 leading-relaxed">
-                Dùng kéo thật sắc cắt chéo gốc hoa 45 độ dưới dòng nước để mở rộng tiết diện hút nước và ngăn bọt khí tràn vào cuống hoa.
-              </p>
-            </div>
-          </div>
-
-          <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
-            <div className="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
-              <Droplets className="w-4 h-4" />
-            </div>
-            <div className="text-xs text-slate-700 space-y-0.5">
-              <strong className="text-slate-900 block">2. Thay nước sạch mỗi sáng:</strong>
-              <p className="text-slate-500 leading-relaxed">
-                Rửa sạch bình trước khi thay nước mới. Thêm 1/2 gói dưỡng hoa V&amp;V tặng kèm hoặc 1 vài giọt nước cốt chanh để diệt khuẩn nước cắm.
-              </p>
-            </div>
-          </div>
-
-          <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
-            <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-              <Sun className="w-4 h-4" />
-            </div>
-            <div className="text-xs text-slate-700 space-y-0.5">
-              <strong className="text-slate-900 block">3. Vị trí trưng hoa lý tưởng:</strong>
-              <p className="text-slate-500 leading-relaxed">
-                Đặt bình hoa nơi thoáng mát (nhiệt độ 20 - 24°C). Tránh gió quạt/máy lạnh thổi trực diện và tránh ánh nắng gay gắt qua cửa kính.
+                Sợi mỳ Koreno giữ được độ dai dẻo chuẩn Hàn Quốc nhất khi nước còn bốc khói. Với mỳ trộn, hãy đảo đều sốt ngay khi mở nắp hộp.
               </p>
             </div>
           </div>
 
           <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
             <div className="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
-              <Sparkles className="w-4 h-4" />
+              <Thermometer className="w-4 h-4" />
             </div>
             <div className="text-xs text-slate-700 space-y-0.5">
-              <strong className="text-slate-900 block">4. Chăm sóc lẵng xốp / giỏ hoa:</strong>
+              <strong className="text-slate-900 block">3. Cách hâm nóng tại nhà:</strong>
               <p className="text-slate-500 leading-relaxed">
-                Châm thêm 100ml - 150ml nước mát vào tâm miếng xốp cắm mỗi ngày. Phun sương nhẹ lên cánh hoa vào sáng sớm để hoa tươi lâu 5 - 7 ngày.
+                Đun sôi riêng nước dùng rồi thả mỳ vào tắt bếp ngay, hoặc quay mỳ trộn trong lò vi sóng 45 giây ở công suất vừa.
               </p>
             </div>
           </div>
         </div>
       )}
 
-      {/* Tab 2: Ý Nghĩa Loài Hoa */}
-      {careTab === 'meaning' && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div className="p-3 rounded-2xl bg-rose-50/70 border border-rose-200/80 space-y-1">
-            <div className="flex items-center gap-1.5 font-bold text-xs text-rose-900">
-              <Heart className="w-3.5 h-3.5 text-rose-600" />
-              <span>Hoa Hồng Ohara / Juliet</span>
+      {/* Tab 2: Lẩu Mini Mang Về */}
+      {careTab === 'hotpot' && (
+        <div className="space-y-2.5">
+          <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+            <div className="w-8 h-8 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center shrink-0">
+              <Soup className="w-4 h-4" />
             </div>
-            <p className="text-[11px] text-slate-600 leading-relaxed">
-              Biểu tượng tình yêu ngọt ngào, vẻ đẹp quý phái kiêu sa và sự trân trọng tuyệt đối dành cho người phụ nữ đặc biệt.
-            </p>
+            <div className="text-xs text-slate-700 space-y-0.5">
+              <strong className="text-slate-900 block">1. Đun sôi nước dùng tomyum / ninh xương:</strong>
+              <p className="text-slate-500 leading-relaxed">
+                Đổ túi nước dùng đóng kín của quán vào nồi đun sôi bùng. Nếu ăn nhạt có thể chế thêm 50 - 100ml nước lọc.
+              </p>
+            </div>
           </div>
 
-          <div className="p-3 rounded-2xl bg-amber-50/70 border border-amber-200/80 space-y-1">
-            <div className="flex items-center gap-1.5 font-bold text-xs text-amber-900">
-              <Sun className="w-3.5 h-3.5 text-amber-600" />
-              <span>Hoa Hướng Dương Tuyển Chọn</span>
+          <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+            <div className="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+              <UtensilsCrossed className="w-4 h-4" />
             </div>
-            <p className="text-[11px] text-slate-600 leading-relaxed">
-              Niềm tin mãnh liệt, năng lượng tích cực rực rỡ và lời chúc tương lai tươi sáng, thịnh vượng bền vững.
-            </p>
-          </div>
-
-          <div className="p-3 rounded-2xl bg-sky-50/70 border border-sky-200/80 space-y-1">
-            <div className="flex items-center gap-1.5 font-bold text-xs text-sky-900">
-              <Sparkles className="w-3.5 h-3.5 text-sky-600" />
-              <span>Hoa Cẩm Tú Cầu</span>
+            <div className="text-xs text-slate-700 space-y-0.5">
+              <strong className="text-slate-900 block">2. Thứ tự nhúng topping chuẩn vị:</strong>
+              <p className="text-slate-500 leading-relaxed">
+                Cho nấm kim châm và các viên thả lẩu phô mai vào trước. Ba chỉ bò Mỹ chỉ cần nhúng tái 30 giây để giữ độ mềm ngọt.
+              </p>
             </div>
-            <p className="text-[11px] text-slate-600 leading-relaxed">
-              Lời cảm ơn chân thành, sự thấu hiểu sâu sắc và tấm lòng bao dung gắn kết.
-            </p>
-          </div>
-
-          <div className="p-3 rounded-2xl bg-teal-50/70 border border-teal-200/80 space-y-1">
-            <div className="flex items-center gap-1.5 font-bold text-xs text-teal-900">
-              <Droplets className="w-3.5 h-3.5 text-teal-600" />
-              <span>Hoa Baby Trắng</span>
-            </div>
-            <p className="text-[11px] text-slate-600 leading-relaxed">
-              Tình yêu thuần khiết ngây thơ, sự tinh khôi và vẻ đẹp mong manh rung động lòng người.
-            </p>
-          </div>
-
-          <div className="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 space-y-1 sm:col-span-2">
-            <div className="flex items-center gap-1.5 font-bold text-xs text-emerald-900">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Lan Hồ Điệp Hoàng Gia</span>
-            </div>
-            <p className="text-[11px] text-slate-600 leading-relaxed">
-              Đại diện cho tài lộc, vượng khí dồi dào, sự trường thọ và đẳng cấp vương giả.
-            </p>
           </div>
         </div>
       )}
 
-      {/* Tab 3: Chọn Hoa Theo Dịp */}
-      {careTab === 'occasions' && (
+      {/* Tab 3: Đồ Chiên & Ăn Vặt */}
+      {careTab === 'snacks' && (
         <div className="space-y-2.5 text-xs text-slate-700">
           <div className="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-1">
             <strong className="text-slate-900 font-bold flex items-center gap-1.5">
-              🎂 Sinh Nhật Bạn Bè / Người Thân:
+              🍗 Giữ Giòn Nem Chua Rán &amp; Gà Chiên:
             </strong>
             <p className="text-slate-500">
-              Ưu tiên tone màu pastel tươi tắn (hồng cam, vàng kem, tím nhạt) với hoa hồng, tulip, cẩm tú cầu mang lại niềm vui rộn rã.
+              Bật nồi chiên không dầu ở 160°C trong 3 - 4 phút, nem chua và gà sẽ giòn rụm và ráo dầu như vừa mới chiên.
             </p>
           </div>
 
           <div className="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-1">
             <strong className="text-slate-900 font-bold flex items-center gap-1.5">
-              🏢 Khai Trương Doanh Nghiệp / Cửa Hàng:
+              🍋 Bảo Quản Chân Gà Sả Tắc:
             </strong>
             <p className="text-slate-500">
-              Chọn lẵng hoa hoặc kệ hoa màu sắc rực rỡ (đỏ may mắn, vàng kim tài lộc, cam phát đạt) như hướng dương, hồng đỏ, lan hồ điệp.
-            </p>
-          </div>
-
-          <div className="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-1">
-            <strong className="text-slate-900 font-bold flex items-center gap-1.5">
-              💍 Cầu Hôn / Kỷ Niệm Tình Yêu:
-            </strong>
-            <p className="text-slate-500">
-              Bó hoa hồng đỏ nhung kích thước lớn (9 bông, 19 bông hoặc 99 bông) kết hợp hoa baby tạo không gian lãng mạn rung động trái tim.
+              Đậy kín hộp để trong ngăn mát tủ lạnh 3 - 5 ngày. Càng ngấm vị nước sốt quất sả ớt càng giòn ngon đậm đà.
             </p>
           </div>
         </div>
@@ -204,7 +159,7 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
       <button
         type="button"
         onClick={onClose}
-        className="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-md transition-all cursor-pointer"
+        className="w-full py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs shadow-md transition-all cursor-pointer"
       >
         Đã Hiểu &amp; Đóng Cửa Sổ
       </button>

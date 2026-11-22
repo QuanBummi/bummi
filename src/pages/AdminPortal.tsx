@@ -304,7 +304,7 @@ export const AdminPortal: React.FC = () => {
         {
           id: 'action-staff',
           title: 'Tài khoản nhân viên',
-          description: 'Quản lý tài khoản cắm hoa, điều phối đơn và phân công trực tiệm.',
+          description: 'Quản lý tài khoản bếp nấu, điều phối đơn và phân công trực quán.',
           icon: <img src="/icons/icon-user-3d.png" alt="Nhân viên" className="w-4 h-4 object-contain drop-shadow-xs" />,
           actionType: 'page',
           actionLabel: 'Truy cập',
@@ -349,7 +349,7 @@ export const AdminPortal: React.FC = () => {
         {
           id: 'action-branding',
           title: 'Branding & Hệ Màu Sắc',
-          description: 'Quản lý Logo chính, Favicon tab trình duyệt, hệ màu tiệm hoa và font chữ.',
+          description: 'Quản lý Logo chính, Favicon tab trình duyệt, hệ màu quán và font chữ.',
           icon: <Palette className="w-4 h-4" />,
           actionType: 'page',
           actionLabel: 'Truy cập',
@@ -358,7 +358,7 @@ export const AdminPortal: React.FC = () => {
         {
           id: 'action-mascot-modal',
           title: 'Quản Lý Linh Vật',
-          description: 'Bật popup xem và đổi tức thì linh vật hoạt họa trợ lý ảo Flori của tiệm.',
+          description: 'Bật popup xem và đổi tức thì linh vật hoạt họa trợ lý ẩm thực AI Bé Vui Vẻ của quán.',
           icon: <Sparkles className="w-4 h-4" />,
           actionType: 'modal',
           actionLabel: 'Mở popup',
@@ -367,7 +367,7 @@ export const AdminPortal: React.FC = () => {
         {
           id: 'action-marquee',
           title: 'Bảng tin chạy chữ đỉnh trang',
-          description: 'Soạn thảo thông báo khuyến mãi và cam kết hoa tươi chạy mượt đầu website.',
+          description: 'Soạn thảo thông báo khuyến mãi và cam kết món ngon nóng hổi chạy mượt đầu website.',
           icon: <Megaphone className="w-4 h-4" />,
           actionType: 'page',
           actionLabel: 'Truy cập',
@@ -440,7 +440,7 @@ export const AdminPortal: React.FC = () => {
           stats={[
             {
               id: 'revenue',
-              title: 'Doanh Thu Hoa',
+              title: 'Doanh Thu Quán',
               value: formatPrice(totalRevenue),
               subtext: `${completedCount} đơn hoàn thành`,
               icon: <TrendingUp className="w-3.5 h-3.5 text-purple-700" />,
@@ -451,8 +451,8 @@ export const AdminPortal: React.FC = () => {
               id: 'arranging',
               title: 'Đơn Đang Xử Lý',
               value: arrangingCount,
-              subtext: 'Đang cắm & chờ duyệt',
-              icon: <img src="/icons/icon-catalog-3d.png" alt="Cắm hoa" className="w-3.5 h-3.5 object-contain" />,
+              subtext: 'Đang nấu & chờ duyệt',
+              icon: <img src="/icons/icon-catalog-3d.png" alt="Nấu món" className="w-3.5 h-3.5 object-contain" />,
               color: 'emerald',
               onClick: () => navigateToTab('orders')
             },
@@ -467,9 +467,9 @@ export const AdminPortal: React.FC = () => {
             },
             {
               id: 'products',
-              title: 'Mẫu Hoa Thiết Kế',
+              title: 'Món Ăn Thịnh Hành',
               value: products.length,
-              subtext: 'Mẫu hoa đang bán',
+              subtext: 'Món ăn đang phục vụ',
               icon: <Gift className="w-3.5 h-3.5" />,
               color: 'amber',
               onClick: () => navigateToTab('products')
@@ -498,7 +498,7 @@ export const AdminPortal: React.FC = () => {
 
           <ManagementFunctionalGrid
             title="Danh Mục Chức Năng Quản Trị Hệ Thống"
-            subtitle="Phân nhóm quản trị chuẩn hóa theo quy trình vận hành tiệm hoa"
+            subtitle="Phân nhóm quản trị chuẩn hóa theo quy trình vận hành quán ăn vặt"
             groups={adminActionGroups}
           />
         </div>
@@ -723,7 +723,7 @@ export const AdminPortal: React.FC = () => {
         currentMascotId={settings.mascotImageUrl}
         onSelectMascot={(mascotUrl) => {
           updateSettings({ ...settings, mascotImageUrl: mascotUrl });
-          showToast('Đã cập nhật linh vật tiệm hoa mới!', 'success');
+          showToast('Đã cập nhật linh vật quán mới!', 'success');
         }}
       />
 

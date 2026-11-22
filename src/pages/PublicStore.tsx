@@ -28,7 +28,7 @@ export const PublicStore: React.FC = () => {
   } = useStore();
 
   const [sortOption, setSortOption] = useState<'popular' | 'price-asc' | 'price-desc' | 'newest'>('popular');
-  const [priceFilter, setPriceFilter] = useState<'all' | 'under-500' | '500-1000' | 'over-1000'>('all');
+  const [priceFilter, setPriceFilter] = useState<'all' | 'under-50' | '50-100' | 'over-100'>('all');
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
   const currentCategoryData = categories.find((c) => c.id === selectedCategory) || categories[0];
@@ -43,9 +43,9 @@ export const PublicStore: React.FC = () => {
       const matchFlower = p.flowerTypes?.some((f) => f.toLowerCase().includes(q));
       if (!matchName && !matchDesc && !matchFlower) return false;
     }
-    if (priceFilter === 'under-500' && p.price >= 500000) return false;
-    if (priceFilter === '500-1000' && (p.price < 500000 || p.price > 1000000)) return false;
-    if (priceFilter === 'over-1000' && p.price <= 1000000) return false;
+    if (priceFilter === 'under-50' && p.price >= 50000) return false;
+    if (priceFilter === '50-100' && (p.price < 50000 || p.price > 100000)) return false;
+    if (priceFilter === 'over-100' && p.price <= 100000) return false;
     return true;
   });
 

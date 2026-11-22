@@ -598,7 +598,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (!initialDeepLink.productId) return null;
     const id = initialDeepLink.productId;
     try {
-      const saved = typeof window !== 'undefined' ? localStorage.getItem('vvf_products') : null;
+      const saved = typeof window !== 'undefined' ? localStorage.getItem('vv_anvat_products') : null;
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed)) {
@@ -626,54 +626,54 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (typeof window === 'undefined' || isPopStateRef.current) return;
 
     let targetPath = '/';
-    let docTitle = 'V&V Florielle - Tiệm Hoa Nghệ Thuật & Thiết Kế Cao Cấp Hà Nội';
+    let docTitle = 'Quán Ăn Vặt VV - Món Ngon Giới Trẻ, Mỳ Cay & Lẩu Mini Ship Nóng';
 
     if (cart) {
       targetPath = '/gio-hang';
-      docTitle = 'Giỏ Hàng | V&V Florielle';
+      docTitle = 'Giỏ Hàng | Quán Ăn Vặt VV';
     } else if (prod) {
       targetPath = `/san-pham/${prod.id}`;
-      docTitle = `${prod.name} | V&V Florielle`;
+      docTitle = `${prod.name} | Quán Ăn Vặt VV`;
     } else {
       switch (view) {
         case 'catalog':
           if (cat && cat !== 'all') {
             targetPath = `/danh-muc/${cat}`;
             const cObj = INITIAL_CATEGORIES.find((c) => c.id === cat);
-            docTitle = `${cObj?.name || 'Mẫu Hoa'} | V&V Florielle`;
+            docTitle = `${cObj?.name || 'Mẫu Hoa'} | Quán Ăn Vặt VV`;
           } else {
             targetPath = '/mau-hoa';
-            docTitle = 'Mẫu Hoa Tươi Nghệ Thuật | V&V Florielle';
+            docTitle = 'Thực Đơn Món Ngon Nghệ Thuật | Quán Ăn Vặt VV';
           }
           break;
         case 'about':
           targetPath = '/gioi-thieu';
-          docTitle = 'Giới Thiệu Tiệm Hoa | V&V Florielle';
+          docTitle = 'Giới Thiệu Tiệm Hoa | Quán Ăn Vặt VV';
           break;
         case 'contact':
           targetPath = '/lien-he';
-          docTitle = 'Liên Hệ & Ghé Tiệm | V&V Florielle';
+          docTitle = 'Liên Hệ & Ghé Tiệm | Quán Ăn Vặt VV';
           break;
         case 'care':
           targetPath = '/cam-nang';
-          docTitle = 'Cẩm Nang Chăm Sóc Hoa | V&V Florielle';
+          docTitle = 'Cẩm Nang Chăm Sóc Hoa | Quán Ăn Vặt VV';
           break;
         case 'customer':
           targetPath = '/hoi-vien';
-          docTitle = 'Cổng Hội Viên & Tra Cứu Đơn Hoa | V&V Florielle';
+          docTitle = 'Cổng Hội Viên & Tra Cứu Đơn Hoa | Quán Ăn Vặt VV';
           break;
         case 'admin':
           targetPath = adminTab && adminTab !== 'dashboard' ? `/admin/${adminTab}` : '/admin';
-          docTitle = 'Bảng Quản Trị Hệ Thống | V&V Florielle';
+          docTitle = 'Bảng Quản Trị Hệ Thống | Quán Ăn Vặt VV';
           break;
         case 'owner':
           targetPath = adminTab && adminTab !== 'dashboard' ? `/owner/${adminTab}` : '/owner';
-          docTitle = 'Bảng Chủ Tiệm Florist | V&V Florielle';
+          docTitle = 'Bảng Chủ Tiệm Florist | Quán Ăn Vặt VV';
           break;
         case 'store':
         default:
           targetPath = '/';
-          docTitle = 'V&V Florielle - Tiệm Hoa Nghệ Thuật & Thiết Kế Cao Cấp Hà Nội';
+          docTitle = 'Quán Ăn Vặt VV - Món Ngon Giới Trẻ, Mỳ Cay & Lẩu Mini Ship Nóng';
           break;
       }
     }
@@ -731,32 +731,32 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Persistence Loaders (Enforce clean sync of exactly 54 products - 9 per category)
   const [products, setProducts] = useState<FlowerProduct[]>(() => {
-    const catalogVersion = localStorage.getItem('vvf_products_catalog_version');
-    if (catalogVersion !== 'v7_54_products_webp_sync') {
-      localStorage.setItem('vvf_products_catalog_version', 'v7_54_products_webp_sync');
-      localStorage.setItem('vvf_products', JSON.stringify(INITIAL_PRODUCTS));
+    const catalogVersion = localStorage.getItem('vv_anvat_products_catalog_version');
+    if (catalogVersion !== 'v1_18_food_products') {
+      localStorage.setItem('vv_anvat_products_catalog_version', 'v1_18_food_products');
+      localStorage.setItem('vv_anvat_products', JSON.stringify(INITIAL_PRODUCTS));
       return INITIAL_PRODUCTS;
     }
-    const saved = localStorage.getItem('vvf_products');
+    const saved = localStorage.getItem('vv_anvat_products');
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length >= 54) {
+        if (Array.isArray(parsed) && parsed.length >= 18) {
           // Verify each category has products
-          const requiredCats = ['khai-truong', 'sinh-nhat', 'tinh-yeu', 'lan-ho-diep', 'chuc-mung', 'chia-buon'];
-          const isComplete = requiredCats.every((cId) => parsed.filter((p: FlowerProduct) => p.categoryId === cId).length >= 9);
+          const requiredCats = ['my-cay', 'my-tron', 'lau-mini', 'an-vat-chien', 'tra-tra-sua', 'combo-nhom'];
+          const isComplete = requiredCats.every((cId) => parsed.some((p: FlowerProduct) => p.categoryId === cId));
           if (isComplete) return parsed;
         }
       } catch (e) {}
     }
-    localStorage.setItem('vvf_products', JSON.stringify(INITIAL_PRODUCTS));
+    localStorage.setItem('vv_anvat_products', JSON.stringify(INITIAL_PRODUCTS));
     return INITIAL_PRODUCTS;
   });
 
   // Archived / Soft-Deleted Products State
   const [archivedProducts, setArchivedProducts] = useState<ArchivedFlowerProduct[]>(() => {
     try {
-      const saved = localStorage.getItem('vvf_archived_products');
+      const saved = localStorage.getItem('vv_anvat_archived_products');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed)) return parsed;
@@ -769,21 +769,21 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   useEffect(() => {
     try {
-      localStorage.setItem('vvf_archived_products', JSON.stringify(archivedProducts));
+      localStorage.setItem('vv_anvat_archived_products', JSON.stringify(archivedProducts));
     } catch (e) {
       console.error('Error saving archived products:', e);
     }
   }, [archivedProducts]);
 
   const [categories, setCategories] = useState<FlowerCategory[]>(() => {
-    const catVersion = localStorage.getItem('vvf_categories_catalog_version');
-    if (catVersion !== 'v10_user_edited_categories') {
-      localStorage.setItem('vvf_categories_catalog_version', 'v10_user_edited_categories');
+    const catVersion = localStorage.getItem('vv_anvat_categories_catalog_version');
+    if (catVersion !== 'v1_food_categories') {
+      localStorage.setItem('vv_anvat_categories_catalog_version', 'v1_food_categories');
       const cleanList = INITIAL_CATEGORIES.filter((c) => c.id !== 'all');
-      localStorage.setItem('vvf_categories', JSON.stringify(cleanList));
+      localStorage.setItem('vv_anvat_categories', JSON.stringify(cleanList));
       return cleanList;
     }
-    const saved = localStorage.getItem('vvf_categories');
+    const saved = localStorage.getItem('vv_anvat_categories');
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
@@ -798,18 +798,18 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   });
 
   const [contactChannels, setContactChannels] = useState<ContactChannel[]>(() => {
-    const saved = localStorage.getItem('vvf_contact_channels');
+    const saved = localStorage.getItem('vv_anvat_contact_channels');
     return saved ? JSON.parse(saved) : INITIAL_CONTACT_CHANNELS;
   });
 
   const [heroConfig, setHeroConfig] = useState<HeroBannerConfig>(() => {
-    const heroVersion = localStorage.getItem('vvf_hero_catalog_version');
-    if (heroVersion !== 'v9_authentic_flower_hero') {
-      localStorage.setItem('vvf_hero_catalog_version', 'v9_authentic_flower_hero');
-      localStorage.setItem('vvf_hero', JSON.stringify(INITIAL_HERO_CONFIG));
+    const heroVersion = localStorage.getItem('vv_anvat_hero_catalog_version');
+    if (heroVersion !== 'v1_food_hero') {
+      localStorage.setItem('vv_anvat_hero_catalog_version', 'v1_food_hero');
+      localStorage.setItem('vv_anvat_hero', JSON.stringify(INITIAL_HERO_CONFIG));
       return INITIAL_HERO_CONFIG;
     }
-    const saved = localStorage.getItem('vvf_hero');
+    const saved = localStorage.getItem('vv_anvat_hero');
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
@@ -822,24 +822,24 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   });
 
   const [promotions, setPromotions] = useState<PromotionItem[]>(() => {
-    const promoVersion = localStorage.getItem('vvf_promotions_catalog_version');
-    if (promoVersion !== 'v3.5_flash_1h_3vouchers') {
-      localStorage.setItem('vvf_promotions_catalog_version', 'v3.5_flash_1h_3vouchers');
-      localStorage.setItem('vvf_promotions', JSON.stringify(INITIAL_PROMOTIONS));
+    const promoVersion = localStorage.getItem('vv_anvat_promotions_catalog_version');
+    if (promoVersion !== 'v1_food_promotions') {
+      localStorage.setItem('vv_anvat_promotions_catalog_version', 'v1_food_promotions');
+      localStorage.setItem('vv_anvat_promotions', JSON.stringify(INITIAL_PROMOTIONS));
       return INITIAL_PROMOTIONS;
     }
-    const saved = localStorage.getItem('vvf_promotions');
+    const saved = localStorage.getItem('vv_anvat_promotions');
     return saved ? JSON.parse(saved) : INITIAL_PROMOTIONS;
   });
 
   const [isDoubleDaySimulated, setIsDoubleDaySimulated] = useState<boolean>(() => {
-    return localStorage.getItem('vvf_sim_doubleday') === 'true';
+    return localStorage.getItem('vv_anvat_sim_doubleday') === 'true';
   });
   const [isFlashSaleSimulated, setIsFlashSaleSimulated] = useState<boolean>(() => {
-    return localStorage.getItem('vvf_sim_flashsale') === 'true';
+    return localStorage.getItem('vv_anvat_sim_flashsale') === 'true';
   });
   const [isHolidaySimulated, setIsHolidaySimulated] = useState<boolean>(() => {
-    return localStorage.getItem('vvf_sim_holiday') === 'true';
+    return localStorage.getItem('vv_anvat_sim_holiday') === 'true';
   });
 
   const [pendingVoucherToApply, setPendingVoucherToApply] = useState<string | null>(null);
@@ -847,7 +847,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const toggleDoubleDaySimulation = (val?: boolean) => {
     setIsDoubleDaySimulated((prev) => {
       const next = val !== undefined ? val : !prev;
-      localStorage.setItem('vvf_sim_doubleday', String(next));
+      localStorage.setItem('vv_anvat_sim_doubleday', String(next));
       showToast(next ? '🔥 Đã BẬT sự kiện Ngày Đôi (Hiển thị 5 tầng voucher)!' : 'Đã TẮT sự kiện Ngày Đôi', 'info');
       return next;
     });
@@ -856,7 +856,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const toggleFlashSaleSimulation = (val?: boolean) => {
     setIsFlashSaleSimulated((prev) => {
       const next = val !== undefined ? val : !prev;
-      localStorage.setItem('vvf_sim_flashsale', String(next));
+      localStorage.setItem('vv_anvat_sim_flashsale', String(next));
       showToast(next ? '⚡ Đã BẬT Giờ Vàng Flash Sale (Kích hoạt đếm ngược & voucher)!' : 'Đã TẮT Giờ Vàng Flash Sale', 'info');
       return next;
     });
@@ -865,20 +865,20 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const toggleHolidaySimulation = (val?: boolean) => {
     setIsHolidaySimulated((prev) => {
       const next = val !== undefined ? val : !prev;
-      localStorage.setItem('vvf_sim_holiday', String(next));
+      localStorage.setItem('vv_anvat_sim_holiday', String(next));
       showToast(next ? '🏮 Đã BẬT sự kiện Mùng 1 / Rằm / Payday!' : 'Đã TẮT sự kiện Mùng 1 / Rằm / Payday', 'info');
       return next;
     });
   };
 
   const [articles, setArticles] = useState<BlogArticle[]>(() => {
-    const artVersion = localStorage.getItem('vvf_articles_catalog_version');
-    if (artVersion !== 'v9_authentic_flower_articles') {
-      localStorage.setItem('vvf_articles_catalog_version', 'v9_authentic_flower_articles');
-      localStorage.setItem('vvf_articles', JSON.stringify(INITIAL_ARTICLES));
+    const artVersion = localStorage.getItem('vv_anvat_articles_catalog_version');
+    if (artVersion !== 'v1_food_articles') {
+      localStorage.setItem('vv_anvat_articles_catalog_version', 'v1_food_articles');
+      localStorage.setItem('vv_anvat_articles', JSON.stringify(INITIAL_ARTICLES));
       return INITIAL_ARTICLES;
     }
-    const saved = localStorage.getItem('vvf_articles');
+    const saved = localStorage.getItem('vv_anvat_articles');
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
@@ -894,19 +894,19 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [selectedArticle, setSelectedArticle] = useState<BlogArticle | null>(null);
 
   const [cart, setCart] = useState<CartItem[]>(() => {
-    const saved = localStorage.getItem('vvf_cart');
+    const saved = localStorage.getItem('vv_anvat_cart');
     return saved ? JSON.parse(saved) : [];
   });
 
   // User-requested Test Data Purge & Sync (Clear old mock test orders/revenue, set up customer Ninh Vũ)
   if (typeof window !== 'undefined') {
-    const cleanVersion = localStorage.getItem('vvf_data_clean_version');
-    if (cleanVersion !== 'v3_clean_ninhvu_real') {
+    const cleanVersion = localStorage.getItem('vv_anvat_data_clean_version');
+    if (cleanVersion !== 'v1_food_clean') {
       try {
-        localStorage.setItem('vvf_data_clean_version', 'v3_clean_ninhvu_real');
-        localStorage.setItem('vvf_orders', JSON.stringify([]));
-        localStorage.setItem('vvf_customers', JSON.stringify(INITIAL_CUSTOMERS));
-        localStorage.removeItem('vvf_customer');
+        localStorage.setItem('vv_anvat_data_clean_version', 'v1_food_clean');
+        localStorage.setItem('vv_anvat_orders', JSON.stringify([]));
+        localStorage.setItem('vv_anvat_customers', JSON.stringify(INITIAL_CUSTOMERS));
+        localStorage.removeItem('vv_anvat_customer');
       } catch (e) {
         // Safe fallback
       }
@@ -914,7 +914,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }
 
   const [orders, setOrders] = useState<Order[]>(() => {
-    const saved = localStorage.getItem('vvf_orders');
+    const saved = localStorage.getItem('vv_anvat_orders');
     const parsedOrders: Order[] = saved ? JSON.parse(saved) : INITIAL_ORDERS;
     // Self-healing migration: Ensure orders that are ARRANGING, SHIPPING, or COMPLETED have valid deposit status
     return parsedOrders.map((o) => {
@@ -933,7 +933,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   });
 
   const [customers, setCustomers] = useState<CustomerUser[]>(() => {
-    const saved = localStorage.getItem('vvf_customers');
+    const saved = localStorage.getItem('vv_anvat_customers');
     const list: CustomerUser[] = saved ? JSON.parse(saved) : INITIAL_CUSTOMERS;
     return list.map((c, idx) => ({
       ...c,
@@ -943,13 +943,13 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Customer Reviews & Star Ratings System
   const [reviews, setReviews] = useState<CustomerReview[]>(() => {
-    const revVersion = localStorage.getItem('vvf_reviews_catalog_version');
+    const revVersion = localStorage.getItem('vv_anvat_reviews_catalog_version');
     if (revVersion !== 'v11_clean_hanoi_reviews') {
-      localStorage.setItem('vvf_reviews_catalog_version', 'v11_clean_hanoi_reviews');
-      localStorage.setItem('vvf_reviews', JSON.stringify(INITIAL_REVIEWS));
+      localStorage.setItem('vv_anvat_reviews_catalog_version', 'v11_clean_hanoi_reviews');
+      localStorage.setItem('vv_anvat_reviews', JSON.stringify(INITIAL_REVIEWS));
       return INITIAL_REVIEWS;
     }
-    const saved = localStorage.getItem('vvf_reviews');
+    const saved = localStorage.getItem('vv_anvat_reviews');
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
@@ -966,19 +966,19 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   useEffect(() => {
     try {
-      localStorage.setItem('vvf_reviews', JSON.stringify(reviews));
+      localStorage.setItem('vv_anvat_reviews', JSON.stringify(reviews));
     } catch (e) {}
   }, [reviews]);
 
   // Single Session Role: 'ADMIN' | 'KHACHHANG' | 'GUEST'
   const [sessionRole, setSessionRole] = useState<SessionRole>(() => {
-    const saved = localStorage.getItem('vvf_session_role');
+    const saved = localStorage.getItem('vv_anvat_session_role');
     return (saved as SessionRole) || 'GUEST';
   });
 
   const [customer, setCustomer] = useState<CustomerUser | null>(() => {
-    const saved = localStorage.getItem('vvf_customer');
-    const role = localStorage.getItem('vvf_session_role');
+    const saved = localStorage.getItem('vv_anvat_customer');
+    const role = localStorage.getItem('vv_anvat_session_role');
     if (role === 'ADMIN') return null; // Exclusive session
     if (!saved) return null;
     try {
@@ -1017,15 +1017,15 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Dual Admin System (admin & vvflorielle)
   const [isAdmin, setIsAdmin] = useState<boolean>(() => {
-    return localStorage.getItem('vvf_session_role') === 'ADMIN';
+    return localStorage.getItem('vv_anvat_session_role') === 'ADMIN';
   });
 
   const [activeAdminUser, setActiveAdminUser] = useState<AdminAccountType | null>(() => {
-    return (localStorage.getItem('vvf_active_admin_user') as AdminAccountType) || null;
+    return (localStorage.getItem('vv_anvat_active_admin_user') as AdminAccountType) || null;
   });
 
   const [adminViewMode, setAdminViewMode] = useState<AdminViewMode>(() => {
-    const saved = localStorage.getItem('vvf_admin_view_mode') as AdminViewMode;
+    const saved = localStorage.getItem('vv_anvat_admin_view_mode') as AdminViewMode;
     return saved || 'STUDIO_CMS';
   });
   // URL Synchronization on mount and PopState / HashChange Listener
@@ -1124,20 +1124,20 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, [products]);
 
   const [adminPin, setAdminPin] = useState<string>(() => {
-    return localStorage.getItem('vvf_admin_pin') || '1909203';
+    return localStorage.getItem('vv_anvat_admin_pin') || '1909203';
   }); // Shared PIN - Default 1909203
   const [isSecurityUnlocked, setIsSecurityUnlocked] = useState<boolean>(false);
   const [adminPinOtp, setAdminPinOtp] = useState<{ code: string; expiresAt: number } | null>(null);
   const [adminEmail, setAdminEmail] = useState<string>(() => {
-    return localStorage.getItem('vvf_admin_email') || 'traivuho@gmail.com';
+    return localStorage.getItem('vv_anvat_admin_email') || 'traivuho@gmail.com';
   });
   const [gmailAppPassword, setGmailAppPassword] = useState<string>(() => {
-    return localStorage.getItem('vvf_gmail_app_pw') || '';
+    return localStorage.getItem('vv_anvat_gmail_app_pw') || '';
   });
 
   // Security Audit Logs & 2FA State
   const [securityAuditLogs, setSecurityAuditLogs] = useState<SecurityAuditLogItem[]>(() => {
-    const saved = localStorage.getItem('vvf_security_audit_logs');
+    const saved = localStorage.getItem('vv_anvat_security_audit_logs');
     if (saved) {
       try {
         return JSON.parse(saved);
@@ -1150,7 +1150,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         actor: 'SYSTEM',
         eventType: 'SETTINGS_CHANGE',
         severity: 'INFO',
-        description: 'Hệ thống an ninh Bảo Mật Cấp 2 V&V Florielle đã được khởi tạo và kích hoạt thành công.'
+        description: 'Hệ thống an ninh Bảo Mật Cấp 2 Quán Ăn Vặt VV đã được khởi tạo và kích hoạt thành công.'
       }
     ];
   });
@@ -1158,7 +1158,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Session Timeout & Auto-Lock Screen (30 phút không hoạt động)
   const [isSessionLocked, setIsSessionLocked] = useState<boolean>(() => {
-    return localStorage.getItem('vvf_admin_session_locked') === 'true';
+    return localStorage.getItem('vv_anvat_admin_session_locked') === 'true';
   });
 
   // Pending notification timers for debouncing order approval notifications (30s-45s grace window)
@@ -1166,7 +1166,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Shop Settings
   const [settings, setSettings] = useState<ShopSettings>(() => {
-    const saved = localStorage.getItem('vvf_settings');
+    const saved = localStorage.getItem('vv_anvat_settings');
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
@@ -1199,7 +1199,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           googleDriveFolderId: parsed.googleDriveFolderId || INITIAL_SHOP_SETTINGS.googleDriveFolderId,
           geminiApiKey: (parsed.geminiApiKey && parsed.geminiApiKey.trim()) || INITIAL_SHOP_SETTINGS.geminiApiKey || '',
         };
-        localStorage.setItem('vvf_settings', JSON.stringify(merged));
+        localStorage.setItem('vv_anvat_settings', JSON.stringify(merged));
         return merged;
       } catch (e) {}
     }
@@ -1231,7 +1231,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Running Marquee Announcements
   const [marqueeAnnouncements, setMarqueeAnnouncements] = useState<MarqueeItem[]>(() => {
-    const saved = localStorage.getItem('vvf_marquee_announcements');
+    const saved = localStorage.getItem('vv_anvat_marquee_announcements');
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
@@ -1242,7 +1242,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             }
             return m;
           });
-          localStorage.setItem('vvf_marquee_announcements', JSON.stringify(migrated));
+          localStorage.setItem('vv_anvat_marquee_announcements', JSON.stringify(migrated));
           return migrated;
         }
       } catch (e) {}
@@ -1252,7 +1252,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Notifications & Voice Alerts
   const [notifications, setNotifications] = useState<AppNotification[]>(() => {
-    const saved = localStorage.getItem('vvf_notifications');
+    const saved = localStorage.getItem('vv_anvat_notifications');
     return saved ? JSON.parse(saved) : [];
   });
   const [activeBannerNotification, setActiveBannerNotification] = useState<AppNotification | null>(null);
@@ -1260,7 +1260,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Weather State & Admin Mascot Surcharge Engine
   const [weatherState, setWeatherState] = useState<WeatherState>(() => {
-    const saved = localStorage.getItem('vvf_weather_state');
+    const saved = localStorage.getItem('vv_anvat_weather_state');
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
@@ -1283,7 +1283,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Phụ phí giao giờ đặc biệt (Đêm khuya / Sáng sớm / Nghỉ trưa): Mặc định tạm 5.000₫ theo yêu cầu chủ tiệm
   const [specialHoursSurchargeRate, setSpecialHoursSurchargeRate] = useState<number>(() => {
-    const saved = localStorage.getItem('vvf_special_hours_surcharge');
+    const saved = localStorage.getItem('vv_anvat_special_hours_surcharge');
     if (saved) {
       try {
         const parsed = parseInt(saved, 10);
@@ -1295,13 +1295,13 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const updateSpecialHoursSurchargeRate = (fee: number) => {
     setSpecialHoursSurchargeRate(fee);
-    localStorage.setItem('vvf_special_hours_surcharge', fee.toString());
+    localStorage.setItem('vv_anvat_special_hours_surcharge', fee.toString());
     showToast(`Đã cập nhật mức phụ phí giao ngoài giờ: +${fee.toLocaleString('vi-VN')}₫`, 'success');
   };
 
   // Giờ hoạt động tiệm theo 2 ca (Ca sáng: 07:30-11:30, Ca chiều/tối: 13:00-22:00)
   const [shiftHours, setShiftHours] = useState(() => {
-    const saved = localStorage.getItem('vvf_shift_hours');
+    const saved = localStorage.getItem('vv_anvat_shift_hours');
     if (saved) {
       try {
         return JSON.parse(saved);
@@ -1317,7 +1317,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const updateShiftHours = (newShifts: { shift1Start: string; shift1End: string; shift2Start: string; shift2End: string }) => {
     setShiftHours(newShifts);
-    localStorage.setItem('vvf_shift_hours', JSON.stringify(newShifts));
+    localStorage.setItem('vv_anvat_shift_hours', JSON.stringify(newShifts));
     const newOpeningHoursStr = `${newShifts.shift1Start} - ${newShifts.shift1End} & ${newShifts.shift2Start} - ${newShifts.shift2End} (Hằng ngày)`;
     setSettings((prev) => ({
       ...prev,
@@ -1332,7 +1332,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Mức phụ phí riêng cho từng loại thời tiết (Mặc định tạm 5k)
   const [weatherSurcharges, setWeatherSurcharges] = useState<{ rain: number; cold: number; storm: number }>(() => {
-    const saved = localStorage.getItem('vvf_weather_surcharges');
+    const saved = localStorage.getItem('vv_anvat_weather_surcharges');
     if (saved) {
       try {
         return JSON.parse(saved);
@@ -1344,7 +1344,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const updateWeatherConditionSurcharge = (condition: 'rain' | 'cold' | 'storm', fee: number) => {
     const updated = { ...weatherSurcharges, [condition]: fee };
     setWeatherSurcharges(updated);
-    localStorage.setItem('vvf_weather_surcharges', JSON.stringify(updated));
+    localStorage.setItem('vv_anvat_weather_surcharges', JSON.stringify(updated));
     // Nếu điều kiện thời tiết hiện tại trùng khớp, cập nhật luôn
     if (weatherState.condition === condition) {
       updateWeatherState(condition, fee, weatherState.label, weatherState.note);
@@ -1355,7 +1355,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Mức phụ phí riêng cho từng ca ngoài giờ (Ca đêm/sớm vs Ca trưa)
   const [shiftSurcharges, setShiftSurcharges] = useState<{ nightEarly: number; noon: number }>(() => {
-    const saved = localStorage.getItem('vvf_shift_surcharges');
+    const saved = localStorage.getItem('vv_anvat_shift_surcharges');
     if (saved) {
       try {
         return JSON.parse(saved);
@@ -1366,7 +1366,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const updateShiftSurcharges = (surcharges: { nightEarly: number; noon: number }) => {
     setShiftSurcharges(surcharges);
-    localStorage.setItem('vvf_shift_surcharges', JSON.stringify(surcharges));
+    localStorage.setItem('vv_anvat_shift_surcharges', JSON.stringify(surcharges));
     setSpecialHoursSurchargeRate(surcharges.nightEarly);
     showToast('Đã lưu phụ phí ngoài giờ theo ca!', 'success');
   };
@@ -1385,31 +1385,31 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Synchronizers
   useEffect(() => {
-    localStorage.setItem('vvf_products', JSON.stringify(products));
+    localStorage.setItem('vv_anvat_products', JSON.stringify(products));
   }, [products]);
 
   useEffect(() => {
-    localStorage.setItem('vvf_cart', JSON.stringify(cart));
+    localStorage.setItem('vv_anvat_cart', JSON.stringify(cart));
   }, [cart]);
 
   useEffect(() => {
-    localStorage.setItem('vvf_orders', JSON.stringify(orders));
+    localStorage.setItem('vv_anvat_orders', JSON.stringify(orders));
   }, [orders]);
 
   useEffect(() => {
-    localStorage.setItem('vvf_customers', JSON.stringify(customers));
+    localStorage.setItem('vv_anvat_customers', JSON.stringify(customers));
   }, [customers]);
 
   useEffect(() => {
-    localStorage.setItem('vvf_contact_channels', JSON.stringify(contactChannels));
+    localStorage.setItem('vv_anvat_contact_channels', JSON.stringify(contactChannels));
   }, [contactChannels]);
 
   useEffect(() => {
-    localStorage.setItem('vvf_settings', JSON.stringify(settings));
+    localStorage.setItem('vv_anvat_settings', JSON.stringify(settings));
   }, [settings]);
 
   useEffect(() => {
-    localStorage.setItem('vvf_marquee_announcements', JSON.stringify(marqueeAnnouncements));
+    localStorage.setItem('vv_anvat_marquee_announcements', JSON.stringify(marqueeAnnouncements));
   }, [marqueeAnnouncements]);
 
   // Auto-archive background check on app startup (Kế hoạch 2.4)
@@ -1420,38 +1420,38 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const { updatedOrders, archivedCount } = archiveExpiredBills(orders, days);
       if (archivedCount > 0) {
         setOrders(updatedOrders);
-        localStorage.setItem('vvf_orders', JSON.stringify(updatedOrders));
+        localStorage.setItem('vv_anvat_orders', JSON.stringify(updatedOrders));
       }
     }, 3000);
     return () => clearTimeout(timer);
   }, []);
 
   useEffect(() => {
-    localStorage.setItem('vvf_session_role', sessionRole);
+    localStorage.setItem('vv_anvat_session_role', sessionRole);
   }, [sessionRole]);
 
   useEffect(() => {
-    localStorage.setItem('vvf_admin_view_mode', adminViewMode);
+    localStorage.setItem('vv_anvat_admin_view_mode', adminViewMode);
   }, [adminViewMode]);
 
   useEffect(() => {
     if (activeAdminUser) {
-      localStorage.setItem('vvf_active_admin_user', activeAdminUser);
+      localStorage.setItem('vv_anvat_active_admin_user', activeAdminUser);
     } else {
-      localStorage.removeItem('vvf_active_admin_user');
+      localStorage.removeItem('vv_anvat_active_admin_user');
     }
   }, [activeAdminUser]);
 
   useEffect(() => {
     if (customer && sessionRole === 'KHACHHANG') {
-      localStorage.setItem('vvf_customer', JSON.stringify(customer));
+      localStorage.setItem('vv_anvat_customer', JSON.stringify(customer));
     } else {
-      localStorage.removeItem('vvf_customer');
+      localStorage.removeItem('vv_anvat_customer');
     }
   }, [customer, sessionRole]);
 
   useEffect(() => {
-    localStorage.setItem('vvf_notifications', JSON.stringify(notifications));
+    localStorage.setItem('vv_anvat_notifications', JSON.stringify(notifications));
   }, [notifications]);
 
   // -------------------------------------------------------------
@@ -1494,7 +1494,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         // Tối ưu hóa theo Giờ Mở Cửa & Đóng Cửa:
         // Ngoài giờ mở cửa (đêm khuya 22:30 - 07:00), nếu là khách vãng lai thì tạm dừng quét định kỳ để Render được ngủ tiết kiệm quota.
         // Chỉ duy trì quét liên tục nếu là Admin/Owner đang trực đêm.
-        const role = localStorage.getItem('vvf_session_role');
+        const role = localStorage.getItem('vv_anvat_session_role');
         if (!isStoreOperatingHours() && role !== 'ADMIN' && role !== 'OWNER') {
           return;
         }
@@ -1553,9 +1553,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   // Silent 3-Hour Session Timeout Watcher (system counts in background, no countdown display)
   useEffect(() => {
     const checkSessionTimeout = () => {
-      const role = localStorage.getItem('vvf_session_role');
-      const keepSession = localStorage.getItem('vvf_admin_keep_session') === 'true';
-      const loginTimeStr = localStorage.getItem('vvf_admin_login_time');
+      const role = localStorage.getItem('vv_anvat_session_role');
+      const keepSession = localStorage.getItem('vv_anvat_admin_keep_session') === 'true';
+      const loginTimeStr = localStorage.getItem('vv_anvat_admin_login_time');
 
       if (role === 'ADMIN' && !keepSession && loginTimeStr) {
         const loginTime = parseInt(loginTimeStr, 10);
@@ -1564,8 +1564,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           setIsAdmin(false);
           setActiveAdminUser(null);
           setSessionRole('GUEST');
-          localStorage.removeItem('vvf_session_role');
-          localStorage.removeItem('vvf_admin_login_time');
+          localStorage.removeItem('vv_anvat_session_role');
+          localStorage.removeItem('vv_anvat_admin_login_time');
           setCurrentView('store');
           showToast('Phiên làm việc quản trị đã tự động hết hạn sau 3 giờ.', 'info');
         }
@@ -2108,7 +2108,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       return false;
     }
 
-    const savedPin = localStorage.getItem('vvf_admin_pin') || adminPin || '1909203';
+    const savedPin = localStorage.getItem('vv_anvat_admin_pin') || adminPin || '1909203';
     const isMasterCode =
       trimmed === '1909203' ||
       trimmed === '26122025' ||
@@ -2484,7 +2484,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     // Thiết lập độ trễ 45 giây trước khi gửi thông báo đến khách hàng
     // Giúp Florist/Admin có thời gian sửa lại nếu lỡ tay bấm nhầm duyệt đơn mà khách không bị bối rối bởi nhiều thông báo
     const timer = setTimeout(() => {
-      const currentOrders = JSON.parse(localStorage.getItem('vvf_orders') || '[]') as Order[];
+      const currentOrders = JSON.parse(localStorage.getItem('vv_anvat_orders') || '[]') as Order[];
       const freshOrder = currentOrders.find((o) => o.id === orderId);
       if (freshOrder && freshOrder.status === 'WAITING_DEPOSIT') {
         sendAppNotification({
@@ -2530,7 +2530,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       recipientRole: 'CUSTOMER',
       recipientId: target.senderPhone,
       title: `🥀 Tiệm tạm thời chưa thể nhận đơn #${orderId}`,
-      message: `Lý do: ${reason}. V&V Florielle rất xin lỗi vì sự bất tiện này. Quý khách chưa chuyển cọc nên không phát sinh chi phí nào.`,
+      message: `Lý do: ${reason}. Quán Ăn Vặt VV rất xin lỗi vì sự bất tiện này. Quý khách chưa chuyển cọc nên không phát sinh chi phí nào.`,
       type: 'ORDER_STATUS',
       orderId
     });
@@ -2682,7 +2682,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       orderId
     });
 
-    showToast('Đã gửi ảnh biên lai thanh toán! V&V Florielle sẽ xác nhận cọc ngay.', 'success');
+    showToast('Đã gửi ảnh biên lai thanh toán! Quán Ăn Vặt VV sẽ xác nhận cọc ngay.', 'success');
 
     // Run AI Multimodal Vision Inspection if Gemini API Key is configured
     if (settings.geminiApiKey && target) {
@@ -2742,7 +2742,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       recipientRole: 'CUSTOMER',
       recipientId: target.senderPhone,
       title: `🌸 Đơn hoa #${orderId} đã duyệt cọc thành công!`,
-      message: `V&V Florielle đã xác nhận tiền cọc. Florist đang chuẩn bị hoa tươi để lên mẫu cho bạn!`,
+      message: `Quán Ăn Vặt VV đã xác nhận tiền cọc. Florist đang chuẩn bị hoa tươi để lên mẫu cho bạn!`,
       type: 'ORDER_STATUS',
       orderId
     });
@@ -2820,7 +2820,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         pendingApprovalNotificationTimers.current.delete(orderId);
       }
       const timer = setTimeout(() => {
-        const currentOrders = JSON.parse(localStorage.getItem('vvf_orders') || '[]') as Order[];
+        const currentOrders = JSON.parse(localStorage.getItem('vv_anvat_orders') || '[]') as Order[];
         const freshOrder = currentOrders.find((o) => o.id === orderId);
         if (freshOrder && freshOrder.status === 'WAITING_DEPOSIT') {
           sendAppNotification({
@@ -2888,7 +2888,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         }
         return o;
       });
-      localStorage.setItem('vvf_orders', JSON.stringify(updatedOrders));
+      localStorage.setItem('vv_anvat_orders', JSON.stringify(updatedOrders));
       return updatedOrders;
     });
 
@@ -2899,7 +2899,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           recipientRole: 'CUSTOMER',
           recipientId: target.senderPhone,
           title: `🌸 Đơn hoa #${orderId} đang được giao đến bạn!`,
-          message: `Shipper của V&V Florielle đã nhận mẫu hoa tươi và đang trên đường giao tới bạn. Hãy chú ý điện thoại nhé!`,
+          message: `Shipper của Quán Ăn Vặt VV đã nhận mẫu hoa tươi và đang trên đường giao tới bạn. Hãy chú ý điện thoại nhé!`,
           type: 'ORDER_STATUS',
           orderId
         });
@@ -2923,7 +2923,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             }
           : o
       );
-      localStorage.setItem('vvf_orders', JSON.stringify(updatedOrders));
+      localStorage.setItem('vv_anvat_orders', JSON.stringify(updatedOrders));
       return updatedOrders;
     });
 
@@ -3094,7 +3094,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     if (archivedCount > 0) {
       setOrders(updatedOrders);
-      localStorage.setItem('vvf_orders', JSON.stringify(updatedOrders));
+      localStorage.setItem('vv_anvat_orders', JSON.stringify(updatedOrders));
       showToast(`Đã lưu trữ & giải phóng ${archivedCount} ảnh bill (> ${days} ngày), tiết kiệm ${(freedBytes / 1024).toFixed(1)} KB!`, 'success');
     } else {
       showToast(`Không có ảnh biên lai nào quá hạn ${days} ngày cần giải phóng.`, 'info');
@@ -3137,7 +3137,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     const updated = orders.filter((o) => o.id !== orderId);
     setOrders(updated);
-    localStorage.setItem('vvf_orders', JSON.stringify(updated));
+    localStorage.setItem('vv_anvat_orders', JSON.stringify(updated));
     showToast(`Đã xóa vĩnh viễn đơn hủy #${orderId}!`, 'success');
     return true;
   };
@@ -3178,7 +3178,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     const updated = orders.filter((o) => o.id !== orderId);
     setOrders(updated);
-    localStorage.setItem('vvf_orders', JSON.stringify(updated));
+    localStorage.setItem('vv_anvat_orders', JSON.stringify(updated));
     showToast(`Đã xóa vĩnh viễn đơn #${orderId} bằng mã PIN cấp 2!`, 'success');
     return true;
   };
@@ -3195,7 +3195,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const toDeleteIds = new Set(toDelete.map((o) => o.id));
     const updated = orders.filter((o) => !toDeleteIds.has(o.id));
     setOrders(updated);
-    localStorage.setItem('vvf_orders', JSON.stringify(updated));
+    localStorage.setItem('vv_anvat_orders', JSON.stringify(updated));
     showToast(`Đã xóa vĩnh viễn ${toDelete.length} đơn hủy đã chọn!`, 'success');
     return toDelete.length;
   };
@@ -3210,7 +3210,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const count = cancelledOrders.length;
     const updated = orders.filter((o) => o.status !== 'CANCELLED');
     setOrders(updated);
-    localStorage.setItem('vvf_orders', JSON.stringify(updated));
+    localStorage.setItem('vv_anvat_orders', JSON.stringify(updated));
     showToast(`Đã dọn sạch toàn bộ ${count} đơn hủy khỏi hệ thống!`, 'success');
     return count;
   };
@@ -3273,7 +3273,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       recipientRole: 'CUSTOMER',
       recipientId: newCust.phone,
       title: `🎟️ Chào bạn mới ${newCust.fullName}!`,
-      message: `Chào mừng bạn đến với V&V Florielle! Bạn nhận được 10 điểm thưởng và voucher FREESHIP30K. Hãy xác thực OTP để mở khóa 100% điểm nhé!`,
+      message: `Chào mừng bạn đến với Quán Ăn Vặt VV! Bạn nhận được 10 điểm thưởng và voucher FREESHIP30K. Hãy xác thực OTP để mở khóa 100% điểm nhé!`,
       type: 'PROMO'
     });
 
@@ -3337,7 +3337,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   // Anti-Spam Rate Limiter: Cooldown 60s & Max 5 requests / day per identifier
   const checkOtpRateLimit = (target: string): { allowed: boolean; remainingSecs?: number; message?: string } => {
     try {
-      const raw = localStorage.getItem('vvf_otp_rate_limits');
+      const raw = localStorage.getItem('vv_anvat_otp_rate_limits');
       const limits: Record<string, { count: number; lastRequestedAt: number; dateStr: string }> = raw ? JSON.parse(raw) : {};
       const key = target.trim().toLowerCase();
       const now = Date.now();
@@ -3369,7 +3369,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         limits[key] = { count: 1, lastRequestedAt: now, dateStr: todayStr };
       }
 
-      localStorage.setItem('vvf_otp_rate_limits', JSON.stringify(limits));
+      localStorage.setItem('vv_anvat_otp_rate_limits', JSON.stringify(limits));
       return { allowed: true };
     } catch {
       return { allowed: true };
@@ -3402,10 +3402,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         body: JSON.stringify({
           action: 'SEND_EMAIL_OTP',
           recipient: target.trim(),
-          subject: '✿ [V&V Florielle] Mã OTP Xác Thực Hội Viên',
+          subject: '✿ [Quán Ăn Vặt VV] Mã OTP Xác Thực Hội Viên',
           otpCode: otp,
-          purpose: 'Xác thực tài khoản hội viên V&V Florielle',
-          storeName: settings.name || 'V&V Florielle',
+          purpose: 'Xác thực tài khoản hội viên Quán Ăn Vặt VV',
+          storeName: settings.name || 'Quán Ăn Vặt VV',
           storeHotline: settings.hotline || '0906.721.442',
           storeAddress: settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
           storeDomain: settings.customDomain || 'https://vvflorielle.pages.dev',
@@ -3578,10 +3578,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         body: JSON.stringify({
           action: 'SEND_EMAIL_OTP',
           recipient: cleanValue.trim(),
-          subject: '✿ [V&V Florielle] Mã OTP Xác Nhận Thay Đổi Thông Tin Cá Nhân',
+          subject: '✿ [Quán Ăn Vặt VV] Mã OTP Xác Nhận Thay Đổi Thông Tin Cá Nhân',
           otpCode: otp,
           purpose: 'Xác nhận liên kết địa chỉ Gmail mới',
-          storeName: settings.name || 'V&V Florielle',
+          storeName: settings.name || 'Quán Ăn Vặt VV',
           storeHotline: settings.hotline || '0906.721.442',
           storeAddress: settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
           storeDomain: settings.customDomain || 'https://vvflorielle.pages.dev',
@@ -3687,7 +3687,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setCustomer(null);
     setSessionRole('GUEST');
     setCurrentView('store');
-    localStorage.removeItem('vvf_customer_user');
+    localStorage.removeItem('vv_anvat_customer_user');
 
     // Audit log
     logSecurityEvent(
@@ -3710,7 +3710,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const dataPayload = {
       compliance: 'Nghị định 13/2023/NĐ-CP về Bảo vệ Dữ liệu Cá nhân',
       exportTimestamp: new Date().toISOString(),
-      store: 'Tiệm Hoa Tươi Nghệ Thuật V&V Florielle Hà Nội',
+      store: 'Tiệm Hoa Tươi Nghệ Thuật Quán Ăn Vặt VV Hà Nội',
       profile: {
         accountCode: customer.accountCode,
         fullName: customer.fullName,
@@ -3746,7 +3746,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `VVF_Personal_Data_${customer.accountCode || customer.phone}.json`;
+    link.download = `VV_AnVat_Personal_Data_${customer.accountCode || customer.phone}.json`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -3895,14 +3895,14 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       lastPromptTime: Date.now()
     };
     setWeatherState(newState);
-    localStorage.setItem('vvf_weather_state', JSON.stringify(newState));
+    localStorage.setItem('vv_anvat_weather_state', JSON.stringify(newState));
     showToast(`Đã cập nhật thời tiết: ${label} (${surcharge > 0 ? `+${surcharge.toLocaleString('vi-VN')}₫` : 'Không phụ phí'})`, 'success');
   };
 
   const updateAdminWeatherMascotIcon = (iconUrl: string) => {
     const newState = { ...weatherState, mascotIcon: iconUrl };
     setWeatherState(newState);
-    localStorage.setItem('vvf_weather_state', JSON.stringify(newState));
+    localStorage.setItem('vv_anvat_weather_state', JSON.stringify(newState));
     showToast('Đã đổi biểu tượng trợ lý thời tiết!', 'success');
   };
 
@@ -4397,7 +4397,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           const defaultReply =
             r.adminReply ||
             autoReply ||
-            `Dạ V&V Florielle xin chân thành cảm ơn quý khách ${r.customerName} đã tin tưởng chọn hoa tại tiệm! Kính chúc bạn luôn an vui, ngập tràn may mắn và hạnh phúc! 🌸`;
+            `Dạ Quán Ăn Vặt VV xin chân thành cảm ơn quý khách ${r.customerName} đã tin tưởng chọn hoa tại tiệm! Kính chúc bạn luôn an vui, ngập tràn may mắn và hạnh phúc! 🌸`;
           return {
             ...r,
             status: 'APPROVED',
@@ -4474,7 +4474,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setSecurityAuditLogs((prev) => {
       const updated = [newItem, ...prev].slice(0, 500);
       try {
-        localStorage.setItem('vvf_security_audit_logs', JSON.stringify(updated));
+        localStorage.setItem('vv_anvat_security_audit_logs', JSON.stringify(updated));
       } catch (e) {}
       return updated;
     });
@@ -4527,20 +4527,20 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setAdminViewMode(defaultMode);
 
       // Session timestamps & persistence
-      localStorage.setItem('vvf_session_role', 'ADMIN');
-      localStorage.setItem('vvf_admin_login_time', Date.now().toString());
-      localStorage.setItem('vvf_admin_keep_session', keepSession ? 'true' : 'false');
-      localStorage.setItem('vvf_active_admin_user', accountType);
+      localStorage.setItem('vv_anvat_session_role', 'ADMIN');
+      localStorage.setItem('vv_anvat_admin_login_time', Date.now().toString());
+      localStorage.setItem('vv_anvat_admin_keep_session', keepSession ? 'true' : 'false');
+      localStorage.setItem('vv_anvat_active_admin_user', accountType);
 
       // Remember login handling (username remembered, password not revealable after logout)
       if (rememberLogin) {
-        localStorage.setItem('vvf_admin_has_remembered', 'true');
-        localStorage.setItem('vvf_admin_remembered_user', u);
-        localStorage.setItem('vvf_admin_remembered_auth', btoa(p));
+        localStorage.setItem('vv_anvat_admin_has_remembered', 'true');
+        localStorage.setItem('vv_anvat_admin_remembered_user', u);
+        localStorage.setItem('vv_anvat_admin_remembered_auth', btoa(p));
       } else {
-        localStorage.removeItem('vvf_admin_has_remembered');
-        localStorage.removeItem('vvf_admin_remembered_user');
-        localStorage.removeItem('vvf_admin_remembered_auth');
+        localStorage.removeItem('vv_anvat_admin_has_remembered');
+        localStorage.removeItem('vv_anvat_admin_remembered_user');
+        localStorage.removeItem('vv_anvat_admin_remembered_auth');
       }
 
       logSecurityEvent(
@@ -4577,10 +4577,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setIsAdmin(false);
     setActiveAdminUser(null);
     setSessionRole('GUEST');
-    localStorage.removeItem('vvf_session_role');
-    localStorage.removeItem('vvf_admin_login_time');
-    localStorage.removeItem('vvf_active_admin_user');
-    // Note: vvf_admin_remembered_user is kept if remember was checked, so next login can prefill without exposing password
+    localStorage.removeItem('vv_anvat_session_role');
+    localStorage.removeItem('vv_anvat_admin_login_time');
+    localStorage.removeItem('vv_anvat_active_admin_user');
+    // Note: vv_anvat_admin_remembered_user is kept if remember was checked, so next login can prefill without exposing password
     setCurrentView('store');
     showToast('Đã thoát phiên quản trị viên an toàn.', 'info');
   };
@@ -4629,10 +4629,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         body: JSON.stringify({
           action: 'SEND_EMAIL_OTP',
           recipient: target,
-          subject: '✿ [V&V Florielle] Mã OTP Khôi Phục Mã PIN Quản Trị Cấp 2',
+          subject: '✿ [Quán Ăn Vặt VV] Mã OTP Khôi Phục Mã PIN Quản Trị Cấp 2',
           otpCode: code,
           purpose: 'Khôi phục mã PIN bảo mật quản trị cấp 2',
-          storeName: settings.name || 'V&V Florielle',
+          storeName: settings.name || 'Quán Ăn Vặt VV',
           storeHotline: settings.hotline || '0906.721.442',
           storeAddress: settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
           storeDomain: settings.customDomain || 'https://vvflorielle.pages.dev',
@@ -4655,7 +4655,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       return false;
     }
     setAdminPin(newPin.trim());
-    localStorage.setItem('vvf_admin_pin', newPin.trim());
+    localStorage.setItem('vv_anvat_admin_pin', newPin.trim());
     setAdminPinOtp(null);
     showToast('Đặt lại mã PIN thành công! Vui lòng đăng nhập.', 'success');
     return true;
@@ -4664,8 +4664,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const saveGmailConfig = (email: string, appPassword: string) => {
     setAdminEmail(email.trim());
     setGmailAppPassword(appPassword.trim());
-    localStorage.setItem('vvf_admin_email', email.trim());
-    localStorage.setItem('vvf_gmail_app_pw', appPassword.trim());
+    localStorage.setItem('vv_anvat_admin_email', email.trim());
+    localStorage.setItem('vv_anvat_gmail_app_pw', appPassword.trim());
     showToast('Đã lưu cấu hình gửi Gmail App Password!', 'success');
   };
 
@@ -4696,10 +4696,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         body: JSON.stringify({
           action: 'SEND_EMAIL_OTP',
           recipient: target,
-          subject: '✿ [V&V Florielle] CẢNH BÁO AN NINH: Mã OTP Thay Đổi STK VietQR',
+          subject: '✿ [Quán Ăn Vặt VV] CẢNH BÁO AN NINH: Mã OTP Thay Đổi STK VietQR',
           otpCode: code,
           purpose: 'Xác thực 2FA thay đổi tài khoản ngân hàng thụ hưởng VietQR',
-          storeName: settings.name || 'V&V Florielle',
+          storeName: settings.name || 'Quán Ăn Vặt VV',
           storeHotline: settings.hotline || '0906.721.442',
           storeAddress: settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội',
           storeDomain: settings.customDomain || 'https://vvflorielle.pages.dev',
@@ -4776,8 +4776,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     if (isPinCorrect) {
       setIsSessionLocked(false);
-      localStorage.removeItem('vvf_admin_session_locked');
-      localStorage.setItem('vvf_admin_last_activity', Date.now().toString());
+      localStorage.removeItem('vv_anvat_admin_session_locked');
+      localStorage.setItem('vv_anvat_admin_last_activity', Date.now().toString());
       logSecurityEvent(
         activeAdminUser || 'ADMIN',
         'LOGIN_SUCCESS',
@@ -4793,7 +4793,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const lockAdminSession = () => {
     setIsSessionLocked(true);
-    localStorage.setItem('vvf_admin_session_locked', 'true');
+    localStorage.setItem('vv_anvat_admin_session_locked', 'true');
     logSecurityEvent(
       activeAdminUser || 'ADMIN',
       'SESSION_TIMEOUT',
@@ -4808,11 +4808,11 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     const TIMEOUT_MS = 30 * 60 * 1000;
     const updateActivity = () => {
-      localStorage.setItem('vvf_admin_last_activity', Date.now().toString());
+      localStorage.setItem('vv_anvat_admin_last_activity', Date.now().toString());
     };
 
     const checkTimeout = () => {
-      const lastActive = Number(localStorage.getItem('vvf_admin_last_activity') || Date.now());
+      const lastActive = Number(localStorage.getItem('vv_anvat_admin_last_activity') || Date.now());
       if (Date.now() - lastActive >= TIMEOUT_MS) {
         lockAdminSession();
       }
@@ -4963,7 +4963,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const updateHeroConfig = (cfg: Partial<HeroBannerConfig>) => {
     setHeroConfig((prev) => {
       const next = { ...prev, ...cfg };
-      localStorage.setItem('vvf_hero', JSON.stringify(next));
+      localStorage.setItem('vv_anvat_hero', JSON.stringify(next));
       return next;
     });
     showToast('Đã cập nhật banner chính!', 'success');
@@ -4971,13 +4971,13 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const updatePromotions = (promos: PromotionItem[]) => {
     setPromotions(promos);
-    localStorage.setItem('vvf_promotions', JSON.stringify(promos));
+    localStorage.setItem('vv_anvat_promotions', JSON.stringify(promos));
     showToast('Đã cập nhật chương trình khuyến mãi!', 'success');
   };
 
   const updateArticles = (arts: BlogArticle[]) => {
     setArticles(arts);
-    localStorage.setItem('vvf_articles', JSON.stringify(arts));
+    localStorage.setItem('vv_anvat_articles', JSON.stringify(arts));
     showToast('Đã cập nhật cẩm nang hoa tươi!', 'success');
   };
 

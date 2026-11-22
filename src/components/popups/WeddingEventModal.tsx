@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, Heart, PhoneCall, CheckCircle2 } from 'lucide-react';
+import { Sparkles, Heart, PhoneCall, UtensilsCrossed, Users, Flame } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 
 interface WeddingEventModalProps {
@@ -13,102 +13,102 @@ export const WeddingEventModal: React.FC<WeddingEventModalProps> = ({ onClose })
     <div className="space-y-4">
       {/* Header Banner */}
       <div className="text-center space-y-1">
-        <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto mb-1.5 shadow-sm border border-amber-200 shrink-0">
+        <div className="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center mx-auto mb-1.5 shadow-sm border border-orange-200 shrink-0">
           <Sparkles className="w-6 h-6" />
         </div>
-        <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10.5px] font-bold">
-          <Heart className="w-3 h-3 text-rose-500 fill-rose-500" />
-          <span>Gói Dịch Vụ Hoa Cưới &amp; Sự Kiện Chuyên Nghiệp</span>
+        <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-orange-100 text-orange-900 text-[10.5px] font-bold">
+          <Users className="w-3 h-3 text-orange-600" />
+          <span>Gói Đặt Tiệc Sinh Nhật &amp; Liên Hoan Nhóm Bạn</span>
         </div>
         <h3 className="font-extrabold text-lg sm:text-xl text-slate-900 tracking-tight">
-          Hoa Cưới Nghệ Thuật &amp; Trang Trí Sự Kiện Doanh Nghiệp
+          Combo Tiệc Giới Trẻ, Sinh Nhật &amp; Ăn Xế Văn Phòng
         </h3>
         <p className="text-xs text-slate-500 max-w-lg mx-auto">
-          Thiết kế theo tone màu nhận diện, hoa nhập khẩu cao cấp, có đầy đủ hợp đồng &amp; hóa đơn VAT
+          Chuẩn bị nóng hổi theo giờ hẹn, đóng gói chuyên dụng, tặng kèm nến sinh nhật và nước chấm độc quyền
         </p>
       </div>
 
-      {/* 2 Main Sections: Wedding vs Corporate */}
+      {/* 2 Main Sections */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-        {/* Section 1: Hoa Cưới Hạnh Phúc */}
-        <div className="p-4 rounded-2xl bg-gradient-to-b from-rose-50/70 to-pink-50/40 border border-rose-200/80 shadow-xs space-y-3">
-          <div className="flex items-center gap-2 pb-2 border-b border-rose-200/60">
-            <Heart className="w-4 h-4 text-rose-600 fill-rose-500" />
-            <h4 className="font-extrabold text-xs sm:text-sm text-rose-950 uppercase tracking-wide">
-              1. Gói Hoa Cưới Hạnh Phúc
+        {/* Section 1: Tiệc Sinh Nhật & Tụ Tập Bạn Bè */}
+        <div className="p-4 rounded-2xl bg-gradient-to-b from-orange-50/70 to-amber-50/40 border border-orange-200/80 shadow-xs space-y-3">
+          <div className="flex items-center gap-2 pb-2 border-b border-orange-200/60">
+            <Heart className="w-4 h-4 text-orange-600 fill-orange-500" />
+            <h4 className="font-extrabold text-xs sm:text-sm text-orange-950 uppercase tracking-wide">
+              1. Combo Sinh Nhật &amp; Tụ Tập (3 - 6 người)
             </h4>
           </div>
 
           <div className="space-y-2.5 text-xs text-slate-700">
-            <div className="p-2.5 rounded-xl bg-white/90 border border-rose-100 space-y-1 shadow-2xs">
+            <div className="p-2.5 rounded-xl bg-white/90 border border-orange-100 space-y-1 shadow-2xs">
               <div className="font-bold text-xs text-slate-900 flex items-center justify-between">
-                <span>💐 Hoa Cầm Tay Cô Dâu + Cài Áo Chú Rể</span>
-                <span className="text-[11px] text-rose-700 font-extrabold">Từ 850k</span>
+                <span>🍗 Combo Bữa Tiệc Đồ Chiên &amp; Mỳ Trộn</span>
+                <span className="text-[11px] text-orange-700 font-extrabold">Từ 199k - 299k</span>
               </div>
               <p className="text-[10.5px] text-slate-500 leading-relaxed">
-                Phối hoa Tulip Hà Lan, Hồng Ohara, Calla Lily, Cúc Mẫu Đơn theo dáng tròn hoặc dáng rủ hiện đại. Tặng kèm 02 hoa cài áo chú rể tone-sur-tone.
+                Bao gồm nem chua rán phố cổ giòn rụm, khoai tây lắc phô mai, chân gà sả tắc rút xương và 3 suất mỳ trộn phô mai béo ngậy.
               </p>
             </div>
 
-            <div className="p-2.5 rounded-xl bg-white/90 border border-rose-100 space-y-1 shadow-2xs">
+            <div className="p-2.5 rounded-xl bg-white/90 border border-orange-100 space-y-1 shadow-2xs">
               <div className="font-bold text-xs text-slate-900 flex items-center justify-between">
-                <span>🚗 Trang Trí Xe Hoa Rước Dâu</span>
-                <span className="text-[11px] text-rose-700 font-extrabold">Từ 1.800k</span>
+                <span>🧋 Khay Trà Đào &amp; Trà Sữa Nhóm</span>
+                <span className="text-[11px] text-orange-700 font-extrabold">Giảm 15% theo set</span>
               </div>
               <p className="text-[10.5px] text-slate-500 leading-relaxed">
-                Trang trí cụm hoa mui xe, nóc xe, gương và đuôi xe bằng hoa tươi 100%. Sử dụng đế hút chân không nam châm chuyên dụng bảo vệ tuyệt đối sơn xe.
+                Đóng cốc ép màng chống tràn, túi đá riêng biệt, kèm đầy đủ ống hút trân châu lớn và nến mừng sinh nhật.
               </p>
             </div>
 
-            <div className="p-2.5 rounded-xl bg-white/90 border border-rose-100 space-y-1 shadow-2xs">
+            <div className="p-2.5 rounded-xl bg-white/90 border border-orange-100 space-y-1 shadow-2xs">
               <div className="font-bold text-xs text-slate-900 flex items-center justify-between">
-                <span>💒 Cổng Hoa &amp; Backdrop Lễ Đường</span>
-                <span className="text-[11px] text-rose-700 font-extrabold">Tư vấn theo quy mô</span>
+                <span>🎉 Hỗ Trợ Đặt Bàn Điều Hòa Tại Quán</span>
+                <span className="text-[11px] text-orange-700 font-extrabold">Miễn phí giữ chỗ</span>
               </div>
               <p className="text-[10.5px] text-slate-500 leading-relaxed">
-                Cổng hoa tươi sang trọng, lối đi sân khấu, trang trí bàn gallery ảnh cưới theo phong cách Minimalism, Vintage hoặc Luxury Bohemian.
+                Quán có không gian điều hòa mát mẻ, âm nhạc sôi động và bàn dài cho nhóm bạn tha hồ check-in và chụp ảnh kỷ niệm.
               </p>
             </div>
           </div>
         </div>
 
-        {/* Section 2: Sự Kiện & Hội Nghị Doanh Nghiệp */}
-        <div className="p-4 rounded-2xl bg-gradient-to-b from-sky-50/70 to-blue-50/40 border border-sky-200/80 shadow-xs space-y-3">
-          <div className="flex items-center gap-2 pb-2 border-b border-sky-200/60">
-            <Sparkles className="w-4 h-4 text-sky-600" />
-            <h4 className="font-extrabold text-xs sm:text-sm text-sky-950 uppercase tracking-wide">
-              2. Sự Kiện Doanh Nghiệp &amp; Hội Nghị
+        {/* Section 2: Đại Tiệc Lẩu Mini & Liên Hoan Lớp */}
+        <div className="p-4 rounded-2xl bg-gradient-to-b from-amber-50/70 to-rose-50/40 border border-amber-200/80 shadow-xs space-y-3">
+          <div className="flex items-center gap-2 pb-2 border-b border-amber-200/60">
+            <Flame className="w-4 h-4 text-orange-600" />
+            <h4 className="font-extrabold text-xs sm:text-sm text-slate-900 uppercase tracking-wide">
+              2. Đại Tiệc Lẩu Mini (6 - 15 người)
             </h4>
           </div>
 
           <div className="space-y-2.5 text-xs text-slate-700">
-            <div className="p-2.5 rounded-xl bg-white/90 border border-sky-100 space-y-1 shadow-2xs">
+            <div className="p-2.5 rounded-xl bg-white/90 border border-amber-100 space-y-1 shadow-2xs">
               <div className="font-bold text-xs text-slate-900 flex items-center justify-between">
-                <span>🏢 Kệ Hoa Khai Trương 2 - 3 Tầng</span>
-                <span className="text-[11px] text-sky-700 font-extrabold">Từ 950k - 3.500k</span>
+                <span>🍲 Set Lẩu Mini Takeaway Đa Vị</span>
+                <span className="text-[11px] text-orange-600 font-extrabold">Từ 399k - 799k</span>
               </div>
               <p className="text-[10.5px] text-slate-500 leading-relaxed">
-                Thiết kế hoành tráng, phối hoa hồng ngoại, lan hồ điệp, thiên điểu, hồng môn mang ý nghĩa tài lộc, phát tài phát lộc cho đối tác.
+                Nước lẩu Tomyum chua cay hoặc Lẩu Nấm hầm xương thơm ngọt, ba chỉ bò Mỹ cuộn nấm, viên tôm phô mai tan chảy và rau nấm tươi mát.
               </p>
             </div>
 
-            <div className="p-2.5 rounded-xl bg-white/90 border border-sky-100 space-y-1 shadow-2xs">
+            <div className="p-2.5 rounded-xl bg-white/90 border border-amber-100 space-y-1 shadow-2xs">
               <div className="font-bold text-xs text-slate-900 flex items-center justify-between">
-                <span>🎤 Hoa Bục Phát Biểu &amp; Bàn Đại Biểu VIP</span>
-                <span className="text-[11px] text-sky-700 font-extrabold">Từ 450k</span>
+                <span>📦 Đầy Đủ Dụng Cụ Tiện Lợi</span>
+                <span className="text-[11px] text-orange-600 font-extrabold">Tặng kèm trọn bộ</span>
               </div>
               <p className="text-[10.5px] text-slate-500 leading-relaxed">
-                Cắm dáng dài hoặc dáng thuyền thanh lịch, phối theo màu sắc logo thương hiệu của công ty, trang trọng và không che khuất tầm nhìn.
+                Tặng kèm bát, đũa, thìa giấy thân thiện môi trường, khăn ướt và sốt chấm độc quyền không cần chuẩn bị thêm gì.
               </p>
             </div>
 
-            <div className="p-2.5 rounded-xl bg-white/90 border border-sky-100 space-y-1 shadow-2xs">
+            <div className="p-2.5 rounded-xl bg-white/90 border border-amber-100 space-y-1 shadow-2xs">
               <div className="font-bold text-xs text-slate-900 flex items-center justify-between">
-                <span>📑 Đầy Đủ Hóa Đơn VAT &amp; Hợp Đồng</span>
-                <span className="text-[11px] text-emerald-700 font-extrabold">Xuất trong ngày</span>
+                <span>⚡ Giao Đúng Giờ Hẹn Khung Giờ Ăn</span>
+                <span className="text-[11px] text-emerald-700 font-extrabold">Cam kết đúng giờ</span>
               </div>
               <p className="text-[10.5px] text-slate-500 leading-relaxed">
-                Cung cấp báo giá cạnh tranh, xuất hóa đơn điện tử hợp lệ đầy đủ cho doanh nghiệp, hỗ trợ thanh toán công nợ chuyển khoản công ty.
+                Đặt trước 1 - 2 tiếng, shipper giao đúng chuẩn từng phút để bữa tiệc bắt đầu nóng hổi và vui vẻ nhất.
               </p>
             </div>
           </div>
@@ -118,10 +118,10 @@ export const WeddingEventModal: React.FC<WeddingEventModalProps> = ({ onClose })
       <div className="pt-2 flex flex-col sm:flex-row gap-2.5 justify-center">
         <a
           href={`tel:${settings.hotline}`}
-          className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-700 to-teal-700 hover:from-emerald-800 hover:to-teal-800 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md cursor-pointer"
+          className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md cursor-pointer"
         >
           <PhoneCall className="w-4 h-4" />
-          <span>Tư Vấn Hoa Cưới &amp; Sự Kiện: {settings.hotline}</span>
+          <span>Tư Vấn Đặt Tiệc &amp; Giữ Bàn: {settings.hotline}</span>
         </a>
         <button
           type="button"

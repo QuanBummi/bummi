@@ -74,10 +74,10 @@ export const AuthModal: React.FC = () => {
   // Load remembered credentials on entering admin mode
   useEffect(() => {
     if (authModalMode === 'admin') {
-      const hasRemembered = localStorage.getItem('vvf_admin_has_remembered') === 'true';
+      const hasRemembered = localStorage.getItem('vv_anvat_admin_has_remembered') === 'true';
       if (hasRemembered) {
         setRememberLogin(true);
-        const savedUser = localStorage.getItem('vvf_admin_remembered_user') || '';
+        const savedUser = localStorage.getItem('vv_anvat_admin_remembered_user') || '';
         setAdminUsernameInput(savedUser);
         setAdminPasswordInput('••••••••');
         setIsUsingRememberedAuth(true);
@@ -204,7 +204,7 @@ export const AuthModal: React.FC = () => {
 
     let passwordToUse = adminPasswordInput;
     if (isUsingRememberedAuth) {
-      const stored = localStorage.getItem('vvf_admin_remembered_auth');
+      const stored = localStorage.getItem('vv_anvat_admin_remembered_auth');
       if (stored) {
         try {
           passwordToUse = atob(stored);

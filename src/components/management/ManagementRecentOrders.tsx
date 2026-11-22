@@ -1,5 +1,5 @@
 import React from 'react';
-import { Flower2, ChevronRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { Order } from '../../types';
 
 interface ManagementRecentOrdersProps {
@@ -31,7 +31,7 @@ export const ManagementRecentOrders: React.FC<ManagementRecentOrdersProps> = ({
               Bảng Điều Phối Đơn Hàng
             </h3>
             <p className="text-xs text-slate-500">
-              Theo dõi tiến độ cắm hoa và duyệt đơn cọc VietQR theo thời gian thực.
+              Theo dõi tiến độ nấu món và duyệt đơn cọc VietQR theo thời gian thực.
             </p>
           </div>
         </div>

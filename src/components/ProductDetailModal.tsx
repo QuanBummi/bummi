@@ -18,20 +18,20 @@ import {
 import { PeachBlossomTag } from './PeachBlossomTag';
 import { useBodyScrollLock } from '../utils/scrollLock';
 
-const RIBBON_OPTIONS = [
-  { name: 'Đỏ Ruby', hex: '#be123c' },
-  { name: 'Hồng Pastel', hex: '#f472b6' },
-  { name: 'Vàng Ánh Kim', hex: '#d97706' },
-  { name: 'Xanh Emerald', hex: '#059669' },
-  { name: 'Trắng Tinh Khôi', hex: '#e2e8f0' }
+const SPICE_OPTIONS = [
+  { name: 'Không Cay (Cấp 0)', hex: '#22c55e' },
+  { name: 'Cay Nhẹ (Cấp 1)', hex: '#f59e0b' },
+  { name: 'Cay Vừa (Cấp 2)', hex: '#ea580c' },
+  { name: 'Cay Nhiều (Cấp 3)', hex: '#dc2626' },
+  { name: 'Siêu Cay (Cấp 5-7)', hex: '#991b1b' }
 ];
 
-const QUICK_MESSAGES = [
-  'Chúc mừng Khai trương Hồng phát!',
-  'Chúc Mừng Sinh Nhật Vui Vẻ!',
-  'Mãi mãi yêu em - Happy Anniversary!',
-  'Chúc mừng ngày Nhà Giáo Việt Nam!',
-  'Vô cùng thương tiếc & Kính viếng'
+const QUICK_KITCHEN_NOTES = [
+  'Lấy nhiều kim chi & sốt bơ tỏi',
+  'Không hành lá, để ớt riêng',
+  'Giao nóng giúp mình nhé',
+  'Ít đá, ít ngọt (đồ uống)',
+  'Kèm thìa đũa & giấy ăn'
 ];
 
 export const ProductDetailModal: React.FC = () => {
@@ -39,19 +39,19 @@ export const ProductDetailModal: React.FC = () => {
   useBodyScrollLock(Boolean(selectedProduct));
 
   const [quantity, setQuantity] = useState(1);
-  const [selectedRibbon, setSelectedRibbon] = useState(RIBBON_OPTIONS[0].name);
+  const [selectedRibbon, setSelectedRibbon] = useState(SPICE_OPTIONS[2].name);
   const [cardMessage, setCardMessage] = useState('');
   const [imageError, setImageError] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
 
-  // Lưu lịch sử xem hoa của khách hàng để cá nhân hóa Deal Giờ Vàng
+  // Lưu lịch sử xem món ăn của khách hàng để cá nhân hóa Deal Giờ Vàng
   useEffect(() => {
     if (selectedProduct?.id && typeof window !== 'undefined') {
       try {
-        const raw = localStorage.getItem('vvf_recently_viewed_product_ids');
+        const raw = localStorage.getItem('vv_anvat_recently_viewed_product_ids');
         const viewed: string[] = raw ? JSON.parse(raw) : [];
         const next = [selectedProduct.id, ...viewed.filter((id) => id !== selectedProduct.id)].slice(0, 15);
-        localStorage.setItem('vvf_recently_viewed_product_ids', JSON.stringify(next));
+        localStorage.setItem('vv_anvat_recently_viewed_product_ids', JSON.stringify(next));
       } catch {
         // Safe fallback
       }
@@ -60,10 +60,10 @@ export const ProductDetailModal: React.FC = () => {
 
   if (!selectedProduct) return null;
 
-  const productShareUrl = typeof window !== 'undefined' ? `${window.location.origin}/san-pham/${selectedProduct.id}` : '';
+  const productShareUrl = typeof window !== 'undefined' ? `${window.location.origin}/mon-an/${selectedProduct.id}` : '';
 
   const handleShareZalo = () => {
-    const url = `https://zalo.me/share?url=${encodeURIComponent(productShareUrl)}&text=${encodeURIComponent(`Mẫu hoa ${selectedProduct.name} tuyệt đẹp tại V&V Florielle`)}`;
+    const url = `https://zalo.me/share?url=${encodeURIComponent(productShareUrl)}&text=${encodeURIComponent(`Món ngon ${selectedProduct.name} tại Quán Ăn Vặt VV`)}`;
     window.open(url, '_blank');
   };
 
@@ -76,7 +76,7 @@ export const ProductDetailModal: React.FC = () => {
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
       navigator.clipboard.writeText(productShareUrl);
       setIsCopied(true);
-      showToast('Đã sao chép liên kết mẫu hoa vào khay nhớ tạm!', 'success');
+      showToast('Đã sao chép liên kết món ăn vào khay nhớ tạm!', 'success');
       setTimeout(() => setIsCopied(false), 2000);
     }
   };
@@ -114,10 +114,10 @@ export const ProductDetailModal: React.FC = () => {
         {/* Fixed Header with Title & Close button */}
         <div className="glass-modal-header relative flex items-center justify-center text-center">
           <div className="flex items-center justify-center gap-2 mx-auto">
-            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
-              Chi Tiết Mẫu Hoa Nghệ Thuật
+            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-900 border border-orange-200">
+              Chi Tiết Món Ăn &amp; Đặt Nóng
             </span>
-            <span className="text-xs text-slate-500 font-medium hidden sm:inline">Tiệm Hoa V&V Florielle</span>
+            <span className="text-xs text-slate-500 font-medium hidden sm:inline">Quán Ăn Vặt VV</span>
           </div>
           <button
             onClick={() => setSelectedProduct(null)}
@@ -131,7 +131,7 @@ export const ProductDetailModal: React.FC = () => {
         {/* Scrollable Modal Body */}
         <div className="glass-modal-body space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Left: Real Flower Photography & Guarantee */}
+          {/* Left: Real Food Photography & Guarantee */}
           <div>
             <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-slate-100 shadow-md">
               {!imageError && selectedProduct.imageUrl ? (
@@ -142,29 +142,29 @@ export const ProductDetailModal: React.FC = () => {
                   onError={() => setImageError(true)}
                 />
               ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-emerald-50/90 via-teal-50/50 to-rose-50/70 text-emerald-800 p-4 text-center select-none">
-                  <div className="w-14 h-14 rounded-full bg-emerald-100/80 border border-emerald-200/70 flex items-center justify-center text-emerald-700 shadow-inner mb-2">
-                    <Sparkles className="w-6 h-6 text-emerald-600 animate-pulse" />
+                <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-amber-50/90 via-orange-50/50 to-yellow-50/70 text-orange-900 p-4 text-center select-none">
+                  <div className="w-14 h-14 rounded-full bg-orange-100/80 border border-orange-200/70 flex items-center justify-center text-orange-700 shadow-inner mb-2">
+                    <Sparkles className="w-6 h-6 text-orange-600 animate-pulse" />
                   </div>
-                  <span className="text-sm font-bold text-slate-800">V&V Florielle Studio</span>
-                  <span className="text-xs text-emerald-700 font-medium mt-0.5">Tuyệt Tác Hoa Nghệ Thuật Thủ Công</span>
+                  <span className="text-sm font-bold text-slate-800">Quán Ăn Vặt VV</span>
+                  <span className="text-xs text-orange-700 font-medium mt-0.5">Món Ăn Vặt Chế Biến Nóng Hổi</span>
                 </div>
               )}
 
-              {/* Khung hoa đào màu cam đặc biệt (Peach Blossom Flower Frame) */}
+              {/* Khung nhãn món ăn đặc biệt */}
               {selectedProduct.tag && (
                 <div className="absolute top-3 left-3 z-10 pointer-events-none">
                   <PeachBlossomTag tag={selectedProduct.tag} size="md" />
                 </div>
               )}
 
-              {/* Khung hoa đào trạng thái vận hành bên phải */}
+              {/* Khung trạng thái vận hành bên phải */}
               {selectedProduct.fulfillmentType !== 'NONE' && (
                 <div className="absolute top-3 right-3 z-10 pointer-events-none">
                   {selectedProduct.fulfillmentType === 'SAN_GIAO' ? (
-                    <PeachBlossomTag tag="Sẵn Giao" theme="emerald" size="sm" iconPosition="right" />
+                    <PeachBlossomTag tag="Sẵn Ship" theme="emerald" size="sm" iconPosition="right" />
                   ) : (
-                    <PeachBlossomTag tag="Chờ Cắm" theme="rose" size="sm" iconPosition="right" />
+                    <PeachBlossomTag tag="Nấu Nóng" theme="rose" size="sm" iconPosition="right" />
                   )}
                 </div>
               )}
@@ -172,16 +172,16 @@ export const ProductDetailModal: React.FC = () => {
 
             <div className="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200/60 space-y-2 text-xs text-slate-600">
               <div className="flex items-center gap-2">
-                <Truck className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Giao hỏa tốc chỉ từ 15 phút nội thành &amp; 60 phút ngoại thành Hà Nội</span>
+                <Truck className="w-4 h-4 text-orange-600 shrink-0" />
+                <span>Giao hỏa tốc 20 - 35 phút nội thành Hà Nội</span>
               </div>
               <div className="flex items-center gap-2">
-                <Camera className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Chụp hình mẫu hoa thật gửi Zalo trước khi giao</span>
+                <Camera className="w-4 h-4 text-orange-600 shrink-0" />
+                <span>Đóng hộp giữ nhiệt cẩn thận, tách nước dùng riêng</span>
               </div>
               <div className="flex items-center gap-2">
-                <HeartHandshake className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Tặng kèm thiệp viết tay & banner in theo yêu cầu</span>
+                <HeartHandshake className="w-4 h-4 text-orange-600 shrink-0" />
+                <span>Tặng kèm sốt bơ tỏi, kim chi giòn ngọt &amp; thìa đũa</span>
               </div>
             </div>
           </div>
@@ -218,45 +218,38 @@ export const ProductDetailModal: React.FC = () => {
               {selectedProduct.fulfillmentType !== 'NONE' && (
                 <div className="mb-3.5">
                   {selectedProduct.fulfillmentType === 'SAN_GIAO' ? (
-                    <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-emerald-50/90 border border-emerald-200/90 text-emerald-900 text-xs">
-                      <PeachBlossomTag tag="Sẵn Giao" theme="emerald" size="sm" />
+                    <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-amber-50/90 border border-amber-200/90 text-amber-950 text-xs">
+                      <PeachBlossomTag tag="Sẵn Ship" theme="emerald" size="sm" />
                       <span className="font-medium leading-relaxed">
-                        Mẫu hoa có sẵn tại tiệm • Đóng gói bọc màng bảo vệ <strong>15 phút</strong>, sẵn sàng giao ngay hỏa tốc.
+                        Món chế biến sẵn • Đóng hộp giữ nhiệt <strong>10 phút</strong>, sẵn sàng giao ngay hỏa tốc.
                       </span>
                     </div>
                   ) : (
-                    <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-rose-50/90 border border-rose-200/90 text-rose-950 text-xs">
-                      <PeachBlossomTag tag="Chờ Cắm" theme="rose" size="sm" />
+                    <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-orange-50/90 border border-orange-200/90 text-orange-950 text-xs">
+                      <PeachBlossomTag tag="Nấu Nóng" theme="rose" size="sm" />
                       <span className="font-medium leading-relaxed">
-                        Mẫu hoa tươi thiết kế • Florist cắm mới theo yêu cầu, thời gian chuẩn bị tối thiểu <strong>90 phút</strong> trước giờ giao.
+                        Món nấu nóng trực tiếp • Bếp làm nóng tươi ngay khi nhận đơn, thời gian chuẩn bị <strong>15 phút</strong>.
                       </span>
                     </div>
                   )}
                 </div>
               )}
 
-              {/* Description & Meaning */}
+              {/* Description */}
               <p className="text-xs text-slate-600 leading-relaxed mb-3">
                 {selectedProduct.description}
               </p>
 
-              {selectedProduct.meaning && (
-                <div className="p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-100 text-xs text-emerald-800 mb-4 flex items-start gap-2">
-                  <Sparkles className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span><strong>Ý nghĩa:</strong> {selectedProduct.meaning}</span>
-                </div>
-              )}
-
               {/* Composition */}
               <div className="mb-4">
                 <span className="text-xs font-semibold text-slate-700 block mb-1.5">
-                  Hoa thành phần chính:
+                  Topping &amp; Thành phần món:
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {selectedProduct.flowerTypes.map((flower, idx) => (
                     <span
                       key={idx}
-                      className="text-xs px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200/80"
+                      className="text-xs px-2 py-0.5 rounded-md bg-amber-50 text-amber-900 border border-amber-200/80 font-medium"
                     >
                       {flower}
                     </span>
@@ -264,19 +257,19 @@ export const ProductDetailModal: React.FC = () => {
                 </div>
               </div>
 
-              {/* Ribbon Selection */}
+              {/* Spice Level Selection */}
               <div className="mb-4">
                 <span className="text-xs font-semibold text-slate-700 block mb-1.5">
-                  Chọn màu ruy băng (Miễn phí):
+                  Chọn cấp độ cay &amp; Khẩu vị:
                 </span>
                 <div className="flex flex-wrap gap-2">
-                  {RIBBON_OPTIONS.map((ribbon) => (
+                  {SPICE_OPTIONS.map((ribbon) => (
                     <button
                       key={ribbon.name}
                       onClick={() => setSelectedRibbon(ribbon.name)}
                       className={`text-xs px-2.5 py-1 rounded-lg border flex items-center gap-1.5 transition-all ${
                         selectedRibbon === ribbon.name
-                          ? 'border-emerald-600 bg-emerald-50 text-emerald-800 font-semibold'
+                          ? 'border-orange-600 bg-orange-50 text-orange-900 font-semibold'
                           : 'border-slate-200 text-slate-600 hover:bg-slate-50'
                       }`}
                     >
@@ -285,30 +278,30 @@ export const ProductDetailModal: React.FC = () => {
                         style={{ backgroundColor: ribbon.hex }}
                       />
                       <span>{ribbon.name}</span>
-                      {selectedRibbon === ribbon.name && <Check className="w-3 h-3 text-emerald-600" />}
+                      {selectedRibbon === ribbon.name && <Check className="w-3 h-3 text-orange-600" />}
                     </button>
                   ))}
                 </div>
               </div>
 
-              {/* Card / Banner Message */}
+              {/* Kitchen Note */}
               <div className="mb-4">
                 <span className="text-xs font-semibold text-slate-700 block mb-1">
-                  Nội dung thiệp hoặc băng rôn:
+                  Ghi chú cho bếp &amp; shipper:
                 </span>
                 <input
                   type="text"
-                  placeholder="Ví dụ: Chúc mừng sinh nhật em yêu..."
+                  placeholder="Ví dụ: Lấy nhiều kim chi, ít đá, giao nóng..."
                   value={cardMessage}
                   onChange={(e) => setCardMessage(e.target.value)}
                   className="glass-input w-full text-xs py-1.5"
                 />
                 <div className="flex flex-wrap gap-1 mt-1.5">
-                  {QUICK_MESSAGES.slice(0, 3).map((msg, i) => (
+                  {QUICK_KITCHEN_NOTES.slice(0, 3).map((msg, i) => (
                     <button
                       key={i}
                       onClick={() => setCardMessage(msg)}
-                      className="text-[10px] text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 px-1.5 py-0.5 rounded border border-slate-200 transition-colors"
+                      className="text-[10px] text-slate-500 hover:text-orange-700 hover:bg-orange-50 px-1.5 py-0.5 rounded border border-slate-200 transition-colors"
                     >
                       + {msg}
                     </button>
@@ -404,10 +397,10 @@ export const ProductDetailModal: React.FC = () => {
           <div className="mt-8 pt-6 border-t border-slate-200/80 space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-sm text-slate-900 flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-emerald-600" />
-                <span>Mẫu Hoa Cùng Danh Mục / Có Thể Bạn Thích</span>
+                <Sparkles className="w-4 h-4 text-orange-600" />
+                <span>Món Ngon Cùng Danh Mục / Có Thể Bạn Thích</span>
               </h3>
-              <span className="text-[11px] text-slate-400">Gợi ý từ Florist V&V</span>
+              <span className="text-[11px] text-slate-400">Gợi ý từ Quán Ăn Vặt VV</span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
