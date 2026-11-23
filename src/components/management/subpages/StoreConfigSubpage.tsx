@@ -55,7 +55,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
 
     const urls = [
       { loc: `${domain}/`, freq: 'daily', prio: '1.0' },
-      { loc: `${domain}/mau-hoa`, freq: 'daily', prio: '0.9' },
+      { loc: `${domain}/thuc-don`, freq: 'daily', prio: '0.9' },
       { loc: `${domain}/gioi-thieu`, freq: 'weekly', prio: '0.7' },
       { loc: `${domain}/lien-he`, freq: 'weekly', prio: '0.7' },
       { loc: `${domain}/cam-nang`, freq: 'weekly', prio: '0.8' },
@@ -127,9 +127,9 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
       {/* 1. Main Store Configuration Form */}
       <form onSubmit={handleSubmit} className="glass-panel p-4 sm:p-6 space-y-5 rounded-[28px]">
         <div className="border-b border-slate-200 pb-3">
-          <h3 className="font-bold text-base text-slate-800">Cấu Hình Cửa Hàng V&amp;V Florielle</h3>
+          <h3 className="font-bold text-base text-slate-800">Cấu Hình Quán Ăn Vặt VV</h3>
           <p className="text-xs text-slate-500">
-            Thông tin liên hệ tại 105 Doãn Kế Thiện, tài khoản ngân hàng và chính sách giao hoa
+            Thông tin liên hệ tại 105 Doãn Kế Thiện, tài khoản ngân hàng và chính sách giao món
           </p>
         </div>
 
@@ -170,7 +170,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
             </div>
 
             <div>
-              <label className="text-[11px] font-semibold text-slate-600 block mb-1">Số Zalo đặt hoa</label>
+              <label className="text-[11px] font-semibold text-slate-600 block mb-1">Số Zalo đặt món</label>
               <input
                 type="text"
                 value={editSettings.zalo}
@@ -273,7 +273,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
                 />
               </div>
               <div className="col-span-2 sm:col-span-2">
-                <label className="text-[11px] font-semibold text-slate-600 block mb-1">Thời gian giao hoa cam kết</label>
+                <label className="text-[11px] font-semibold text-slate-600 block mb-1">Thời gian giao món cam kết</label>
                 <input
                   type="text"
                   value={editSettings.deliveryTimeEstimate || 'Từ 15 phút nội thành, 60 phút ngoại thành'}
@@ -314,7 +314,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
                   onChange={(e) => setEditSettings({ ...editSettings, freeShipRadiusKm: Number(e.target.value) })}
                   className="glass-input w-full text-xs py-2 rounded-xl font-mono"
                 />
-                <span className="text-[9px] text-slate-400 block mt-0.5">&le; 3km quanh showroom</span>
+                <span className="text-[9px] text-slate-400 block mt-0.5">&le; 3km quanh quán</span>
               </div>
               <div>
                 <label className="text-[11px] font-semibold text-slate-600 block mb-1">AI tự duyệt bill (phút)</label>
@@ -326,10 +326,10 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
                   onChange={(e) => setEditSettings({ ...editSettings, autoApproveWaitMinutes: Number(e.target.value) })}
                   className="glass-input w-full text-xs py-2 rounded-xl font-mono"
                 />
-                <span className="text-[9px] text-slate-400 block mt-0.5">Chờ cắm hoa: 2 phút</span>
+                <span className="text-[9px] text-slate-400 block mt-0.5">Chờ nấu món: 2 phút</span>
               </div>
               <div>
-                <label className="text-[11px] font-semibold text-slate-600 block mb-1">Cảnh báo hoa xa (km)</label>
+                <label className="text-[11px] font-semibold text-slate-600 block mb-1">Cảnh báo giao xa (km)</label>
                 <input
                   type="number"
                   min={5}
@@ -338,7 +338,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
                   onChange={(e) => setEditSettings({ ...editSettings, warnDeliveryRadiusKm: Number(e.target.value) })}
                   className="glass-input w-full text-xs py-2 rounded-xl font-mono"
                 />
-                <span className="text-[9px] text-slate-400 block mt-0.5">Khách cam kết tươi</span>
+                <span className="text-[9px] text-slate-400 block mt-0.5">Cam kết độ nóng món ăn</span>
               </div>
               <div>
                 <label className="text-[11px] font-semibold text-slate-600 block mb-1">Giao tối đa (km)</label>
@@ -408,7 +408,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
                       })}
                     </div>
                     <span className="text-[10px] text-slate-400 mt-1 block">
-                      Khách cọc {editSettings.depositRate ?? 50}%, phần còn lại trả khi nhận hoa.
+                      Khách cọc {editSettings.depositRate ?? 50}%, phần còn lại trả khi nhận món.
                     </span>
                   </div>
 
@@ -425,7 +425,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
                       placeholder="0 (Mọi đơn đều cần cọc)"
                     />
                     <span className="text-[10px] text-slate-400 mt-1 block">
-                      Đơn dưới mức này cho phép nhận hoa mới trả tiền (0đ = bắt buộc mọi đơn).
+                      Đơn dưới mức này cho phép nhận món mới trả tiền (0đ = bắt buộc mọi đơn).
                     </span>
                   </div>
 
@@ -466,7 +466,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
                 <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
                   <span>
-                    Chính sách đang bật COD 100% cho mọi đơn: Khách hàng không cần thanh toán chuyển khoản trước khi tiệm cắm hoa.
+                    Chính sách đang bật COD 100% cho mọi đơn: Khách hàng nhận món thanh toán tiền mặt trực tiếp.
                   </span>
                 </div>
               )}
@@ -489,7 +489,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
                         <strong className="font-bold text-purple-950 block mb-0.5">
                           🤖 Đang BẬT Trợ Lý Google Gemini AI Duyệt Cọc Tự Động:
                         </strong>
-                        Khi khách hàng tải ảnh biên lai VietQR, mô hình Gemini Multimodal Vision sẽ quét ngay ảnh bill, trích xuất số tiền chuyển, ngân hàng và mã giao dịch. Nếu đủ tiền cọc (&gt;= 50%) và bill hợp lệ, hệ thống tự động duyệt sang <strong>Đang cắm hoa</strong>. Nếu số tiền không đủ hoặc ảnh bất thường, AI sẽ gửi cảnh báo và giữ lại cho chủ quán duyệt tay.
+                        Khi khách hàng tải ảnh biên lai VietQR, mô hình Gemini Multimodal Vision sẽ quét ngay ảnh bill, trích xuất số tiền chuyển, ngân hàng và mã giao dịch. Nếu đủ tiền cọc (&gt;= 50%) và bill hợp lệ, hệ thống tự động duyệt sang <strong>Bếp đang nấu món</strong>. Nếu số tiền không đủ hoặc ảnh bất thường, AI sẽ gửi cảnh báo và giữ lại cho chủ quán duyệt tay.
                       </div>
                     </>
                   ) : (
@@ -515,7 +515,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
                       </strong>
                       Mọi đơn hàng thanh toán cọc VietQR bắt buộc phải được Chủ quán hoặc Quản trị viên đối soát tài
                       khoản ngân hàng thực tế và bấm nút <strong>"Duyệt Cọc"</strong> trong Quản lý Đơn hàng trước khi
-                      chuyển trạng thái sang cắm hoa. Đảm bảo triệt để 100% không bị bill giả mạo lừa gạt.
+                      chuyển trạng thái sang nấu món. Đảm bảo triệt để 100% không bị bill giả mạo lừa gạt.
                     </div>
                   </>
                 )}
@@ -547,7 +547,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
                     onChange={(e) => setEditSettings({ ...editSettings, rainSurcharge: Number(e.target.value) })}
                     className="glass-input w-full text-xs py-2 rounded-xl font-mono"
                   />
-                  <span className="text-[10px] text-slate-400">Hỗ trợ bọc bạt che hoa</span>
+                  <span className="text-[10px] text-slate-400">Bọc túi chống ướt món ăn</span>
                 </div>
 
                 <div>
@@ -562,7 +562,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
                     onChange={(e) => setEditSettings({ ...editSettings, coldSurcharge: Number(e.target.value) })}
                     className="glass-input w-full text-xs py-2 rounded-xl font-mono"
                   />
-                  <span className="text-[10px] text-slate-400">Giữ ấm cánh hoa tươi</span>
+                  <span className="text-[10px] text-slate-400">Túi giữ nhiệt món nóng</span>
                 </div>
 
                 <div>
@@ -577,7 +577,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
                     onChange={(e) => setEditSettings({ ...editSettings, stormSurcharge: Number(e.target.value) })}
                     className="glass-input w-full text-xs py-2 rounded-xl font-mono"
                   />
-                  <span className="text-[10px] text-slate-400">Giao hoa an toàn bão</span>
+                  <span className="text-[10px] text-slate-400">Giao món an toàn mưa bão</span>
                 </div>
 
                 <div>
@@ -697,7 +697,7 @@ export const StoreConfigSubpage: React.FC<StoreConfigSubpageProps> = ({
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
               Các nút liên hệ nổi góc phải màn hình giúp khách hàng gọi hotline, chat Zalo, xem TikTok hoặc chỉ đường
-              đến showroom tiệm hoa.
+              đến quán ăn vặt.
             </p>
           </div>
 

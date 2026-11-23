@@ -150,7 +150,7 @@ const PRESET_FONTS = [
   { id: 'Patrick Hand', name: 'Patrick Hand', tag: 'Học trò ngộ nghĩnh' },
   { id: 'Marck Script', name: 'Marck Script', tag: 'Thanh lịch dịu dàng' },
   { id: 'Quicksand', name: 'Quicksand', tag: 'Bo tròn thanh nhã' },
-  { id: 'Nunito', name: 'Nunito', tag: 'Chuẩn tiệm hoa dễ đọc' },
+  { id: 'Nunito', name: 'Nunito', tag: 'Chuẩn giao diện ẩm thực dễ đọc' },
   { id: 'Playfair Display', name: 'Playfair Display', tag: 'Hoàng gia cổ điển' }
 ];
 
@@ -622,7 +622,7 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
               </div>
             </div>
 
-            {/* 2. Logo Dọc / Vuông (Footer, Thiệp hoa, Hóa đơn) */}
+            {/* 2. Logo Dọc / Vuông (Footer, Hóa đơn in ấn) */}
             <div className="p-3 rounded-2xl bg-amber-50/40 border border-amber-100 space-y-2">
               <div className="flex items-center justify-between">
                 <label className="block text-slate-700 font-extrabold text-[11.5px]">
@@ -886,8 +886,8 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
                 <Flower2 className="w-4 h-4" />
               </span>
               <div>
-                <h3 className="text-sm font-bold text-slate-900">5. Cụm Hoa Trang Trí Góc Đầu Trang (Hero Corner Flowers)</h3>
-                <p className="text-[11px] text-slate-500">Tùy chỉnh linh hoạt hoa góc trái hoặc phải riêng biệt, hoặc đồng bộ cả 2 bên</p>
+                <h3 className="text-sm font-bold text-slate-900">5. Họa Tiết Trang Trí Góc Đầu Trang (Hero Corner Art)</h3>
+                <p className="text-[11px] text-slate-500">Tùy chỉnh linh hoạt họa tiết trang trí góc trái hoặc phải riêng biệt, hoặc đồng bộ cả 2 bên</p>
               </div>
             </div>
 

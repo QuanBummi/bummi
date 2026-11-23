@@ -1,13 +1,13 @@
 {
-  "name": "V&V Florielle - Tiệm Hoa Tươi Nghệ Thuật",
-  "short_name": "V&V Florielle",
-  "description": "Tiệm Hoa Tươi Nghệ Thuật V&V Florielle - 105 Doãn Kế Thiện, Cầu Giấy, Hà Nội",
+  "name": "Quán Ăn Vặt VV - Món Ngon Nóng Hổi",
+  "short_name": "Ăn Vặt VV",
+  "description": "Quán Ăn Vặt VV - Mỳ Cay 7 Cấp Độ, Lẩu Mini, Đồ Chiên & Trà Sữa Hà Nội",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#ffffff",
-  "theme_color": "#065f46",
+  "theme_color": "#ea580c",
   "icons": [
     {
       "src": "/logo-vvflorielle-square.png",

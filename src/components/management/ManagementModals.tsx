@@ -372,7 +372,7 @@ export const ShippingConfigModal: React.FC<ShippingConfigModalProps> = ({
                 </h4>
                 <div className="space-y-3">
                   <div>
-                    <label className="font-semibold text-slate-700 block mb-1">Đơn hoa tối thiểu để Freeship (VNĐ)</label>
+                    <label className="font-semibold text-slate-700 block mb-1">Đơn món tối thiểu để Freeship (VNĐ)</label>
                     <input
                       type="number"
                       step={50000}
@@ -390,13 +390,13 @@ export const ShippingConfigModal: React.FC<ShippingConfigModalProps> = ({
                       onChange={(e) => setFormData({ ...formData, maxDeliveryRadiusKm: Number(e.target.value) })}
                       className="glass-input w-full py-2 px-3 rounded-xl font-bold font-mono"
                     />
-                    <span className="text-[10.5px] text-slate-500 mt-1 block">Giới hạn giao hoa hỏa tốc tính từ 105 Doãn Kế Thiện, Cầu Giấy.</span>
+                    <span className="text-[10.5px] text-slate-500 mt-1 block">Giới hạn giao món hỏa tốc tính từ 105 Doãn Kế Thiện, Cầu Giấy.</span>
                   </div>
                 </div>
               </div>
 
               <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
-                <span className="font-bold text-slate-700 block mb-1">Cam kết thời gian giao hoa</span>
+                <span className="font-bold text-slate-700 block mb-1">Cam kết thời gian giao món</span>
                 <input
                   type="text"
                   value={formData.deliveryTimeEstimate || 'Từ 15 phút nội thành, 60 phút ngoại thành'}
@@ -591,7 +591,7 @@ export const QuickVoucherModal: React.FC<QuickVoucherModalProps> = ({
                 <input
                   type="text"
                   required
-                  placeholder="VD: VUONHOA50K"
+                  placeholder="VD: ANVAT50K"
                   value={code}
                   onChange={(e) => setCode(e.target.value.toUpperCase())}
                   className="glass-input w-full py-2 px-3 rounded-xl font-mono tracking-wider uppercase font-bold"
@@ -685,7 +685,7 @@ export const MascotSelectorModal: React.FC<MascotSelectorModalProps> = ({
           <div className="w-11 h-11 rounded-2xl bg-pink-100 text-pink-700 flex items-center justify-center shadow-xs mb-2">
             <Sparkles className="w-5 h-5" />
           </div>
-          <h3 className="font-extrabold text-base sm:text-lg text-slate-800 tracking-tight">Chọn Linh Vật Tiệm Hoa (6 Mascot Mới)</h3>
+          <h3 className="font-extrabold text-base sm:text-lg text-slate-800 tracking-tight">Chọn Linh Vật Quán Ăn Vặt (6 Mascot Mới)</h3>
           <p className="text-xs text-slate-500 mt-0.5">Admin có thể chọn và thay thế linh vật hiển thị trên giao diện</p>
         </div>
 
@@ -1072,11 +1072,11 @@ export const BillPreviewModal: React.FC<BillPreviewModalProps> = ({
 
               {order.customDesignSampleImage && (
                 <div className="p-3 rounded-2xl bg-purple-50/80 border border-purple-200 text-left space-y-1.5">
-                  <span className="font-bold text-purple-900 block text-[11px]">Ảnh mẫu hoa khách yêu cầu:</span>
+                  <span className="font-bold text-purple-900 block text-[11px]">Ảnh món ăn yêu cầu đặc biệt:</span>
                   <div className="rounded-xl overflow-hidden max-h-40 border border-purple-200 bg-white">
                     <img
                       src={order.customDesignSampleImage}
-                      alt="Mẫu hoa khách yêu cầu"
+                      alt="Ảnh món ăn khách yêu cầu"
                       className="w-full h-full object-contain mx-auto"
                     />
                   </div>
@@ -1110,7 +1110,7 @@ export const BillPreviewModal: React.FC<BillPreviewModalProps> = ({
               </div>
 
               <div className="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200/70 text-emerald-950 text-[11px] leading-relaxed">
-                Sau khi bấm &quot;Duyệt Cọc 1-Chạm&quot;, đơn hàng sẽ tự động chuyển sang trạng thái <strong>ĐANG CHUẨN BỊ HOA</strong> và thông báo cho thợ cắm hoa.
+                Sau khi bấm &quot;Duyệt Cọc 1-Chạm&quot;, đơn hàng sẽ tự động chuyển sang trạng thái <strong>BẾP ĐANG NẤU MÓN</strong> và thông báo cho bếp trưởng.
               </div>
 
               {/* Reject form if active */}
@@ -1125,7 +1125,7 @@ export const BillPreviewModal: React.FC<BillPreviewModalProps> = ({
                     <option value="Số tiền chuyển chưa đủ 50% tiền cọc">Số tiền chuyển chưa đủ 50% tiền cọc</option>
                     <option value="Sai nội dung cú pháp chuyển khoản">Sai nội dung cú pháp chuyển khoản</option>
                     <option value="Ảnh biên lai mờ / không kiểm tra được mã GD">Ảnh biên lai mờ / không kiểm tra được mã GD</option>
-                    <option value="Tài khoản tiệm chưa nhận được tiền nổi">Tài khoản tiệm chưa nhận được tiền nổi</option>
+                    <option value="Tài khoản quán chưa nhận được tiền nổi">Tài khoản quán chưa nhận được tiền nổi</option>
                   </select>
                   <div className="flex justify-end gap-1.5">
                     <button
@@ -1244,7 +1244,7 @@ export const EditShippingFeeModal: React.FC<EditShippingFeeModalProps> = ({ orde
               className="glass-input w-full text-sm font-bold font-mono py-2.5 rounded-xl"
             />
             <span className="text-[11px] text-slate-400 mt-1 block">
-              Giá tổng đơn hàng sẽ tự động cập nhật lại = Giá hoa + Phí ship mới.
+              Giá tổng đơn hàng sẽ tự động cập nhật lại = Tiền món + Phí ship mới.
             </span>
           </div>
         </div>
@@ -1448,7 +1448,7 @@ export const AddContactChannelModal: React.FC<AddContactChannelModalProps> = ({
                 <option value="tiktok">TikTok Kênh Video</option>
                 <option value="facebook">Facebook Fanpage</option>
                 <option value="messenger">Facebook Messenger</option>
-                <option value="maps">Google Maps (Chỉ đường Showroom)</option>
+                <option value="maps">Google Maps (Chỉ đường Quán Ăn)</option>
                 <option value="custom">Kênh Khác</option>
               </select>
             </div>
@@ -1458,7 +1458,7 @@ export const AddContactChannelModal: React.FC<AddContactChannelModalProps> = ({
               <input
                 type="text"
                 required
-                placeholder="Ví dụ: Chat Zalo Florist, Chỉ đường Showroom..."
+                placeholder="Ví dụ: Chat Zalo Quán, Chỉ đường Quán Ăn Vặt..."
                 value={newChannelTitle}
                 onChange={(e) => setNewChannelTitle(e.target.value)}
                 className="glass-input w-full text-xs py-2 rounded-xl"
@@ -1469,7 +1469,7 @@ export const AddContactChannelModal: React.FC<AddContactChannelModalProps> = ({
               <label className="font-semibold text-slate-700 block mb-1">Giá trị hiển thị phụ</label>
               <input
                 type="text"
-                placeholder="Ví dụ: 0987.654.321 hoặc @vvflorielle"
+                placeholder="Ví dụ: 0987.654.321 hoặc @vvanvat"
                 value={newChannelValue}
                 onChange={(e) => setNewChannelValue(e.target.value)}
                 className="glass-input w-full text-xs py-2 rounded-xl"
@@ -1679,7 +1679,7 @@ export const AddVoucherModal: React.FC<AddVoucherModalProps> = ({
                       : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
                   }`}
                 >
-                  <span>🌸 Giảm Giá Hoa Tươi</span>
+                  <span>🍜 Giảm Tiền Món Ăn</span>
                 </button>
                 <button
                   type="button"
@@ -1705,7 +1705,7 @@ export const AddVoucherModal: React.FC<AddVoucherModalProps> = ({
                       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
                       let rand = '';
                       for (let i = 0; i < 8; i++) rand += chars.charAt(Math.floor(Math.random() * chars.length));
-                      setNewVoucherCode(`VVF-SEC-${rand}`);
+                      setNewVoucherCode(`VVAV-SEC-${rand}`);
                     }}
                     className="text-[10px] font-bold text-purple-700 hover:text-purple-900 cursor-pointer underline flex items-center gap-0.5"
                     title="Sinh mã bảo mật ngẫu nhiên không thể đoán trước"
@@ -1716,7 +1716,7 @@ export const AddVoucherModal: React.FC<AddVoucherModalProps> = ({
                 <input
                   type="text"
                   required
-                  placeholder="VVF-WEEK10K hoặc VVF-SEC-..."
+                  placeholder="VVAV-WEEK10K hoặc VVAV-SEC-..."
                   value={newVoucherCode}
                   onChange={(e) => setNewVoucherCode(e.target.value.toUpperCase())}
                   className="glass-input w-full text-xs py-2 rounded-xl font-mono font-bold"
@@ -1748,7 +1748,7 @@ export const AddVoucherModal: React.FC<AddVoucherModalProps> = ({
                   <option value="DOUBLE_DAY">Ngày Đôi (50-210 lượt)</option>
                   <option value="FLASH_DEAL">Flash Deal (Giờ vàng)</option>
                   <option value="BIRTHDAY">Sinh Nhật Hội Viên</option>
-                  <option value="LOYALTY_REDEEM">Đổi Điểm Thưởng (Hoa Xu)</option>
+                  <option value="LOYALTY_REDEEM">Đổi Điểm Thưởng (Xu Ăn Vặt)</option>
                   <option value="HOLIDAY">Mùng 1 / Rằm / Payday</option>
                 </select>
               </div>
@@ -1792,7 +1792,7 @@ export const AddVoucherModal: React.FC<AddVoucherModalProps> = ({
               <input
                 type="text"
                 required
-                placeholder="Voucher Hoa Tươi Đầu Tuần 10K..."
+                placeholder="Voucher Món Ngon Đầu Tuần 10K..."
                 value={newVoucherTitle}
                 onChange={(e) => setNewVoucherTitle(e.target.value)}
                 className="glass-input w-full text-xs py-2 rounded-xl"
@@ -1803,7 +1803,7 @@ export const AddVoucherModal: React.FC<AddVoucherModalProps> = ({
               <label className="font-semibold text-slate-700 block mb-1">Mô tả điều kiện áp dụng</label>
               <textarea
                 rows={2}
-                placeholder="Áp dụng cho mọi đơn hoa từ 199.000đ trong tuần..."
+                placeholder="Áp dụng cho mọi đơn từ 99.000đ trong tuần..."
                 value={newVoucherDesc}
                 onChange={(e) => setNewVoucherDesc(e.target.value)}
                 className="glass-input w-full text-xs py-2 rounded-xl"
@@ -1822,7 +1822,7 @@ export const AddVoucherModal: React.FC<AddVoucherModalProps> = ({
                 />
               </div>
               <div>
-                <label className="font-semibold text-slate-700 block mb-1">Đơn hoa tối thiểu</label>
+                <label className="font-semibold text-slate-700 block mb-1">Đơn tối thiểu (VNĐ)</label>
                 <input
                   type="number"
                   step={10000}
@@ -1962,9 +1962,9 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
       setImageMode('url');
       setImageUrl('');
       setImageError(false);
-      setFlowers('Hồng Ecuador, Cẩm tú cầu, Baby trắng');
-      setMeaning('Mang lại may mắn, khởi đầu thịnh vượng và hanh thông tài lộc.');
-      setDesc('Thiết kế tuyển chọn từ hoa tươi nhập khẩu loại 1, cắm theo phong cách hiện đại sang trọng.');
+      setFlowers('Mì Hàn Quốc, Bò Mỹ, Tôm tươi, Xúc xích, Chả cá, Nấm kim châm');
+      setMeaning('Hương vị thơm ngon, nước dùng chua cay đậm đà, chuẩn vị ăn vặt.');
+      setDesc('Món ăn vặt thơm ngon, chế biến nóng hổi ngay khi khách đặt, nguyên liệu tươi sạch mỗi ngày.');
       setTag('Mới');
       setIsAvailable(true);
       setFulfillmentType('CHO_CAM');
@@ -2047,7 +2047,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) {
-      showToast('Vui lòng nhập tên mẫu hoa!', 'error');
+      showToast('Vui lòng nhập tên món ăn!', 'error');
       return;
     }
     if (price <= 0) {
@@ -2063,7 +2063,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
       categoryId,
       price,
       originalPrice: finalOriginalPrice,
-      imageUrl: imageUrl.trim() || 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80',
+      imageUrl: imageUrl.trim() || 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80',
       description: desc.trim(),
       meaning: meaning.trim(),
       flowerTypes: flowers.split(',').map((f) => f.trim()).filter(Boolean),
@@ -2071,9 +2071,9 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
       fulfillmentType,
       tag: tag.trim() || (discountPercent > 0 ? `-${discountPercent}%` : undefined),
       gradientTheme: product?.gradientTheme || {
-        bg: 'from-emerald-500/10 to-teal-500/10',
-        accent: '#059669',
-        tagBg: '#059669'
+        bg: 'from-amber-500/10 to-orange-500/10',
+        accent: '#ea580c',
+        tagBg: '#ea580c'
       },
       rating: isEditMode && product?.rating ? product.rating : 5.0,
       reviewCount: isEditMode && product?.reviewCount ? product.reviewCount : 1
@@ -2081,7 +2081,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
 
     onSaveProduct(savedProduct);
     onClose();
-    showToast(isEditMode ? `Đã lưu cập nhật mẫu hoa "${savedProduct.name}"!` : `Đã thêm mẫu hoa mới "${savedProduct.name}"!`, 'success');
+    showToast(isEditMode ? `Đã lưu cập nhật món "${savedProduct.name}"!` : `Đã thêm món mới "${savedProduct.name}"!`, 'success');
   };
 
   return createPortal(
@@ -2103,12 +2103,12 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
             {isEditMode ? <Pencil className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
           </div>
           <h3 className="font-extrabold text-base sm:text-lg text-slate-900 tracking-tight">
-            {isEditMode ? `Chỉnh Sửa Mẫu Hoa: ${product?.name}` : 'Thêm Mẫu Hoa Thiết Kế Mới'}
+            {isEditMode ? `Chỉnh Sửa Món Ăn: ${product?.name}` : 'Thêm Món Ăn Mới'}
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
             {isEditMode
-              ? 'Cập nhật giá bán, mức giảm giá, ảnh chụp thật và hoa thành phần'
-              : 'Cập nhật mẫu hoa tươi mới vào catalog bán lẻ & bảng vận hành tiệm'}
+              ? 'Cập nhật giá bán, mức giảm giá, ảnh chụp thật và thành phần/topping'
+              : 'Cập nhật món ăn mới vào catalog bán lẻ & bảng vận hành quán'}
           </p>
         </div>
 
@@ -2119,12 +2119,12 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="sm:col-span-2 space-y-1">
                 <label className="font-bold text-slate-700 flex items-center gap-1.5">
-                  <span>Tên Mẫu Hoa Thiết Kế *</span>
+                  <span>Tên Món Ăn *</span>
                 </label>
                 <input
                   type="text"
                   required
-                  placeholder="Ví dụ: Bó Hoa Hồng Ecuador Đỏ Say Đắm..."
+                  placeholder="Ví dụ: Mỳ Cay Hải Sản 7 Cấp Độ, Mỳ Trộn Bò..."
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   className="glass-input w-full text-xs py-2.5 px-3 rounded-xl font-bold border border-slate-200 focus:border-emerald-500"
@@ -2132,18 +2132,18 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
               </div>
 
               <div className="space-y-1">
-                <label className="font-bold text-slate-700">Dịp / Danh Mục Hoa *</label>
+                <label className="font-bold text-slate-700">Danh Mục Món Ăn *</label>
                 <select
                   value={categoryId}
                   onChange={(e) => setCategoryId(e.target.value as CategoryId)}
                   className="glass-input w-full text-xs py-2.5 px-3 rounded-xl font-medium border border-slate-200"
                 >
-                  <option value="khai-truong">Hoa Khai Trương</option>
-                  <option value="sinh-nhat">Hoa Sinh Nhật</option>
-                  <option value="tinh-yeu">Hoa Tình Yêu</option>
-                  <option value="lan-ho-diep">Lan Hồ Điệp</option>
-                  <option value="cam-on">Hoa Cảm Ơn &amp; Chúc Mừng</option>
-                  <option value="chia-buon">Hoa Chia Buồn</option>
+                  <option value="my-cay">Mỳ Cay 7 Cấp Độ</option>
+                  <option value="my-tron">Mỳ Trộn Sốt Cay</option>
+                  <option value="lau-mini">Lẩu Mini Mang Về</option>
+                  <option value="an-vat-chien">Đồ Ăn Vặt &amp; Chiên Giòn</option>
+                  <option value="tra-tra-sua">Trà Trái Cây &amp; Trà Sữa</option>
+                  <option value="combo-nhom">Combo Ăn Vặt Nhóm</option>
                 </select>
               </div>
             </div>
@@ -2246,7 +2246,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                 <div>
                   <h4 className="font-bold text-xs sm:text-sm text-slate-800 flex items-center gap-1.5">
                     <ImageIcon className="w-4 h-4 text-emerald-600" />
-                    <span>Ảnh Chụp Thực Tế Mẫu Hoa (Đầy đủ cả 2 cách)</span>
+                    <span>Ảnh Chụp Món Ăn Thực Tế (Đầy đủ cả 2 cách)</span>
                   </h4>
                   <p className="text-[11px] text-slate-500">Tải file từ thiết bị hoặc dán link ảnh trực tuyến</p>
                 </div>
@@ -2312,36 +2312,36 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                     />
                   </div>
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-[10px] text-slate-400">Gợi ý mẫu ảnh đẹp:</span>
+                    <span className="text-[10px] text-slate-400">Gợi ý món hot:</span>
                     <button
                       type="button"
                       onClick={() => {
-                        setImageUrl('https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80');
+                        setImageUrl('https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80');
                         setImageError(false);
                       }}
                       className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md hover:bg-emerald-100 cursor-pointer font-medium"
                     >
-                      Khai Trương Vàng
+                      Mỳ Cay Hải Sản
                     </button>
                     <button
                       type="button"
                       onClick={() => {
-                        setImageUrl('https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=800&q=80');
+                        setImageUrl('https://images.unsplash.com/photo-1547928576-a4a33237cbc3?auto=format&fit=crop&w=800&q=80');
                         setImageError(false);
                       }}
                       className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md hover:bg-emerald-100 cursor-pointer font-medium"
                     >
-                      Hồng Đỏ Ecuador
+                      Lẩu Mini Nóng Hổi
                     </button>
                     <button
                       type="button"
                       onClick={() => {
-                        setImageUrl('https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80');
+                        setImageUrl('https://images.unsplash.com/photo-1558857563-b37cf5a79493?auto=format&fit=crop&w=800&q=80');
                         setImageError(false);
                       }}
                       className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md hover:bg-emerald-100 cursor-pointer font-medium"
                     >
-                      Pastel Sinh Nhật
+                      Trà Sữa Trân Châu
                     </button>
                   </div>
                 </div>
@@ -2423,10 +2423,10 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
 
                 {/* Flowers Component */}
                 <div className="space-y-1">
-                  <label className="font-semibold text-slate-700 block">Hoa Thành Phần (phân cách bằng dấu phẩy)</label>
+                  <label className="font-semibold text-slate-700 block">Thành Phần / Topping (phân cách bằng dấu phẩy)</label>
                   <input
                     type="text"
-                    placeholder="Hồng Ecuador, Cẩm tú cầu, Baby trắng..."
+                    placeholder="Mì Hàn Quốc, Bò Mỹ, Tôm tươi, Nấm kim châm..."
                     value={flowers}
                     onChange={(e) => setFlowers(e.target.value)}
                     className="glass-input w-full text-xs py-2 px-3 rounded-xl border border-slate-200"
@@ -2436,8 +2436,8 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                 {/* In Stock Toggle */}
                 <div className="pt-1 flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
                   <div>
-                    <span className="font-bold text-xs text-slate-800 block">Tình Trạng Hoa Sẵn Sàng</span>
-                    <span className="text-[10px] text-slate-500">Mẫu hoa có đủ nguyên liệu để cắm giao ngay</span>
+                    <span className="font-bold text-xs text-slate-800 block">Tình Trạng Món Ăn Sẵn Sàng</span>
+                    <span className="text-[10px] text-slate-500">Món ăn có đủ nguyên liệu để chế biến giao ngay</span>
                   </div>
                   <button
                     type="button"
@@ -2458,7 +2458,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                 <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                   <div>
                     <span className="font-bold text-xs text-slate-800 block">Hình Thức Chuẩn Bị &amp; Nhãn Giao Hàng</span>
-                    <span className="text-[10px] text-slate-500">Hiển thị nhãn hoa đào bên phải ảnh và tính thời gian hẹn giao tối thiểu</span>
+                    <span className="text-[10px] text-slate-500">Hiển thị nhãn trên thẻ món và tính thời gian hẹn giao tối thiểu</span>
                   </div>
                   <div className="grid grid-cols-3 gap-1.5 pt-0.5">
                     <button
@@ -2466,12 +2466,12 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                       onClick={() => setFulfillmentType('CHO_CAM')}
                       className={`px-2 py-2 rounded-lg text-xs font-semibold flex flex-col items-center gap-0.5 border transition-all cursor-pointer ${
                         fulfillmentType === 'CHO_CAM'
-                          ? 'bg-rose-50 border-rose-300 text-rose-700 shadow-xs ring-1 ring-rose-400'
+                          ? 'bg-orange-50 border-orange-300 text-orange-700 shadow-xs ring-1 ring-orange-400'
                           : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
                       }`}
                     >
-                      <span className="text-xs">🌸 Chờ Cắm</span>
-                      <span className="text-[9px] text-rose-600/80 font-normal">Tối thiểu 90p</span>
+                      <span className="text-xs">🍳 Nấu Theo Đơn</span>
+                      <span className="text-[9px] text-orange-600/80 font-normal">Nấu nóng (20-30p)</span>
                     </button>
                     <button
                       type="button"
@@ -2504,10 +2504,10 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
               <div className="space-y-3">
                 {/* Meaning */}
                 <div className="space-y-1">
-                  <label className="font-semibold text-slate-700 block">Ý Nghĩa &amp; Thông Điệp Thiết Kế</label>
+                  <label className="font-semibold text-slate-700 block">Đặc Trưng &amp; Hương Vị Món Ăn</label>
                   <input
                     type="text"
-                    placeholder="Ví dụ: Mang lại may mắn, phát tài phát lộc..."
+                    placeholder="Ví dụ: Nước dùng chua cay đậm đà, cấp độ cay tùy chọn..."
                     value={meaning}
                     onChange={(e) => setMeaning(e.target.value)}
                     className="glass-input w-full text-xs py-2 px-3 rounded-xl border border-slate-200"
@@ -2516,10 +2516,10 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
 
                 {/* Description */}
                 <div className="space-y-1">
-                  <label className="font-semibold text-slate-700 block">Mô Tả Chi Tiết Mẫu Hoa</label>
+                  <label className="font-semibold text-slate-700 block">Mô Tả Chi Tiết Món Ăn</label>
                   <textarea
                     rows={3}
-                    placeholder="Mô tả kích thước hoa, xuất xứ hoa tươi nhập khẩu..."
+                    placeholder="Mô tả khẩu vị, cấp độ cay, nguyên liệu tươi sạch, cách bảo quản..."
                     value={desc}
                     onChange={(e) => setDesc(e.target.value)}
                     className="glass-input w-full text-xs py-2 px-3 rounded-xl border border-slate-200 leading-relaxed"
@@ -2532,7 +2532,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
           {/* Footer Actions */}
           <div className="glass-modal-footer border-t border-slate-100 bg-slate-50/80 px-5 sm:px-6 py-3.5 flex items-center justify-between">
             <span className="text-[11px] text-slate-500">
-              * Mẫu hoa sẽ được đồng bộ ngay tức thì lên website bán lẻ và thanh dock.
+              * Món ăn sẽ được đồng bộ ngay tức thì lên website bán lẻ.
             </span>
             <div className="flex items-center gap-2">
               <button
@@ -2547,7 +2547,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                 className="btn-primary text-xs py-2 px-5 rounded-xl cursor-pointer shadow-md flex items-center gap-1.5"
               >
                 <Save className="w-4 h-4" />
-                <span>{isEditMode ? 'Lưu Thay Đổi' : 'Thêm Mẫu Hoa'}</span>
+                <span>{isEditMode ? 'Lưu Thay Đổi' : 'Thêm Món Ăn'}</span>
               </button>
             </div>
           </div>
@@ -2704,7 +2704,7 @@ export const BulkDiscountModal: React.FC<BulkDiscountModalProps> = ({
               type="text"
               value={eventName}
               onChange={(e) => setEventName(e.target.value)}
-              placeholder="Ví dụ: Tuần Lễ Hoa Tươi Yêu Thương..."
+              placeholder="Ví dụ: Giờ Vàng Ăn Vặt Giảm Sốc..."
               className="glass-input w-full text-xs py-2 px-3 rounded-xl font-bold border border-slate-200"
             />
           </div>
@@ -2718,13 +2718,13 @@ export const BulkDiscountModal: React.FC<BulkDiscountModalProps> = ({
                 onChange={(e) => setSelectedCategory(e.target.value)}
                 className="glass-input w-full text-xs py-2 px-3 rounded-xl font-medium border border-slate-200"
               >
-                <option value="all">🌸 Toàn bộ kho hoa tươi ({products.length} mẫu)</option>
-                <option value="khai-truong">Hoa Khai Trương</option>
-                <option value="sinh-nhat">Hoa Sinh Nhật</option>
-                <option value="tinh-yeu">Hoa Tình Yêu</option>
-                <option value="lan-ho-diep">Lan Hồ Điệp</option>
-                <option value="cam-on">Hoa Cảm Ơn &amp; Chúc Mừng</option>
-                <option value="chia-buon">Hoa Chia Buồn</option>
+                <option value="all">🍜 Toàn bộ thực đơn quán ({products.length} món)</option>
+                <option value="my-cay">Mỳ Cay 7 Cấp Độ</option>
+                <option value="my-tron">Mỳ Trộn Sốt Cay</option>
+                <option value="lau-mini">Lẩu Mini Mang Về</option>
+                <option value="an-vat-chien">Đồ Ăn Vặt &amp; Chiên Giòn</option>
+                <option value="tra-tra-sua">Trà Trái Cây &amp; Trà Sữa</option>
+                <option value="combo-nhom">Combo Ăn Vặt Nhóm</option>
               </select>
             </div>
 
@@ -2767,15 +2767,15 @@ export const BulkDiscountModal: React.FC<BulkDiscountModalProps> = ({
                 <span>Xem Trước Tác Động Sự Kiện</span>
               </span>
               <span className="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-[11px]">
-                {targetProducts.length} mẫu hoa áp dụng
+                {targetProducts.length} món ăn áp dụng
               </span>
             </div>
             <p className="text-[11px] text-slate-600 leading-relaxed">
-              Hệ thống sẽ tự động lưu giá gốc hiện tại vào mục giá niêm yết, tính giá bán mới giảm <strong>{discountPercent}%</strong> và gắn huy hiệu <strong>-{discountPercent}%</strong> cho tất cả mẫu hoa được chọn.
+              Hệ thống sẽ tự động lưu giá gốc hiện tại vào mục giá niêm yết, tính giá bán mới giảm <strong>{discountPercent}%</strong> và gắn huy hiệu <strong>-{discountPercent}%</strong> cho tất cả món ăn được chọn.
             </p>
             {discountedCount > 0 && (
               <p className="text-[10px] text-amber-700 font-medium">
-                ⚡ Hiện có {discountedCount} mẫu đang có giá giảm, sẽ được cập nhật theo tỷ lệ mới.
+                ⚡ Hiện có {discountedCount} món đang có giá giảm, sẽ được cập nhật theo tỷ lệ mới.
               </p>
             )}
           </div>
@@ -2818,7 +2818,7 @@ export const BulkDiscountModal: React.FC<BulkDiscountModalProps> = ({
         onClose={() => setShowRestoreConfirm(false)}
         onConfirm={executeRestore}
         title="Khôi Phục Giá Niêm Yết"
-        message={`Bạn có chắc muốn khôi phục giá gốc cho ${selectedCategory === 'all' ? 'toàn bộ kho hoa' : 'danh mục đã chọn'}? Toàn bộ mức giảm giá sự kiện sẽ được gỡ bỏ.`}
+        message={`Bạn có chắc muốn khôi phục giá gốc cho ${selectedCategory === 'all' ? 'toàn bộ thực đơn' : 'danh mục đã chọn'}? Toàn bộ mức giảm giá sự kiện sẽ được gỡ bỏ.`}
         confirmText="Khôi Phục Ngay"
         type="warning"
       />
@@ -2911,15 +2911,15 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
             </div>
 
             <div className="p-3.5 rounded-2xl bg-white border border-slate-200/90 space-y-1.5">
-              <span className="text-slate-500 font-semibold block">Sở Thích &amp; Ghi Chú Florist</span>
+              <span className="text-slate-500 font-semibold block">Sở Thích &amp; Ghi Chú Quán Ăn</span>
               <div>
-                <span className="text-slate-400">Hoa yêu thích: </span>
+                <span className="text-slate-400">Món ăn yêu thích: </span>
                 <span className="font-medium text-purple-700">
                   {customer.favoriteFlowers?.length ? customer.favoriteFlowers.join(', ') : 'Chưa có'}
                 </span>
               </div>
               <div>
-                <span className="text-slate-400">Ghi chú florist: </span>
+                <span className="text-slate-400">Ghi chú khẩu vị: </span>
                 <span className="font-medium text-slate-700">{customer.notes || 'Không có ghi chú'}</span>
               </div>
             </div>
@@ -2986,13 +2986,13 @@ export interface AdjustPointsModalProps {
 export const AdjustPointsModal: React.FC<AdjustPointsModalProps> = ({ customer, onClose, onConfirm }) => {
   useBodyScrollLock(Boolean(customer));
   const [delta, setDelta] = useState(50);
-  const [reason, setReason] = useState('Tích lũy điểm thưởng đơn hoa tại quầy');
+  const [reason, setReason] = useState('Tích lũy điểm thưởng đơn món tại quầy');
   const [selectedPreset, setSelectedPreset] = useState<string>('order-50');
 
   useEffect(() => {
     if (customer) {
       setDelta(50);
-      setReason('Tích lũy điểm thưởng đơn hoa tại quầy');
+      setReason('Tích lũy điểm thưởng đơn món tại quầy');
       setSelectedPreset('order-50');
     }
   }, [customer]);
@@ -3000,13 +3000,13 @@ export const AdjustPointsModal: React.FC<AdjustPointsModalProps> = ({ customer, 
   if (!customer) return null;
 
   const presets = [
-    { id: 'bday-100', label: '🎂 Sinh Nhật Khách', delta: 100, reason: 'Quà tặng sinh nhật khách hàng từ V&V Florielle' },
-    { id: 'bday-200', label: '👑 Sinh Nhật VIP', delta: 200, reason: 'Quà tặng sinh nhật Hội viên VIP từ V&V Florielle' },
-    { id: 'order-50', label: '📦 Đơn Hoa +50đ', delta: 50, reason: 'Tích lũy điểm thưởng đơn hoa tại quầy' },
-    { id: 'order-100', label: '📦 Đơn Hoa +100đ', delta: 100, reason: 'Tích lũy điểm thưởng đơn hoa giá trị cao' },
+    { id: 'bday-100', label: '🎂 Sinh Nhật Khách', delta: 100, reason: 'Quà tặng sinh nhật khách hàng từ Quán Ăn Vặt VV' },
+    { id: 'bday-200', label: '👑 Sinh Nhật VIP', delta: 200, reason: 'Quà tặng sinh nhật Hội viên VIP từ Quán Ăn Vặt VV' },
+    { id: 'order-50', label: '🍜 Đơn Món +50đ', delta: 50, reason: 'Tích lũy điểm thưởng đơn món tại quầy' },
+    { id: 'order-100', label: '🍜 Đơn Món +100đ', delta: 100, reason: 'Tích lũy điểm thưởng đơn món giá trị cao' },
     { id: 'welcome-30', label: '🌟 Hội Viên Mới', delta: 30, reason: 'Thưởng kích hoạt tài khoản hội viên mới' },
     { id: 'vip-150', label: '💎 Tri Ân Nâng Hạng', delta: 150, reason: 'Thưởng tri ân thăng hạng thành viên VIP' },
-    { id: 'cs-50', label: '🌸 Bồi Hoàn Florist', delta: 50, reason: 'Điểm bồi hoàn chăm sóc dịch vụ hoa' },
+    { id: 'cs-50', label: '🍜 Bồi Hoàn Chăm Sóc', delta: 50, reason: 'Điểm bồi hoàn chăm sóc dịch vụ ăn vặt' },
   ];
 
   const handleSelectPreset = (p: typeof presets[0]) => {
@@ -3178,7 +3178,7 @@ export const EditCustomerNotesModal: React.FC<EditCustomerNotesModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="glass-modal-header">
-          <h3 className="font-bold text-base text-slate-900">Ghi Chú Sở Thích &amp; Florist</h3>
+          <h3 className="font-bold text-base text-slate-900">Ghi Chú Khẩu Vị &amp; Quán Ăn</h3>
           <button
             onClick={onClose}
             className="p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
@@ -3194,25 +3194,25 @@ export const EditCustomerNotesModal: React.FC<EditCustomerNotesModalProps> = ({
 
           <div>
             <label className="font-semibold text-slate-700 block mb-1">
-              Hoa yêu thích / Tông màu mong muốn
+              Món ăn yêu thích / Khẩu vị (cay, ngọt, mặn...)
             </label>
             <input
               type="text"
               value={favFlowers}
               onChange={(e) => setFavFlowers(e.target.value)}
               className="glass-input w-full text-xs py-2 rounded-xl"
-              placeholder="Ví dụ: Hồng Ecuador pastel, Lan hồ điệp trắng, không thích hoa ly..."
+              placeholder="Ví dụ: Mỳ cay cấp 3, ăn nhiều nấm, không hành, thích sốt béo ngậy..."
             />
           </div>
 
           <div>
-            <label className="font-semibold text-slate-700 block mb-1">Ghi chú nội bộ cho florist</label>
+            <label className="font-semibold text-slate-700 block mb-1">Ghi chú nội bộ quán ăn</label>
             <textarea
               rows={3}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               className="glass-input w-full text-xs py-2 rounded-xl"
-              placeholder="Ghi chú về thói quen đặt hoa, giờ giao hàng yêu thích, dịp tặng..."
+              placeholder="Ghi chú về khẩu vị khách, giờ ăn trưa/tối quen thuộc, dị ứng thực phẩm..."
             />
           </div>
         </div>
@@ -3417,7 +3417,7 @@ export const CustomerFormModal: React.FC<CustomerFormModalProps> = ({
             </div>
 
             <div>
-              <label className="font-semibold text-slate-700 block mb-1">Địa chỉ nhận hoa mặc định</label>
+              <label className="font-semibold text-slate-700 block mb-1">Địa chỉ nhận món mặc định</label>
               <input
                 type="text"
                 placeholder="Số nhà, ngõ, tên đường, quận/huyện..."
@@ -3475,13 +3475,13 @@ export const CustomerFormModal: React.FC<CustomerFormModalProps> = ({
               </div>
               <input
                 type="text"
-                placeholder="VD: VIP Doanh Nghiệp, Thích Hoa Hồng, Tone Pastel, Khách Quen..."
+                placeholder="VD: Khách Quen, Thích Ăn Cay, Ăn Đêm, Không Hành..."
                 value={tags}
                 onChange={(e) => setTags(e.target.value)}
                 className="glass-input w-full text-xs py-2 rounded-xl"
               />
               <div className="flex flex-wrap gap-1 mt-1.5">
-                {['VIP Doanh Nghiệp', 'Khách Quen', 'Thích Hoa Hồng', 'Tone Pastel', 'Thích Tặng Giấu Tên', 'Khai Trương Thường Xuyên'].map((preset) => (
+                {['Khách Quen', 'Thích Ăn Cay', 'Không Hành', 'Ăn Đêm', 'Giao Hỏa Tốc', 'Nhóm Văn Phòng'].map((preset) => (
                   <button
                     key={preset}
                     type="button"
@@ -3500,10 +3500,10 @@ export const CustomerFormModal: React.FC<CustomerFormModalProps> = ({
             </div>
 
             <div>
-              <label className="font-semibold text-slate-700 block mb-1">Mẫu hoa / Tông màu yêu thích</label>
+              <label className="font-semibold text-slate-700 block mb-1">Món ăn / Khẩu vị yêu thích</label>
               <input
                 type="text"
-                placeholder="Hồng pastel, Baby trắng, Hướng dương..."
+                placeholder="Mỳ cay cấp 4, Mỳ trộn bò, Trà đào..."
                 value={favoriteFlowers}
                 onChange={(e) => setFavoriteFlowers(e.target.value)}
                 className="glass-input w-full text-xs py-2 rounded-xl"
@@ -3511,10 +3511,10 @@ export const CustomerFormModal: React.FC<CustomerFormModalProps> = ({
             </div>
 
             <div>
-              <label className="font-semibold text-slate-700 block mb-1">Ghi chú florist nội bộ</label>
+              <label className="font-semibold text-slate-700 block mb-1">Ghi chú nội bộ quán ăn</label>
               <textarea
                 rows={2}
-                placeholder="Thói quen đặt hoa, lưu ý khi giao, yêu cầu đặc biệt..."
+                placeholder="Khẩu vị riêng, giờ đặt quen thuộc, lưu ý khi giao món..."
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 className="glass-input w-full text-xs py-2 rounded-xl"

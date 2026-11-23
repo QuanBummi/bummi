@@ -230,7 +230,7 @@ export const CustomerOrderQrModal: React.FC<CustomerOrderQrModalProps> = ({
     if (customer) {
       updateCustomerProfile({ points: (customer.points || 0) + 50 });
     }
-    showToast('Quét mã thiệp thành công! Bạn nhận được +50 điểm V-Points và chuẩn bị gửi đánh giá!', 'success');
+    showToast('Quét mã thành công! Bạn nhận được +50 điểm V-Points và chuẩn bị gửi đánh giá!', 'success');
 
     setTimeout(() => {
       onClose();
@@ -251,7 +251,7 @@ export const CustomerOrderQrModal: React.FC<CustomerOrderQrModalProps> = ({
   // Generate SVG QR code pattern based on Order ID
   const orderId = selectedOrder?.id || '849201';
   const qrDataUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(
-    `VVF-ORDER-${orderId}`
+    `VVAV-ORDER-${orderId}`
   )}&color=064e3b&bgcolor=ffffff&qzone=2`;
 
   return (
@@ -287,14 +287,14 @@ export const CustomerOrderQrModal: React.FC<CustomerOrderQrModalProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <h3 className="font-serif font-black text-base sm:text-lg text-emerald-950">
-                Mã Nhận Đơn & Tích Điểm Hoa
+                Mã Nhận Đơn & Tích Điểm Thưởng
               </h3>
               <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase">
                 Thành Viên
               </span>
             </div>
             <p className="text-xs text-slate-500 mt-0.5">
-              Xin chào {customer?.fullName || 'Quý khách'}! Đưa mã cho Shipper hoặc quét thiệp hoa
+              Xin chào {customer?.fullName || 'Quý khách'}! Đưa mã cho Shipper hoặc quét hóa đơn nhận món
             </p>
           </div>
         </div>
@@ -314,7 +314,7 @@ export const CustomerOrderQrModal: React.FC<CustomerOrderQrModalProps> = ({
             }`}
           >
             <QrCode className="w-4 h-4" />
-            <span>Mã Nhận Hoa Của Tôi</span>
+            <span>Mã Nhận Món Của Tôi</span>
           </button>
           <button
             type="button"
@@ -329,7 +329,7 @@ export const CustomerOrderQrModal: React.FC<CustomerOrderQrModalProps> = ({
             }`}
           >
             <Camera className="w-4 h-4" />
-            <span>Quét Thiệp Tích Điểm (+50đ)</span>
+            <span>Quét Bill Tích Điểm (+50đ)</span>
           </button>
         </div>
 
@@ -342,7 +342,7 @@ export const CustomerOrderQrModal: React.FC<CustomerOrderQrModalProps> = ({
                 {activeOrders.length > 1 && (
                   <div className="text-left">
                     <label className="text-[10px] font-bold text-emerald-800 uppercase tracking-wider block mb-1">
-                      Chọn đơn hoa cần nhận:
+                      Chọn đơn món cần nhận:
                     </label>
                     <select
                       value={selectedOrder.id}
@@ -354,7 +354,7 @@ export const CustomerOrderQrModal: React.FC<CustomerOrderQrModalProps> = ({
                     >
                       {activeOrders.map((o) => (
                         <option key={o.id} value={o.id}>
-                          #{o.id} - {o.items?.[0]?.productName || 'Đơn hoa'} ({o.status})
+                          #{o.id} - {o.items?.[0]?.productName || 'Đơn món'} ({o.status})
                         </option>
                       ))}
                     </select>
@@ -388,17 +388,17 @@ export const CustomerOrderQrModal: React.FC<CustomerOrderQrModalProps> = ({
                 <div className="p-3 rounded-2xl bg-white/80 border border-emerald-100 text-left text-xs space-y-1 text-slate-700">
                   <div className="flex items-center gap-1.5 text-emerald-900 font-extrabold">
                     <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>Bảo Mật Giao Nhận Hoa 2 Chiều:</span>
+                    <span>Bảo Mật Giao Nhận Món Ăn 2 Chiều:</span>
                   </div>
                   <p className="text-[11.5px] leading-relaxed text-slate-600">
-                    Khi shipper V&V Florielle giao hoa đến cửa, quý khách chỉ cần đưa mã QR này để shipper quét xác nhận. Hệ thống sẽ tự động kích hoạt <strong>bảo hành tươi mới 3 ngày</strong> và cộng điểm thưởng tích lũy ngay lập tức!
+                    Khi shipper Quán Ăn Vặt VV giao món đến nơi, quý khách chỉ cần đưa mã QR này để shipper quét xác nhận. Hệ thống sẽ tự động xác nhận đơn thành công và cộng điểm thưởng tích lũy ngay lập tức!
                   </p>
                 </div>
 
                 {/* Order summary row */}
                 <div className="flex items-center justify-between p-2.5 rounded-xl bg-white border border-slate-200 text-xs">
                   <div className="text-left">
-                    <span className="text-slate-500 text-[11px] block">Người nhận hoa:</span>
+                    <span className="text-slate-500 text-[11px] block">Người nhận món:</span>
                     <span className="font-bold text-slate-800">{selectedOrder.recipientName} • {selectedOrder.recipientPhone}</span>
                   </div>
                   <div className="text-right">
@@ -411,9 +411,9 @@ export const CustomerOrderQrModal: React.FC<CustomerOrderQrModalProps> = ({
               /* No active orders found */
               <div className="p-8 rounded-3xl bg-slate-50 border border-slate-200 text-center space-y-3">
                 <ShoppingBag className="w-12 h-12 text-slate-300 mx-auto" />
-                <h4 className="font-bold text-sm text-slate-700">Chưa Có Đơn Hoa Nào Đang Giao</h4>
+                <h4 className="font-bold text-sm text-slate-700">Chưa Có Đơn Món Nào Đang Giao</h4>
                 <p className="text-xs text-slate-500 max-w-xs mx-auto">
-                  Bạn chưa có đơn hoa nào đang trong tiến trình giao. Hãy dạo gian hàng và chọn cho mình một mẫu hoa yêu thích nhé!
+                  Bạn chưa có đơn món nào đang trong tiến trình giao. Hãy dạo gian hàng và chọn cho mình món ăn vặt yêu thích nhé!
                 </p>
               </div>
             )}
@@ -454,14 +454,14 @@ export const CustomerOrderQrModal: React.FC<CustomerOrderQrModalProps> = ({
                     <div className="absolute inset-0 border-2 border-dashed border-white/60 m-8 rounded-2xl pointer-events-none" />
                     <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-emerald-400 to-transparent shadow-[0_0_15px_#10b981] animate-bounce-laser" />
                     <div className="absolute bottom-2 left-2 right-2 text-center text-[10px] text-white/90 bg-black/50 py-1 px-2 rounded-xl backdrop-blur-xs">
-                      Hướng camera vào mã QR in trên thiệp hoa hoặc hóa đơn giấy
+                      Hướng camera vào mã QR in trên hóa đơn giấy
                     </div>
                   </div>
                 ) : (
                   <div className="p-6 rounded-3xl bg-slate-100 border border-slate-200 text-center space-y-3">
                     <Camera className="w-10 h-10 text-slate-400 mx-auto" />
                     <p className="text-xs text-slate-600">
-                      Nhấn nút bên dưới để mở camera và quét mã QR trên thiệp hoa của bạn
+                      Nhấn nút bên dưới để mở camera và quét mã QR trên hóa đơn của bạn
                     </p>
                     <button
                       type="button"
@@ -488,7 +488,7 @@ export const CustomerOrderQrModal: React.FC<CustomerOrderQrModalProps> = ({
                     </div>
                     <div>
                       <span className="font-extrabold text-purple-950 block">Nhận Ngay 50 Điểm V-Points</span>
-                      <span className="text-[11px] text-purple-700">Tương đương giảm 50.000₫ cho lần đặt hoa kế tiếp</span>
+                      <span className="text-[11px] text-purple-700">Tương đương giảm 50.000₫ cho lần đặt món kế tiếp</span>
                     </div>
                   </div>
                   <span className="px-2 py-1 rounded-full bg-purple-600 text-white font-mono font-black text-xs shrink-0">

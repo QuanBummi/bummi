@@ -64,6 +64,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
     settings,
     categories,
     setSelectedCategory,
+    navigateToCatalog,
     notifications,
     unreadNotificationCount,
     markNotificationAsRead,
@@ -161,10 +162,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
   };
 
   const handleSelectCategory = (catId: CategoryId) => {
-    setSelectedCategory(catId);
-    setCurrentView('catalog');
+    navigateToCatalog(catId);
     setIsCategoryMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -518,7 +517,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                           </div>
                           <div className="min-w-0 flex-1">
                             <div className="font-bold text-xs text-slate-900 truncate">
-                              {activeAdminUser === 'vvflorielle' || activeAdminUser === 'chuquan' ? 'Chủ Tiệm' : 'Super Admin'}
+                              {activeAdminUser === 'vvflorielle' || activeAdminUser === 'chuquan' ? 'Chủ Quán' : 'Super Admin'}
                             </div>
                             <p className="text-[10px] text-emerald-700 font-semibold flex items-center gap-1">
                               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -730,10 +729,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                 {/* Bấm vào chữ "Thực Đơn" mở trang Thực Đơn mặc định Tất Cả */}
                 <button
                   onClick={() => {
-                    setSelectedCategory('all');
-                    setCurrentView('catalog');
+                    navigateToCatalog('all');
                     setIsCategoryMenuOpen(false);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   className="px-2 lg:px-2.5 py-1.5 flex items-center gap-1.5 cursor-pointer whitespace-nowrap font-bold"
                   title="Xem toàn bộ thực đơn món ăn & đồ uống"
@@ -860,8 +857,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                     <div
                       onClick={() => {
                         setIsServiceMenuOpen(false);
-                        setSelectedCategory('all');
-                        setCurrentView('catalog');
+                        navigateToCatalog('all');
                       }}
                       className="header-dropdown-item p-2 rounded-xl cursor-pointer flex items-center gap-2.5 group"
                     >
@@ -1228,7 +1224,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-1.5">
                               <span className="font-bold text-xs text-slate-900 truncate">
-                                {activeAdminUser === 'vvflorielle' || activeAdminUser === 'chuquan' ? 'Chủ Tiệm' : 'Super Admin'}
+                                {activeAdminUser === 'vvflorielle' || activeAdminUser === 'chuquan' ? 'Chủ Quán' : 'Super Admin'}
                               </span>
                               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
                             </div>

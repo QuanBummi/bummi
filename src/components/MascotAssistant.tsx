@@ -9,7 +9,7 @@ import {
   ShoppingBag,
   HelpCircle,
   MessageCircle,
-  Flower2,
+  UtensilsCrossed,
   ChevronRight,
   ShieldCheck,
   Truck,

@@ -220,13 +220,13 @@ export const CustomerReviewsSection: React.FC = () => {
         <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-800 tracking-tight leading-tight">
           Khách Hàng Nói Gì Về{' '}
           <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 bg-clip-text text-transparent">
-            V&V Florielle
+            Quán Ăn Vặt VV
           </span>
           ?
         </h2>
         <p className="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed">
-          100% đánh giá minh bạch từ khách hàng đã trực tiếp đặt và trải nghiệm hoa nghệ thuật tại Hà Nội.
-          Mỗi lời khen là nguồn động lực to lớn để florist hoàn thiện từng mẫu hoa trao tay.
+          100% đánh giá minh bạch từ thực khách đã trực tiếp đặt và thưởng thức món ăn nóng hổi tại quán.
+          Mỗi lời khen là nguồn động lực to lớn để đầu bếp và đội ngũ hoàn thiện từng món ăn trao tay.
         </p>
       </div>
 
@@ -258,16 +258,16 @@ export const CustomerReviewsSection: React.FC = () => {
               <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-1.5 shadow-2xs">
                 <ShieldCheck className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
               </div>
-              <div className="font-bold text-slate-800 text-[10px] sm:text-xs leading-tight">100% Hoa Tươi</div>
-              <div className="text-[8px] sm:text-[10.5px] text-slate-500 mt-0.5 leading-tight">Loại 1 tuyển chọn</div>
+              <div className="font-bold text-slate-800 text-[10px] sm:text-xs leading-tight">100% Nóng Hổi</div>
+              <div className="text-[8px] sm:text-[10.5px] text-slate-500 mt-0.5 leading-tight">Nguyên liệu chuẩn ngon</div>
             </div>
 
             <div className="p-2 sm:p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex flex-col items-center text-center">
               <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center mb-1.5 shadow-2xs">
                 <Camera className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
               </div>
-              <div className="font-bold text-slate-800 text-[10px] sm:text-xs leading-tight">Chụp Ảnh Mẫu</div>
-              <div className="text-[8px] sm:text-[10.5px] text-slate-500 mt-0.5 leading-tight">Duyệt trước khi ship</div>
+              <div className="font-bold text-slate-800 text-[10px] sm:text-xs leading-tight">Đóng Gói Kỹ</div>
+              <div className="text-[8px] sm:text-[10.5px] text-slate-500 mt-0.5 leading-tight">Hộp giữ nhiệt sạch sẽ</div>
             </div>
 
             <div className="p-2 sm:p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex flex-col items-center text-center">
@@ -275,7 +275,7 @@ export const CustomerReviewsSection: React.FC = () => {
                 <Truck className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
               </div>
               <div className="font-bold text-slate-800 text-[10px] sm:text-xs leading-tight">Giao Siêu Tốc</div>
-              <div className="text-[8px] sm:text-[10.5px] text-slate-500 mt-0.5 leading-tight">15-60p Hà Nội</div>
+              <div className="text-[8px] sm:text-[10.5px] text-slate-500 mt-0.5 leading-tight">15-35p tận nơi</div>
             </div>
           </div>
 
@@ -290,7 +290,7 @@ export const CustomerReviewsSection: React.FC = () => {
               <span>Gửi Đánh Giá Của Bạn</span>
             </button>
             <p className="text-[10.5px] text-slate-500 mt-1.5 text-center lg:text-right">
-              🌸 Dành riêng cho quý khách đã từng đặt hoa tại tiệm
+              🍜 Dành riêng cho quý khách đã từng đặt món tại quán
             </p>
           </div>
         </div>
@@ -585,7 +585,7 @@ export const CustomerReviewsSection: React.FC = () => {
                           </span>
                         )}
                         <span className="text-[9.5px] font-semibold text-emerald-700 bg-emerald-50/60 px-1.5 py-0.5 rounded-md border border-emerald-100/60">
-                          ✓ Đã mua hoa
+                          ✓ Đã đặt món
                         </span>
                       </div>
 
@@ -609,7 +609,7 @@ export const CustomerReviewsSection: React.FC = () => {
                         >
                           <img
                             src={review.images[0]}
-                            alt="Ảnh hoa thực tế"
+                            alt="Ảnh món ăn thực tế"
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           />
                           {review.images.length > 1 && (
@@ -740,7 +740,7 @@ export const CustomerReviewsSection: React.FC = () => {
                     ))}
                   </div>
                   <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
-                    ✓ Đã mua hoa tại tiệm
+                    ✓ Đã đặt món tại quán
                   </span>
                 </div>
               </div>
@@ -749,7 +749,7 @@ export const CustomerReviewsSection: React.FC = () => {
               {selectedReviewDetail.productName && (
                 <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-2 text-xs text-slate-700">
                   <Flower2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span className="font-bold">Mẫu hoa đã đặt:</span>
+                  <span className="font-bold">Món ăn đã đặt:</span>
                   <span className="text-slate-600 font-medium">{selectedReviewDetail.productName}</span>
                 </div>
               )}
@@ -771,7 +771,7 @@ export const CustomerReviewsSection: React.FC = () => {
                 <div className="space-y-2">
                   <div className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
                     <Camera className="w-4 h-4 text-emerald-600" />
-                    <span>Ảnh hoa thực tế khách gửi ({selectedReviewDetail.images.length} ảnh):</span>
+                    <span>Ảnh món ăn thực tế khách gửi ({selectedReviewDetail.images.length} ảnh):</span>
                   </div>
 
                   {selectedReviewDetail.images.length >= 3 ? (
@@ -783,7 +783,7 @@ export const CustomerReviewsSection: React.FC = () => {
                       >
                         <img
                           src={selectedReviewDetail.images[0]}
-                          alt="Ảnh hoa to 1"
+                          alt="Ảnh món ăn to 1"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                         <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-bold">
@@ -799,7 +799,7 @@ export const CustomerReviewsSection: React.FC = () => {
                         >
                           <img
                             src={selectedReviewDetail.images[1]}
-                            alt="Ảnh hoa nhỏ 2"
+                            alt="Ảnh món ăn nhỏ 2"
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           />
                           <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-[10px] font-bold">
@@ -812,7 +812,7 @@ export const CustomerReviewsSection: React.FC = () => {
                         >
                           <img
                             src={selectedReviewDetail.images[2]}
-                            alt="Ảnh hoa nhỏ 3"
+                            alt="Ảnh món ăn nhỏ 3"
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           />
                           <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-[10px] font-bold">
@@ -831,7 +831,7 @@ export const CustomerReviewsSection: React.FC = () => {
                         >
                           <img
                             src={img}
-                            alt={`Ảnh hoa ${i + 1}`}
+                            alt={`Ảnh món ăn ${i + 1}`}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           />
                         </div>
@@ -844,7 +844,7 @@ export const CustomerReviewsSection: React.FC = () => {
                     >
                       <img
                         src={selectedReviewDetail.images[0]}
-                        alt="Ảnh hoa thực tế"
+                        alt="Ảnh món ăn thực tế"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
@@ -852,12 +852,12 @@ export const CustomerReviewsSection: React.FC = () => {
                 </div>
               )}
 
-              {/* Phản hồi chính thức từ chủ tiệm */}
+              {/* Phản hồi chính thức từ quán */}
               {selectedReviewDetail.adminReply && (
                 <div className="p-4 rounded-2xl bg-gradient-to-br from-emerald-50/90 to-teal-50/70 border border-emerald-200 text-xs text-slate-700 space-y-1.5 shadow-2xs">
                   <div className="flex items-center gap-2 font-bold text-emerald-900 text-xs sm:text-sm">
                     <Store className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>Phản hồi từ chủ tiệm V&V Florielle:</span>
+                    <span>Phản hồi từ Quán Ăn Vặt VV:</span>
                   </div>
                   <p className="text-slate-700 text-xs sm:text-[13px] leading-relaxed italic pl-6">
                     "{selectedReviewDetail.adminReply}"
@@ -893,7 +893,7 @@ export const CustomerReviewsSection: React.FC = () => {
                     </span>
                   </h4>
                   <p className="text-[10px] sm:text-xs text-slate-500 truncate hidden sm:block">
-                    🌸 Đánh giá có tâm từ khách hàng đã đặt hoa và có phản hồi chính thức từ V&V Florielle
+                    🍜 Đánh giá có tâm từ thực khách đã đặt món và có phản hồi chính thức từ Quán Ăn Vặt VV
                   </p>
                 </div>
               </div>
@@ -1004,7 +1004,7 @@ export const CustomerReviewsSection: React.FC = () => {
                   type="text"
                   value={searchKeyword}
                   onChange={(e) => { setSearchKeyword(e.target.value); setCurrentPage(1); }}
-                  placeholder="Tìm theo tên, loại hoa..."
+                  placeholder="Tìm theo tên, món ăn..."
                   className="w-full pl-8 pr-7 py-1 rounded-xl bg-white border border-slate-200 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30"
                 />
                 {searchKeyword && (
@@ -1088,7 +1088,7 @@ export const CustomerReviewsSection: React.FC = () => {
                             </div>
                           </div>
 
-                          {/* Thẻ mẫu hoa đã mua */}
+                          {/* Thẻ món ăn đã đặt */}
                           <div className="flex items-center gap-1.5 flex-wrap">
                             {rev.productName && (
                               <span className="text-[9.5px] font-semibold text-emerald-800 bg-emerald-50/90 px-2 py-0.5 rounded-md border border-emerald-100 flex items-center gap-1">
@@ -1122,7 +1122,7 @@ export const CustomerReviewsSection: React.FC = () => {
                               >
                                 <img
                                   src={rev.images[0]}
-                                  alt="Ảnh hoa 1"
+                                  alt="Ảnh món ăn 1"
                                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                                 />
                                 <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-[10px] font-bold">
@@ -1136,7 +1136,7 @@ export const CustomerReviewsSection: React.FC = () => {
                                 >
                                   <img
                                     src={rev.images[1]}
-                                    alt="Ảnh hoa 2"
+                                    alt="Ảnh món ăn 2"
                                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                                   />
                                 </div>
@@ -1146,7 +1146,7 @@ export const CustomerReviewsSection: React.FC = () => {
                                 >
                                   <img
                                     src={rev.images[2]}
-                                    alt="Ảnh hoa 3"
+                                    alt="Ảnh món ăn 3"
                                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                                   />
                                 </div>
@@ -1162,7 +1162,7 @@ export const CustomerReviewsSection: React.FC = () => {
                                 >
                                   <img
                                     src={img}
-                                    alt={`Ảnh hoa ${i + 1}`}
+                                    alt={`Ảnh món ăn ${i + 1}`}
                                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                                   />
                                 </div>
@@ -1175,7 +1175,7 @@ export const CustomerReviewsSection: React.FC = () => {
                             >
                               <img
                                 src={rev.images[0]}
-                                alt="Ảnh hoa thực tế"
+                                alt="Ảnh món ăn thực tế"
                                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                               />
                             </div>
@@ -1288,7 +1288,7 @@ export const CustomerReviewsSection: React.FC = () => {
             </button>
             <img
               src={lightboxImage}
-              alt="Ảnh hoa thực tế phóng to"
+              alt="Ảnh món ăn thực tế phóng to"
               className="w-full h-auto max-h-[80vh] object-contain rounded-2xl"
             />
           </div>

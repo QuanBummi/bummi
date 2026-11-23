@@ -18,8 +18,8 @@ const STAR_LABELS: Record<number, string> = {
   1: 'Chưa hài lòng 😞',
   2: 'Tạm được 😐',
   3: 'Bình thường 🙂',
-  4: 'Hài lòng & Hoa đẹp 😊',
-  5: 'Rất hài lòng & Tuyệt vời! ⭐🌸'
+  4: 'Hài lòng & Món ngon 😊',
+  5: 'Rất hài lòng & Tuyệt vời! ⭐🍜'
 };
 
 export const CustomerReviewModal: React.FC = () => {
@@ -75,7 +75,7 @@ export const CustomerReviewModal: React.FC = () => {
       } else if (pastOrderedProducts.length > 0) {
         setSelectedProduct(pastOrderedProducts[0]);
       } else {
-        setSelectedProduct('Bó hoa / Giỏ hoa tươi');
+        setSelectedProduct('Món ăn vặt / Mỳ cay / Lẩu mini');
       }
 
       if (customerOrders.length > 0) {
@@ -96,7 +96,7 @@ export const CustomerReviewModal: React.FC = () => {
     if (!files || files.length === 0) return;
 
     if (images.length + files.length > 3) {
-      setErrorMsg('Bạn chỉ có thể tải lên tối đa 3 ảnh hoa thực tế.');
+      setErrorMsg('Bạn chỉ có thể tải lên tối đa 3 ảnh món ăn thực tế.');
       return;
     }
 
@@ -142,7 +142,7 @@ export const CustomerReviewModal: React.FC = () => {
       rating,
       title: title.trim() || undefined,
       comment: comment.trim(),
-      productName: selectedProduct.trim() || 'Mẫu hoa nghệ thuật',
+      productName: selectedProduct.trim() || 'Món ăn vặt thơm ngon',
       orderId: selectedOrderId || undefined,
       images: images.length > 0 ? images : undefined
     });
@@ -164,7 +164,7 @@ export const CustomerReviewModal: React.FC = () => {
         className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-emerald-100 overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header with Florist Floral Gradient */}
+        {/* Header with Snack Food Gradient */}
         <div className="relative px-6 pt-5 pb-4 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white shrink-0">
           <button
             type="button"
@@ -180,10 +180,10 @@ export const CustomerReviewModal: React.FC = () => {
             <span>Góc Tri Ân & Đánh Giá</span>
           </div>
           <h3 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-            Gửi Đánh Giá Hoa Tươi V&V Florielle
+            Gửi Đánh Giá Quán Ăn Vặt VV
           </h3>
           <p className="text-emerald-100 text-xs mt-1 leading-relaxed">
-            Chia sẻ cảm nhận chân thực của bạn để giúp tiệm ngày càng hoàn thiện nghệ thuật cắm hoa!
+            Chia sẻ cảm nhận chân thực của bạn để giúp quán ngày càng hoàn thiện hương vị món ăn!
           </p>
         </div>
 
@@ -251,7 +251,7 @@ export const CustomerReviewModal: React.FC = () => {
           {/* Product Selector */}
           <div className="space-y-1.5">
             <label className="block text-xs font-bold text-slate-700">
-              Mẫu hoa bạn đã nhận <span className="text-slate-400 font-normal">(hoặc chọn từ đơn hàng)</span>
+              Món ăn bạn đã đặt <span className="text-slate-400 font-normal">(hoặc chọn từ đơn hàng)</span>
             </label>
             {pastOrderedProducts.length > 0 ? (
               <div className="space-y-2">
@@ -265,8 +265,8 @@ export const CustomerReviewModal: React.FC = () => {
                       {p}
                     </option>
                   ))}
-                  <option value="Mẫu hoa thiết kế theo yêu cầu riêng">
-                    🌸 Mẫu hoa thiết kế theo yêu cầu riêng
+                  <option value="Món ăn gọi theo yêu cầu riêng">
+                    🍜 Món ăn gọi theo yêu cầu riêng
                   </option>
                 </select>
               </div>
@@ -275,7 +275,7 @@ export const CustomerReviewModal: React.FC = () => {
                 type="text"
                 value={selectedProduct}
                 onChange={(e) => setSelectedProduct(e.target.value)}
-                placeholder="Nhập tên mẫu hoa (Ví dụ: Bó hoa hồng Ecuador đỏ)..."
+                placeholder="Nhập tên món ăn (Ví dụ: Mỳ cay hải sản cấp 3, khoai tây chiên)..."
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
               />
             )}
@@ -290,7 +290,7 @@ export const CustomerReviewModal: React.FC = () => {
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Ví dụ: Hoa rất tươi, chụp duyệt trước rất ưng ý!"
+              placeholder="Ví dụ: Món ăn rất ngon, giao nóng giòn rất ưng ý!"
               maxLength={120}
               className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
             />
@@ -307,7 +307,7 @@ export const CustomerReviewModal: React.FC = () => {
             <textarea
               value={comment}
               onChange={(e) => setComment(e.target.value)}
-              placeholder="Chia sẻ trải nghiệm về độ tươi của hoa, kiểu dáng cắm, tốc độ giao hàng, thái độ shipper hoặc sự hỗ trợ của florist..."
+              placeholder="Chia sẻ trải nghiệm về hương vị món ăn, độ cay/nóng, tốc độ giao hàng, thái độ shipper hoặc sự phục vụ của quán..."
               rows={4}
               maxLength={500}
               required
@@ -315,12 +315,12 @@ export const CustomerReviewModal: React.FC = () => {
             />
           </div>
 
-          {/* Photo Upload (Up to 3 photos of actual flowers) */}
+          {/* Photo Upload (Up to 3 photos of actual dishes) */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <label className="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
                 <Camera className="w-3.5 h-3.5 text-emerald-600" />
-                <span>Ảnh hoa thực tế nhận được</span>
+                <span>Ảnh món ăn thực tế nhận được</span>
                 <span className="text-slate-400 font-normal text-[11px]">(Tối đa 3 ảnh)</span>
               </label>
               <span className="text-[11px] text-slate-500">{images.length}/3 ảnh</span>
@@ -367,7 +367,7 @@ export const CustomerReviewModal: React.FC = () => {
                   }`}
                 >
                   <Upload className="w-4 h-4 text-emerald-600" />
-                  <span>{isUploadingPhoto ? 'Đang nén và tải ảnh...' : '+ Thêm ảnh hoa thực tế'}</span>
+                  <span>{isUploadingPhoto ? 'Đang nén và tải ảnh...' : '+ Thêm ảnh món ăn thực tế'}</span>
                 </label>
               </div>
             )}
@@ -379,7 +379,7 @@ export const CustomerReviewModal: React.FC = () => {
             <div>
               <span className="font-bold">Quy trình kiểm duyệt công khai: </span>
               Để đảm bảo 100% đánh giá là trải nghiệm thực từ khách hàng thật, sau khi gửi, đánh giá sẽ được
-              Ban Quản Trị V&V Florielle kiểm duyệt và duyệt hiển thị lên Trang Chủ trong thời gian sớm nhất.
+              Ban Quản Trị Quán Ăn Vặt VV kiểm duyệt và duyệt hiển thị lên Trang Chủ trong thời gian sớm nhất.
             </div>
           </div>
 

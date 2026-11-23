@@ -1296,7 +1296,7 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
             }`}
           >
             <Calendar className="w-3.5 h-3.5" />
-            <span>📅 Lịch Giao Hoa Theo Khung Giờ</span>
+            <span>📅 Lịch Giao Món Theo Khung Giờ</span>
           </button>
         </div>
 
@@ -1356,7 +1356,7 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
                   </div>
                   <div className="text-xs font-bold text-slate-600 flex items-center gap-3">
                     <span>
-                      <strong className="text-purple-700">{dateOrders.length}</strong> đơn hoa hẹn giờ
+                      <strong className="text-purple-700">{dateOrders.length}</strong> đơn món hẹn giờ
                     </span>
                     <span>•</span>
                     <span>
@@ -1457,9 +1457,9 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
             <div className="space-y-1.5">
               {(rejectModalState.mode === 'ORDER_REJECT'
                 ? [
-                    'Tạm hết loại hoa tươi theo mẫu trong kho',
+                    'Tạm hết nguyên liệu / món ăn trong kho',
                     'Quá tải đơn hỏa tốc trong khung giờ này',
-                    'Địa chỉ giao hoa nằm ngoài bán kính phục vụ',
+                    'Địa chỉ giao món nằm ngoài bán kính phục vụ',
                     'Không liên lạc được với khách để xác nhận'
                   ]
                 : [
@@ -1529,7 +1529,7 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
-              <span className="font-bold text-xs text-slate-800">Ảnh mẫu hoa khách gửi yêu cầu</span>
+              <span className="font-bold text-xs text-slate-800">Ảnh món ăn thực tế khách gửi yêu cầu</span>
               <button
                 type="button"
                 onClick={() => setPreviewSampleImage(null)}
@@ -1539,14 +1539,14 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
               </button>
             </div>
             <div className="rounded-2xl overflow-hidden max-h-96 border border-slate-200">
-              <img src={previewSampleImage} alt="Mẫu hoa yêu cầu" className="w-full h-full object-contain" />
+              <img src={previewSampleImage} alt="Món ăn yêu cầu" className="w-full h-full object-contain" />
             </div>
           </div>
         </div>,
         document.body
       )}
 
-      {/* MODAL IN PHIẾU GIAO HOA NGHỆ THUẬT (Dùng createPortal vào document.body) */}
+      {/* MODAL IN HÓA ĐƠN GIAO MÓN ĂN VẶT VV (Dùng createPortal vào document.body) */}
       {orderToPrint && typeof document !== 'undefined' && createPortal(
         <div className="fixed inset-0 z-[100050] bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 animate-fade-in print:p-0 print:bg-white print:fixed print:inset-0">
           <div className="bg-white rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden border border-slate-200 print:border-none print:shadow-none print:rounded-none max-h-[92vh] flex flex-col printable-delivery-slip">
@@ -1554,7 +1554,7 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
             <div className="p-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between print:hidden print-hide">
               <span className="font-bold text-xs text-slate-700 flex items-center gap-1.5">
                 <Printer className="w-4 h-4 text-purple-700" />
-                <span>Xem Trước &amp; In Phiếu Giao Hoa</span>
+                <span>Xem Trước &amp; In Phiếu Giao Món</span>
               </span>
               <div className="flex items-center gap-2">
                 <button
@@ -1582,20 +1582,20 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
                 <div className="flex items-center justify-center gap-3">
                   <img
                     src={settings.logoVerticalUrl || settings.faviconUrl || '/logo.png'}
-                    alt={settings.name || 'V&V Florielle'}
+                    alt={settings.name || 'Quán Ăn Vặt VV'}
                     className="w-14 h-14 sm:w-16 sm:h-16 object-contain rounded-xl border border-slate-200/80 p-1 bg-white print:border-none shadow-xs shrink-0"
                   />
                   <div className="text-left space-y-0.5">
                     <h3 className="font-black text-sm tracking-wider uppercase text-slate-900">
-                      {settings.name || 'V&V FLORIELLE'}
+                      {settings.name || 'QUÁN ĂN VẶT VV'}
                     </h3>
-                    <p className="text-[10.5px] text-slate-600 font-medium">Tiệm Hoa Nghệ Thuật &amp; Thiết Kế Hoa</p>
+                    <p className="text-[10.5px] text-slate-600 font-medium">Mỳ Cay 7 Cấp Độ • Mỳ Trộn • Lẩu Mini Mang Về</p>
                     <p className="text-[10px] text-slate-500">{settings.address || '105 Doãn Kế Thiện, Mai Dịch, Cầu Giấy, Hà Nội'}</p>
-                    <p className="text-[10px] text-slate-500">Hotline: {settings.hotline || '0906.721.442'} • Web: vvflorielle.vn</p>
+                    <p className="text-[10px] text-slate-500">Hotline: {settings.hotline || '0906.721.442'} • Đặt món ship nóng</p>
                   </div>
                 </div>
                 <div className="pt-2 font-mono font-bold text-base text-purple-900 border-t border-slate-100">
-                  PHIẾU GIAO HOA NGHỆ THUẬT
+                  HÓA ĐƠN GIAO MÓN ĂN VẶT
                 </div>
                 <div className="font-mono text-[11px] text-slate-600">
                   Mã đơn: #{orderToPrint.id} • Ngày tạo: {orderToPrint.createdAt}
@@ -1606,12 +1606,12 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
               <div className="space-y-1.5 border-b border-dashed border-slate-300 pb-3">
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <span className="text-[10px] text-slate-500 block">NGƯỜI ĐẶT HOA:</span>
+                    <span className="text-[10px] text-slate-500 block">NGƯỜI ĐẶT MÓN:</span>
                     <strong className="text-xs">{orderToPrint.senderName}</strong>
                     <span className="block font-mono text-[11px]">{orderToPrint.senderPhone}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-500 block">NGƯỜI NHẬN HOA:</span>
+                    <span className="text-[10px] text-slate-500 block">NGƯỜI NHẬN MÓN:</span>
                     <strong className="text-xs text-emerald-800">{orderToPrint.recipientName}</strong>
                     <span className="block font-mono text-[11px]">{orderToPrint.recipientPhone}</span>
                   </div>
@@ -1632,19 +1632,19 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
 
               {/* Card message */}
               {orderToPrint.cardMessage && (
-                <div className="p-2.5 rounded-xl bg-rose-50/70 border border-rose-100 text-[11px] space-y-0.5">
-                  <span className="font-bold text-rose-800 block">💌 LỜI CHÚC TRÊN THIỆP:</span>
+                <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-100 text-[11px] space-y-0.5">
+                  <span className="font-bold text-amber-800 block">📝 GHI CHÚ MÓN ĂN:</span>
                   <p className="italic text-slate-700">"{orderToPrint.cardMessage}"</p>
                 </div>
               )}
 
               {/* Items Table */}
               <div className="space-y-1.5 border-b border-dashed border-slate-300 pb-3">
-                <span className="text-[10px] font-bold text-slate-500 uppercase">CHI TIẾT MẪU HOA:</span>
+                <span className="text-[10px] font-bold text-slate-500 uppercase">CHI TIẾT MÓN ĂN:</span>
                 <table className="w-full text-left text-[11px]">
                   <thead>
                     <tr className="border-b border-slate-200 text-slate-500">
-                      <th className="py-1">Mẫu hoa</th>
+                      <th className="py-1">Tên món</th>
                       <th className="py-1 text-center">SL</th>
                       <th className="py-1 text-right">Đơn giá</th>
                       <th className="py-1 text-right">T.Tiền</th>
@@ -1666,7 +1666,7 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
               {/* Price summary */}
               <div className="space-y-1 text-xs">
                 <div className="flex justify-between text-slate-600">
-                  <span>Tiền hoa:</span>
+                  <span>Tiền món:</span>
                   <span className="font-mono">{formatPrice(orderToPrint.flowerPrice)}</span>
                 </div>
                 <div className="flex justify-between text-slate-600">
@@ -1704,11 +1704,11 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
               {/* Signature area */}
               <div className="grid grid-cols-2 gap-4 text-center pt-4 text-[11px] text-slate-600">
                 <div className="space-y-8">
-                  <span>Người giao hoa (Shipper)</span>
+                  <span>Người giao hàng (Shipper)</span>
                   <span className="block text-[10px] text-slate-400">(Ký và ghi rõ họ tên)</span>
                 </div>
                 <div className="space-y-8">
-                  <span>Người nhận hoa</span>
+                  <span>Người nhận món</span>
                   <span className="block text-[10px] text-slate-400">(Ký và ghi rõ họ tên)</span>
                 </div>
               </div>
@@ -1771,7 +1771,7 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
         onClose={() => setOrderToConfirmDelivery(null)}
         onConfirm={handleConfirmDeliverySuccess}
         title="Xác Nhận Đã Giao Thành Công"
-        message={`Bạn có chắc chắn mẫu hoa của đơn #${orderToConfirmDelivery?.id} đã được shipper bàn giao tận tay người nhận "${orderToConfirmDelivery?.recipientName}" và thu đủ tiền còn lại (nếu có)? Hệ thống sẽ chuyển trạng thái sang ĐÃ HOÀN THÀNH và tự động cộng điểm thưởng cho khách hàng.`}
+        message={`Bạn có chắc chắn món ăn của đơn #${orderToConfirmDelivery?.id} đã được shipper bàn giao tận tay người nhận "${orderToConfirmDelivery?.recipientName}" và thu đủ tiền còn lại (nếu có)? Hệ thống sẽ chuyển trạng thái sang ĐÃ HOÀN THÀNH và tự động cộng điểm thưởng cho khách hàng.`}
         confirmText="Xác Nhận Đã Giao Thành Công"
         type="info"
       />
@@ -1808,9 +1808,9 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
               <div className="flex flex-wrap gap-1.5 pt-0.5">
                 {[
                   'Khách không nghe máy sau 3 cuộc gọi',
-                  'Khách từ chối nhận hoa / Hủy ngang',
+                  'Khách từ chối nhận món / Hủy ngang',
                   'Địa chỉ giao không chính xác / Không tìm thấy',
-                  'Hoa bị dập nát / Shipper hoàn đơn'
+                  'Món ăn bị đổ vỡ / Shipper hoàn đơn'
                 ].map((sug) => (
                   <button
                     key={sug}
@@ -1831,7 +1831,7 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
                 rows={3}
                 value={failReason}
                 onChange={(e) => setFailReason(e.target.value)}
-                placeholder="Nhập chi tiết lý do shipper không giao được hoa..."
+                placeholder="Nhập chi tiết lý do shipper không giao được món..."
                 className="w-full text-xs p-3 rounded-xl border border-slate-200 focus:border-rose-500 focus:outline-none"
               />
 
@@ -1840,7 +1840,7 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
                 <div className="font-bold flex items-center justify-between">
                   <span className="flex items-center gap-1 text-amber-900">
                     <FileText className="w-3.5 h-3.5 text-amber-700" />
-                    <span>Căn cứ Chính sách Tiệm (Điều 3):</span>
+                    <span>Căn cứ Chính sách Quán (Giao Nhanh &amp; Hủy đơn):</span>
                   </span>
                   <button
                     type="button"
@@ -1855,10 +1855,10 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
                   </button>
                 </div>
                 <p className="text-slate-600 leading-snug">
-                  • <strong>Bảo quản lưu kho:</strong> Mẫu hoa lưu giữ phòng lạnh showroom 12 - 24 giờ.
+                  • <strong>Bảo quản món nóng:</strong> Món ăn chế biến nóng tại quán và giao trong 20-35 phút.
                 </p>
                 <p className="text-slate-600 leading-snug">
-                  • <strong>Đối soát cọc:</strong> Tiệm giữ lại <strong>50% cọc</strong> để bù trừ hoa tươi đã cắm. Nếu khách thanh toán 100% muốn nhận lại tiền thừa, khách cần thanh toán <strong>cước phí vận chuyển thực tế phát sinh</strong>.
+                  • <strong>Đơn COD/Hủy ngang:</strong> Quán ghi nhận lịch sử giao không thành công để hỗ trợ khách hoặc giới hạn COD cho các đơn tiếp theo.
                 </p>
               </div>
             </div>

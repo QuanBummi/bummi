@@ -25,22 +25,22 @@ function doPost(e) {
     // =========================================================================
     if (data.action === "SEND_EMAIL_OTP") {
       var recipient = data.recipient || "traivuho@gmail.com";
-      var subject = data.subject || "✿ [V&V Florielle] Mã OTP Xác Thực Quản Trị Cấp 2";
+      var subject = data.subject || "🍜 [Quán Ăn Vặt VV] Mã OTP Xác Thực Quản Trị Cấp 2";
       var otpCode = data.otpCode || "";
-      var purpose = data.purpose || "Xác thực bảo mật tài khoản tiệm";
-      var storeName = data.storeName || "V&V Florielle Boutique";
+      var purpose = data.purpose || "Xác thực bảo mật tài khoản quán";
+      var storeName = data.storeName || "Quán Ăn Vặt VV";
       var storeHotline = data.storeHotline || "0906.721.442";
       var storeAddress = data.storeAddress || "105 Doãn Kế Thiện, Cầu Giấy, Hà Nội";
-      var storeDomain = data.storeDomain || "https://vvflorielle.pages.dev";
-      var storeLogo = data.storeLogo || "https://vvflorielle.pages.dev/logo.png";
-      var cleanStoreName = (data.storeName || "V&V Florielle").replace(/[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/gu, '').trim() || "V&V Florielle";
+      var storeDomain = data.storeDomain || "https://quananvatvv.pages.dev";
+      var storeLogo = data.storeLogo || "https://quananvatvv.pages.dev/logo.png";
+      var cleanStoreName = (data.storeName || "Quán Ăn Vặt VV").replace(/[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/gu, '').trim() || "Quán Ăn Vặt VV";
 
       var htmlBody = ""
         + "<div style='font-family: Arial, sans-serif; max-width: 520px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 16px; background-color: #ffffff;'>"
         + "  <div style='text-align: center; margin-bottom: 20px;'>"
-        + "    <img src='" + storeLogo + "' alt='V&V Florielle' width='64' height='64' border='0' style='width: 64px; height: 64px; border-radius: 16px; object-fit: cover; display: inline-block; margin-bottom: 12px; border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(4,120,87,0.12);' />"
-        + "    <h2 style='color: #047857; margin: 0; font-size: 20px; font-weight: bold;'>" + cleanStoreName + "</h2>"
-        + "    <p style='color: #64748b; font-size: 13px; margin-top: 4px;'>Tiệm Hoa Nghệ Thuật & Thiết Kế Cao Cấp Hà Nội</p>"
+        + "    <img src='" + storeLogo + "' alt='Quán Ăn Vặt VV' width='64' height='64' border='0' style='width: 64px; height: 64px; border-radius: 16px; object-fit: cover; display: inline-block; margin-bottom: 12px; border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(234,88,12,0.12);' />"
+        + "    <h2 style='color: #ea580c; margin: 0; font-size: 20px; font-weight: bold;'>" + cleanStoreName + "</h2>"
+        + "    <p style='color: #64748b; font-size: 13px; margin-top: 4px;'>Thiên Đường Ăn Vặt & Món Ngon Nóng Hổi Hà Nội</p>"
         + "  </div>"
         + "  <div style='background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 18px; text-align: center; margin-bottom: 20px;'>"
         + "    <p style='color: #166534; font-size: 14px; margin: 0 0 10px 0; font-weight: bold;'>MÃ XÁC THỰC BẢO MẬT (OTP 2FA)</p>"
@@ -84,7 +84,7 @@ function doPost(e) {
       }
     }
     if (!rootFolder) {
-      var rootFolderName = "V&V Florielle - Kho Biên Lai Cọc";
+      var rootFolderName = "Quán Ăn Vặt VV - Kho Biên Lai Cọc";
       var rootFolders = DriveApp.getFoldersByName(rootFolderName);
       rootFolder = rootFolders.hasNext() ? rootFolders.next() : DriveApp.createFolder(rootFolderName);
     }
@@ -349,7 +349,7 @@ export function archiveExpiredBills(
  */
 export function exportBillsBackupJson(orders: Order[]): void {
   const exportData = {
-    appName: 'V&V Florielle Boutique',
+    appName: 'Quán Ăn Vặt VV',
     exportedAt: new Date().toLocaleString('vi-VN'),
     ordersCount: orders.length,
     orders: orders.map((o) => ({
@@ -374,7 +374,7 @@ export function exportBillsBackupJson(orders: Order[]): void {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `VVFlorielle_SaoLuu_BienLai_${new Date().toISOString().split('T')[0]}.json`;
+  a.download = `VVAnVat_SaoLuu_BienLai_${new Date().toISOString().split('T')[0]}.json`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
@@ -408,7 +408,7 @@ export function formatBytes(bytes: number): string {
  */
 export function exportArchivedProductsBackupJson(archivedProducts: ArchivedFlowerProduct[]): void {
   const exportData = {
-    appName: 'V&V Florielle Boutique - Kho Bản Nháp & Đã Xóa',
+    appName: 'Quán Ăn Vặt VV - Kho Bản Nháp & Đã Xóa',
     exportedAt: new Date().toLocaleString('vi-VN'),
     count: archivedProducts.length,
     items: archivedProducts
@@ -419,7 +419,7 @@ export function exportArchivedProductsBackupJson(archivedProducts: ArchivedFlowe
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `VVFlorielle_KhoLuuTru_DaXoa_${new Date().toISOString().split('T')[0]}.json`;
+  a.download = `VVAnVat_KhoLuuTru_DaXoa_${new Date().toISOString().split('T')[0]}.json`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);

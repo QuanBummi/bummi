@@ -3,10 +3,10 @@ import { Order, FlowerProduct } from '../types';
 export const NEON_API_BASE = 'https://vvflorielle-api.onrender.com/api';
 
 /**
- * Kiểm tra xem hiện tại có nằm trong Khung Giờ Mở Cửa của Tiệm Hoa hay không
+ * Kiểm tra xem hiện tại có nằm trong Khung Giờ Mở Cửa của Quán Ăn Vặt hay không
  * (Theo giờ Hà Nội / Việt Nam UTC+7):
- * - Giờ mở cửa hoạt động: 07:00 - 22:30 hàng ngày.
- * - Giờ đóng cửa ban đêm: 22:30 - 07:00 sáng hôm sau.
+ * - Giờ mở cửa hoạt động: 09:00 - 23:00 hàng ngày.
+ * - Giờ đóng cửa ban đêm: 23:00 - 09:00 sáng hôm sau.
  */
 export function isStoreOperatingHours(): boolean {
   try {
@@ -15,13 +15,13 @@ export function isStoreOperatingHours(): boolean {
     const [h, m] = vnTimeStr.split(':').map((v) => parseInt(v, 10));
     const currentMinutes = h * 60 + (m || 0);
 
-    const openMinutes = 7 * 60;          // 07:00 sáng
-    const closeMinutes = 22 * 60 + 30;   // 22:30 tối
+    const openMinutes = 9 * 60;          // 09:00 sáng
+    const closeMinutes = 23 * 60;        // 23:00 tối
 
     return currentMinutes >= openMinutes && currentMinutes <= closeMinutes;
   } catch {
     const h = new Date().getHours();
-    return h >= 7 && h <= 22;
+    return h >= 9 && h <= 23;
   }
 }
 
@@ -31,7 +31,7 @@ export function isStoreOperatingHours(): boolean {
  * - BẤT KỲ KHI NÀO CÓ KHÁCH VÀO WEB (Dù ban ngày hay nửa đêm):
  *   Ngay giây đầu tiên khách mở trang, hệ thống lập tức gửi tín hiệu ngầm đánh thức máy chủ Render
  *   thức dậy ngay từ đầu.
- * - Trong suốt thời gian khách ngắm hoa, chọn mẫu, ghi thiệp (1 - 2 phút), máy chủ đã hoàn toàn thức dậy
+ * - Trong suốt thời gian khách ngắm món, chọn đồ ăn, thêm giỏ hàng (1 - 2 phút), máy chủ đã hoàn toàn thức dậy
  *   và sẵn sàng tiếp nhận đơn mượt mà mà khách không hề phải chờ đợi.
  * - KHI KHÔNG CÓ AI TRUY CẬP (như ban đêm không có khách):
  *   Hệ thống không spam ping vô ích, máy chủ Render sẽ tự động ngủ để bảo tồn 100% tài nguyên miễn phí.
@@ -164,7 +164,7 @@ export async function fetchNeonOrders(): Promise<Order[]> {
         items: Array.isArray(item.items) && item.items.length > 0 ? item.items : [
           {
             productId: item.productId || 'VV-108',
-            productName: item.productName || 'Bó Hoa Tươi V&V Florielle',
+            productName: item.productName || 'Món Ăn Vặt Quán VV',
             price: totalAmount,
             quantity: 1,
             ribbonColor: item.recipe?.ribbon || 'Satin Champagne',
@@ -210,12 +210,12 @@ export async function fetchNeonProducts(): Promise<FlowerProduct[]> {
     return list.map((item: any): FlowerProduct => ({
       id: item.id,
       name: item.name,
-      categoryId: item.categoryId || item.category || 'sinh-nhat',
+      categoryId: item.categoryId || item.category || 'my-cay',
       price: Number(item.price || item.basePrice || 0),
       originalPrice: item.originalPrice ? Number(item.originalPrice) : undefined,
       tag: item.tag || item.badge,
       imageUrl: item.imageUrl || (Array.isArray(item.images) && item.images[0]) || '/products/fl-01.webp',
-      flowerTypes: Array.isArray(item.flowerTypes) ? item.flowerTypes : [item.components?.mainFlowers || 'Hoa tươi chọn lọc'].filter(Boolean),
+      flowerTypes: Array.isArray(item.flowerTypes) ? item.flowerTypes : [item.components?.mainFlowers || 'Món ngon chọn lọc'].filter(Boolean),
       description: item.description || '',
       meaning: item.meaning || item.description || '',
       gradientTheme: item.gradientTheme || {

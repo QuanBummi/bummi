@@ -153,19 +153,8 @@ export const ProductDetailModal: React.FC = () => {
 
               {/* Khung nhãn món ăn đặc biệt */}
               {selectedProduct.tag && (
-                <div className="absolute top-3 left-3 z-10 pointer-events-none">
+                <div className="absolute top-3 left-3 z-10 pointer-events-none max-w-[85%]">
                   <PeachBlossomTag tag={selectedProduct.tag} size="md" />
-                </div>
-              )}
-
-              {/* Khung trạng thái vận hành bên phải */}
-              {selectedProduct.fulfillmentType !== 'NONE' && (
-                <div className="absolute top-3 right-3 z-10 pointer-events-none">
-                  {selectedProduct.fulfillmentType === 'SAN_GIAO' ? (
-                    <PeachBlossomTag tag="Sẵn Ship" theme="emerald" size="sm" iconPosition="right" />
-                  ) : (
-                    <PeachBlossomTag tag="Nấu Nóng" theme="rose" size="sm" iconPosition="right" />
-                  )}
                 </div>
               )}
             </div>

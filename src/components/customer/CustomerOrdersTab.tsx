@@ -375,7 +375,7 @@ export const CustomerOrdersTab: React.FC<CustomerOrdersTabProps> = ({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
-              <span className="font-bold text-xs text-slate-800">Ảnh mẫu hoa yêu cầu thiết kế</span>
+              <span className="font-bold text-xs text-slate-800">Ảnh món ăn yêu cầu đặc biệt</span>
               <button
                 type="button"
                 onClick={() => setPreviewSampleImage(null)}
@@ -385,7 +385,7 @@ export const CustomerOrdersTab: React.FC<CustomerOrdersTabProps> = ({
               </button>
             </div>
             <div className="rounded-2xl overflow-hidden max-h-96 border border-slate-200">
-              <img src={previewSampleImage} alt="Mẫu hoa yêu cầu" className="w-full h-full object-contain" />
+              <img src={previewSampleImage} alt="Món ăn yêu cầu" className="w-full h-full object-contain" />
             </div>
           </div>
         </div>

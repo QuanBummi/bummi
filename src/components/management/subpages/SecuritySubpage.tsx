@@ -506,7 +506,7 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
               <span>Tài Khoản Ngân Hàng &amp; Mã QR Thanh Toán</span>
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
-              Cấu hình thông tin tài khoản thụ hưởng và mã QR chuyển khoản khi khách đặt hoa.
+              Cấu hình thông tin tài khoản thụ hưởng và mã QR chuyển khoản khi khách đặt món.
             </p>
           </div>
           <div className="shrink-0 flex items-center gap-2">
@@ -557,7 +557,7 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
               required
               value={bankHolder}
               onChange={(e) => setBankHolder(e.target.value.toUpperCase())}
-              placeholder="Ví dụ: V&V FLORIELLE"
+              placeholder="Ví dụ: QUAN AN VAT VV"
               className="glass-input w-full text-xs py-2 uppercase font-bold rounded-xl text-slate-900 bg-white"
             />
           </div>
@@ -572,7 +572,7 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
                 <span>Phương Thức Hiển Thị Mã QR Cho Người Mua Quét Cọc</span>
               </span>
               <p className="text-[11px] text-slate-500">
-                Lựa chọn cơ chế sinh mã QR khi khách bấm đặt hoa tại giỏ hàng
+                Lựa chọn cơ chế sinh mã QR khi khách bấm đặt món tại giỏ hàng
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -1161,7 +1161,7 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
               </button>
             </div>
             <span className="text-[10px] text-slate-400 mt-1 block">
-              Khóa này được dùng chung cho cả 2 tính năng: <strong>AI đọc biên lai tự duyệt cọc</strong> và <strong>Trợ lý ảo Flori tư vấn hoa thông minh</strong> (Hạn mức miễn phí: 1.500 lượt/ngày).
+              Khóa này được dùng chung cho cả 2 tính năng: <strong>AI đọc biên lai tự duyệt cọc</strong> và <strong>Trợ lý Bé Bếp VV tư vấn món ăn thông minh</strong> (Hạn mức miễn phí: 1.500 lượt/ngày).
             </span>
           </div>
 
@@ -1191,7 +1191,7 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
                 <span>Bật AI Tự Động Quét Bill &amp; Duyệt Cọc VietQR</span>
               </label>
               <p className="text-[11px] text-purple-800/80">
-                Khi khách hàng tải ảnh biên lai VietQR, Gemini AI sẽ tự động đọc ảnh và chuyển đơn sang &quot;Đang cắm hoa&quot;
+                Khi khách hàng tải ảnh biên lai VietQR, Gemini AI sẽ tự động đọc ảnh và chuyển đơn sang &quot;Bếp đang nấu món&quot;
               </p>
             </div>
             <label className="relative inline-flex items-center cursor-pointer shrink-0">

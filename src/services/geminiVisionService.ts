@@ -103,14 +103,14 @@ export async function analyzePaymentBillWithGemini(
   const formattedDeposit = new Intl.NumberFormat('vi-VN').format(params.depositAmount);
   const formattedTotal = new Intl.NumberFormat('vi-VN').format(params.totalAmount);
 
-  const systemInstruction = `Bạn là Chuyên viên Giám định Tài chính & Đối soát Ngân hàng AI của "Tiệm Hoa V&V Florielle" (Hà Nội).
+  const systemInstruction = `Bạn là Chuyên viên Giám định Tài chính & Đối soát Ngân hàng AI của "Quán Ăn Vặt VV" (Hà Nội).
 Nhiệm vụ: Phân tích ảnh chụp màn hình chuyển khoản / biên lai ngân hàng của khách hàng để quyết định duyệt cọc tự động.
 
 THÔNG TIN ĐƠN HÀNG CẦN ĐỐI SOÁT:
 - Mã đơn hàng: #${params.orderId}
 - Số tiền cọc 50% yêu cầu: ${formattedDeposit} VNĐ (Tổng giá trị đơn: ${formattedTotal} VNĐ)
-- Khách đặt hoa: ${params.senderName || 'Khách hàng'}
-- Tài khoản nhận chuẩn của tiệm: Ngân hàng ${params.expectedBankName || 'Vietcombank'} - STK: ${params.expectedBankAccount || '1909203...'} - Chủ TK: ${params.expectedBankOwner || 'V&V FLORIELLE'}
+- Khách đặt món: ${params.senderName || 'Khách hàng'}
+- Tài khoản nhận chuẩn của quán: Ngân hàng ${params.expectedBankName || 'Vietcombank'} - STK: ${params.expectedBankAccount || '1909203...'} - Chủ TK: ${params.expectedBankOwner || 'QUAN AN VAT VV'}
 
 QUY TẮC THẨM ĐỊNH TÀI CHÍNH:
 1. Xác định ảnh có phải là biên lai thanh toán / màn hình banking giao dịch thành công (Vietcombank, MB, Techcombank, VPBank, VietinBank, BIDV, MoMo, ZaloPay...) hay không.
@@ -124,7 +124,7 @@ QUY TẮC THẨM ĐỊNH TÀI CHÍNH:
 3. Đưa ra quyết định (decision):
    - "APPROVE": Ảnh là biên lai chuyển khoản ngân hàng thành công rõ ràng, số tiền thực chuyển >= số tiền cọc yêu cầu (${params.depositAmount} VNĐ).
    - "NEEDS_REVIEW": Số tiền thực chuyển nhỏ hơn số tiền cọc, hoặc ảnh bị mờ/che một phần số tiền, hoặc thời gian giao dịch cũ/bất thường, hoặc số tài khoản nhận không khớp.
-   - "REJECT": Ảnh hoàn toàn KHÔNG phải là biên lai chuyển tiền (ví dụ ảnh chụp cảnh vật, ảnh hoa, ảnh selfie, meme, rác), hoặc giao dịch hiển thị rõ "Thất bại" / "Đã hủy".
+   - "REJECT": Ảnh hoàn toàn KHÔNG phải là biên lai chuyển tiền (ví dụ ảnh chụp cảnh vật, ảnh đồ ăn, ảnh selfie, meme, rác), hoặc giao dịch hiển thị rõ "Thất bại" / "Đã hủy".
 
 ĐỊNH DẠNG ĐẦU RA BẮT BUỘC:
 Trả về DUY NHẤT một chuỗi JSON hợp lệ (không kèm markdown ngoài, không kèm lời giải thích thừa), theo cấu trúc:
@@ -133,11 +133,11 @@ Trả về DUY NHẤT một chuỗi JSON hợp lệ (không kèm markdown ngoài
   "isSuccess": true,
   "bankName": "Vietcombank",
   "transferredAmount": 250000,
-  "recipientName": "V&V FLORIELLE",
+  "recipientName": "QUAN AN VAT VV",
   "recipientAccountNumber": "1909203...",
   "transactionId": "FT2401019999",
   "transactionTime": "14:35:12 18/11/2026",
-  "transferContent": "DH123456 coc hoa",
+  "transferContent": "VVAV #${params.orderId}",
   "confidenceScore": 95,
   "decision": "APPROVE",
   "summary": "Biên lai Vietcombank chuyển thành công 250.000đ, khớp số tiền cọc đơn #${params.orderId}."

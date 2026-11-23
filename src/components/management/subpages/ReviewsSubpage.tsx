@@ -200,7 +200,7 @@ export const ReviewsSubpage: React.FC = () => {
               Quản Lý Đánh Giá Khách Hàng
             </h2>
             <p className="text-slate-500 text-xs sm:text-sm mt-1">
-              Kiểm duyệt đánh giá của khách mua hoa, duyệt hiển thị lên trang chủ, ghim nổi bật và trả lời cảm ơn.
+              Kiểm duyệt đánh giá của khách mua món, duyệt hiển thị lên trang chủ, ghim nổi bật và trả lời cảm ơn.
             </p>
           </div>
 
@@ -471,7 +471,7 @@ export const ReviewsSubpage: React.FC = () => {
                     <div className="pt-2">
                       <div className="text-[11px] font-semibold text-slate-500 mb-1.5 flex items-center gap-1">
                         <Camera className="w-3 h-3 text-emerald-600" />
-                        <span>Ảnh hoa thực tế gửi kèm ({review.images.length} ảnh):</span>
+                        <span>Ảnh món ăn thực tế gửi kèm ({review.images.length} ảnh):</span>
                       </div>
                       <div className="flex items-center gap-2 overflow-x-auto py-1">
                         {review.images.map((img, idx) => (
@@ -480,7 +480,7 @@ export const ReviewsSubpage: React.FC = () => {
                             onClick={() => setZoomImage(img)}
                             className="relative w-20 h-20 rounded-xl overflow-hidden border border-slate-200 shrink-0 cursor-pointer group bg-slate-100"
                           >
-                            <img src={img} alt="Ảnh hoa" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                            <img src={img} alt="Ảnh món ăn" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
                             <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-[9px] font-bold">
                               🔍
                             </div>
@@ -491,14 +491,14 @@ export const ReviewsSubpage: React.FC = () => {
                   )}
                 </div>
 
-                {/* Florist Admin Reply Section */}
+                {/* Admin Reply Section */}
                 <div className="pt-3 border-t border-slate-100">
                   {review.adminReply && !isReplying ? (
                     <div className="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200/80 text-xs text-slate-700 flex items-start justify-between gap-3">
                       <div className="space-y-1">
                         <div className="font-bold text-emerald-800 flex items-center gap-1.5">
                           <Store className="w-3.5 h-3.5 text-emerald-600" />
-                          <span>Phản hồi từ V&V Florielle:</span>
+                          <span>Phản hồi từ Quán Ăn Vặt VV:</span>
                           {review.adminRepliedAt && (
                             <span className="text-[10px] text-slate-400 font-normal">
                               ({review.adminRepliedAt})
@@ -519,12 +519,12 @@ export const ReviewsSubpage: React.FC = () => {
                     <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                       <label className="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
                         <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>Viết phản hồi công khai của tiệm hoa:</span>
+                        <span>Viết phản hồi công khai của quán:</span>
                       </label>
                       <textarea
                         value={replyText}
                         onChange={(e) => setReplyText(e.target.value)}
-                        placeholder="Ví dụ: V&V Florielle xin cảm ơn quý khách đã tin tưởng và ủng hộ tiệm ạ! Chúc quý khách luôn vui vẻ và hạnh phúc nha! 🌸"
+                        placeholder="Ví dụ: Quán Ăn Vặt VV xin cảm ơn quý khách đã tin tưởng và ủng hộ quán ạ! Chúc quý khách ăn ngon miệng nha! 🍜"
                         rows={2}
                         className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
                       />
@@ -757,12 +757,12 @@ export const ReviewsSubpage: React.FC = () => {
               </div>
 
               <div className="space-y-1">
-                <label className="font-bold text-slate-700">Mẫu hoa khách đã đặt</label>
+                <label className="font-bold text-slate-700">Món ăn khách đã đặt</label>
                 <input
                   type="text"
                   value={manualProduct}
                   onChange={(e) => setManualProduct(e.target.value)}
-                  placeholder="Ví dụ: Bó Hoa Hồng Ecuador Đỏ Say Đắm"
+                  placeholder="Ví dụ: Mỳ Cay Hải Sản Cấp 3"
                   className="w-full px-3 py-2 rounded-xl border border-slate-200"
                 />
               </div>
@@ -773,7 +773,7 @@ export const ReviewsSubpage: React.FC = () => {
                   type="text"
                   value={manualTitle}
                   onChange={(e) => setManualTitle(e.target.value)}
-                  placeholder="Ví dụ: Hoa rất tươi và giao nhanh"
+                  placeholder="Ví dụ: Món ăn rất ngon, nóng hổi và giao nhanh"
                   className="w-full px-3 py-2 rounded-xl border border-slate-200"
                 />
               </div>
@@ -794,7 +794,7 @@ export const ReviewsSubpage: React.FC = () => {
               <div className="space-y-2">
                 <label className="font-bold text-slate-700 flex items-center gap-1.5">
                   <Camera className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>Ảnh hoa thực tế (tối đa 3 ảnh)</span>
+                  <span>Ảnh món ăn thực tế (tối đa 3 ảnh)</span>
                 </label>
                 {manualImages.length > 0 && (
                   <div className="flex gap-2">
@@ -886,7 +886,7 @@ export const ReviewsSubpage: React.FC = () => {
             >
               ✕
             </button>
-            <img src={zoomImage} alt="Ảnh hoa phóng to" className="w-full h-auto max-h-[80vh] object-contain rounded-2xl" />
+            <img src={zoomImage} alt="Ảnh món ăn phóng to" className="w-full h-auto max-h-[80vh] object-contain rounded-2xl" />
           </div>
         </div>
       )}

@@ -96,31 +96,30 @@ const GOOGLE_FONTS_MAP: Record<string, string> = {
 export const applyTheme = (config: ThemeConfig) => {
   if (typeof document === 'undefined') return;
 
-  const primary = config.primaryColor?.trim() || '#059669';
-  const secondary = config.secondaryColor?.trim() || adjustBrightness(primary, -15);
-  const font = config.fontFamily?.trim() || 'Plus Jakarta Sans';
+  const primary = config.primaryColor?.trim() || '#ea580c';
+  const secondary = config.secondaryColor?.trim() || '#f97316';
+  const font = config.fontFamily?.trim() || 'Montserrat';
 
-  const rgb = hexToRgb(primary) || { r: 5, g: 150, b: 105 };
-  const light = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.08)`;
+  const rgb = hexToRgb(primary) || { r: 234, g: 88, b: 12 };
+  const light = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.1)`;
   const borderGentle = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.35)`;
-  const glow = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.28)`;
-  const subtle = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.04)`;
+  const glow = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.35)`;
+  const subtle = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.05)`;
 
-  // Tinh chỉnh gam màu ngọc lục bảo (Emerald Jewel Tone) theo chuẩn nút "Tất cả" ở bộ lọc khoảng giá (Ảnh 3):
-  // Đậm đà, tươi sáng vừa phải, nổi bật chữ trắng tinh tế, TUYỆT ĐỐI KHÔNG CHÓI / KHÔNG NEON.
+  // Tinh chỉnh gam màu cam rực rỡ tươi mới, ngon miệng theo chuẩn nút "Tất cả" (Ảnh 3)
+  // Tuyệt đối không để độ sáng bị dìm xuống 30-34% thành màu nâu sẫm/nâu đất.
   const hsl = hexToHsl(primary);
-  // Giới hạn độ bão hòa (Saturation) tối đa 80% để loại bỏ hoàn toàn ánh neon chói gắt
-  const jewelSat = Math.min(hsl.s, 80);
-  // Chân màu đậm đà (31-34% lightness) như #059669
-  const jewelBaseLight = Math.max(30, Math.min(34, hsl.l));
-  // Đầu màu sáng hơn chút (40-43% lightness) như #10b981
-  const jewelBrightLight = Math.min(43, jewelBaseLight + 8);
+  const isWarmOrangeOrRed = hsl.h <= 45 || hsl.h >= 340;
 
-  const jewelSolid = hslToHex(hsl.h, jewelSat, jewelBaseLight);       // Đậm đà nền (#059669)
-  const jewelBright = hslToHex(hsl.h, jewelSat, jewelBrightLight);    // Sáng hơn một chút (#10b981)
-  const jewelDeep = adjustBrightness(jewelSolid, -12);               // Hover sâu hơn (#047857)
+  // Giữ màu cam vàng tươi ngon mắt (50% - 55% lightness)
+  const jewelBaseLight = isWarmOrangeOrRed ? 48 : Math.max(30, Math.min(38, hsl.l));
+  const jewelBrightLight = isWarmOrangeOrRed ? 56 : Math.min(48, jewelBaseLight + 8);
+
+  const jewelSolid = hslToHex(hsl.h, Math.max(hsl.s, 85), jewelBaseLight);       // Màu cam nền ấm áp (#ea580c)
+  const jewelBright = hslToHex(hsl.h, Math.max(hsl.s, 90), jewelBrightLight);    // Màu cam tươi sáng (#f97316)
+  const jewelDeep = adjustBrightness(jewelSolid, -10);                           // Hover đậm hơn một chút (#c2410c)
   const jewelRgb = hexToRgb(jewelSolid) || rgb;
-  const jewelGlow = `rgba(${jewelRgb.r}, ${jewelRgb.g}, ${jewelRgb.b}, 0.28)`;
+  const jewelGlow = `rgba(${jewelRgb.r}, ${jewelRgb.g}, ${jewelRgb.b}, 0.38)`;
 
   // 1. Ensure Google Font is loaded dynamically
   if (GOOGLE_FONTS_MAP[font]) {
@@ -173,12 +172,12 @@ export const applyTheme = (config: ThemeConfig) => {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace !important;
     }
 
-    /* Primary CTA Buttons across storefront & admin */
+    /* Primary CTA Buttons across storefront & admin (Chuẩn cam vàng tươi sáng như nút Tất cả - Ảnh 3) */
     .btn-primary {
       background: linear-gradient(135deg, ${jewelBright} 0%, ${jewelSolid} 100%) !important;
       color: #ffffff !important;
-      box-shadow: 0 4px 14px ${jewelGlow}, inset 0 1px 1px 0 rgba(255, 255, 255, 0.4) !important;
-      border: 1px solid rgba(255, 255, 255, 0.35) !important;
+      box-shadow: 0 4px 14px ${jewelGlow}, inset 0 1px 1px 0 rgba(255, 255, 255, 0.45) !important;
+      border: 1px solid rgba(255, 255, 255, 0.45) !important;
     }
 
     .btn-primary:hover {
@@ -206,8 +205,8 @@ export const applyTheme = (config: ThemeConfig) => {
     .btn-buy-now {
       background: linear-gradient(135deg, ${jewelBright} 0%, ${jewelSolid} 100%) !important;
       color: #ffffff !important;
-      box-shadow: 0 4px 12px ${jewelGlow}, inset 0 1px 1px 0 rgba(255, 255, 255, 0.4) !important;
-      border: 1px solid rgba(255, 255, 255, 0.3) !important;
+      box-shadow: 0 4px 12px ${jewelGlow}, inset 0 1px 1px 0 rgba(255, 255, 255, 0.45) !important;
+      border: 1px solid rgba(255, 255, 255, 0.35) !important;
       transition: all 0.2s ease !important;
     }
     .btn-buy-now:hover {
@@ -215,12 +214,12 @@ export const applyTheme = (config: ThemeConfig) => {
       box-shadow: 0 6px 16px ${jewelGlow} !important;
     }
 
-    /* Large "Xem thêm tất cả 54 mẫu hoa" Button (Ảnh 1 & 2) */
+    /* Large "Xem thêm tất cả món" Button */
     .btn-view-all-flowers {
       background: linear-gradient(135deg, ${jewelBright} 0%, ${jewelSolid} 100%) !important;
       color: #ffffff !important;
-      box-shadow: 0 6px 18px ${jewelGlow}, inset 0 1px 1px 0 rgba(255, 255, 255, 0.4) !important;
-      border: 1px solid rgba(255, 255, 255, 0.35) !important;
+      box-shadow: 0 6px 18px ${jewelGlow}, inset 0 1px 1px 0 rgba(255, 255, 255, 0.45) !important;
+      border: 1px solid rgba(255, 255, 255, 0.4) !important;
       transition: all 0.2s ease !important;
     }
     .btn-view-all-flowers:hover {
@@ -300,12 +299,12 @@ export const applyTheme = (config: ThemeConfig) => {
       color: #ffffff !important;
     }
 
-    /* Active Category Filter Pill (Chuẩn màu ngọc lục bảo sang trọng theo nút Tất Cả khoảng giá - Ảnh 3) */
+    /* Active Category Filter Pill (Chuẩn màu cam rực rỡ tươi mới theo nút Tất Cả khoảng giá - Ảnh 3) */
     .active-category-pill {
-      background: linear-gradient(135deg, ${jewelBright} 0%, ${jewelSolid} 100%) !important;
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 50%, #f59e0b 100%) !important;
       color: #ffffff !important;
-      border: 1px solid rgba(255, 255, 255, 0.45) !important;
-      box-shadow: 0 4px 14px ${jewelGlow}, inset 0 1px 1px 0 rgba(255, 255, 255, 0.45) !important;
+      border: 1px solid rgba(255, 255, 255, 0.5) !important;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.4), inset 0 1px 1px 0 rgba(255, 255, 255, 0.6) !important;
       font-weight: 800 !important;
     }
     .active-category-pill svg {

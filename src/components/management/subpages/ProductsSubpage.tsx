@@ -75,7 +75,7 @@ const ProductThumbnail: React.FC<{
             <Flower2 className="w-5 h-5 animate-pulse" />
           </div>
           <span className="text-[10px] font-bold text-emerald-950 line-clamp-1">{name}</span>
-          <span className="text-[9px] text-emerald-700/80">V&amp;V Florielle Studio</span>
+          <span className="text-[9px] text-orange-700/80">Quán Ăn Vặt VV Studio</span>
         </div>
       )}
 
@@ -88,7 +88,7 @@ const ProductThumbnail: React.FC<{
         )}
         {!isAvailable && (
           <span className="bg-slate-800/90 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full shadow-sm">
-            Tạm hết hoa
+            Tạm hết món
           </span>
         )}
       </div>
@@ -114,7 +114,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
   onOpenBulkDiscount,
   deleteProduct,
   formatPrice,
-  title = 'Quản Lý Danh Mục & Mẫu Hoa Tươi'
+  title = 'Quản Lý Thực Đơn & Món Ăn Vặt'
 }) => {
   const {
     archivedProducts,
@@ -128,7 +128,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
     batchUpdateProductFulfillmentType
   } = useStore();
 
-  // Multi-selection state cho mẫu hoa đang bán
+  // Multi-selection state cho món ăn đang bán
   const [selectedActiveProductIds, setSelectedActiveProductIds] = useState<string[]>([]);
 
   // Modal Popup Nổi Quản Lý Bản Nháp & Kho Đã Xóa
@@ -174,7 +174,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
     return matchesSearch && matchesCategory;
   });
 
-  // Phân trang danh mục mẫu hoa
+  // Phân trang danh mục món ăn
   const totalPages =
     catalogPageSize === 'ALL'
       ? 1
@@ -224,7 +224,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
   // Export Active Catalog CSV
   const handleExportCatalogCsv = () => {
     if (filteredProducts.length === 0) return;
-    const headers = ['Mã Hoa', 'Tên Mẫu Hoa', 'Danh Mục', 'Giá Bán (VNĐ)', 'Giá Gốc (VNĐ)', 'Hoa Thành Phần', 'Huy Hiệu/Tag', 'Trạng Thái', 'Số Ảnh'];
+    const headers = ['Mã Món', 'Tên Món Ăn', 'Danh Mục', 'Giá Bán (VNĐ)', 'Giá Gốc (VNĐ)', 'Thành Phần / Topping', 'Huy Hiệu/Tag', 'Trạng Thái', 'Số Ảnh'];
     const rows = filteredProducts.map((p) => [
       `"${p.id}"`,
       `"${p.name}"`,
@@ -233,7 +233,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
       `"${p.originalPrice || p.price}"`,
       `"${(p.flowerTypes || []).join('; ')}"`,
       `"${p.tag || ''}"`,
-      `"${p.isAvailable !== false ? 'Còn hoa' : 'Tạm hết'}"`,
+      `"${p.isAvailable !== false ? 'Còn món' : 'Tạm hết'}"`,
       `"${p.imageUrl ? 1 : 0}"`
     ].join(','));
 
@@ -242,7 +242,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `Bang_Gia_Hoa_Tuoi_VVFlorielle_${new Date().toISOString().split('T')[0]}.csv`;
+    link.download = `Thuc_Don_Mon_An_QuanAnVatVV_${new Date().toISOString().split('T')[0]}.csv`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -307,8 +307,8 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
           <ArrowLeft className="w-4 h-4" />
         </button>
         <div className="text-center mx-auto px-2">
-          <small className="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-emerald-800">
-            KHO HOA TƯƠI &amp; BẢNG GIÁ
+          <small className="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-orange-800">
+            THỰC ĐƠN MÓN ĂN &amp; BẢNG GIÁ
           </small>
           <h2 className="font-extrabold text-sm sm:text-lg text-slate-900 tracking-tight">
             {title}
@@ -324,7 +324,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
           type="button"
           onClick={() => setIsArchiveModalOpen(true)}
           className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-gradient-to-r from-orange-50 via-amber-50 to-rose-50 border border-orange-200 hover:border-orange-400 text-orange-950 font-bold text-xs shadow-2xs hover:shadow-xs transition-all cursor-pointer group"
-          title="Mở kho Bản Nháp & Quản lý mẫu hoa đã xóa (sao lưu Google Drive, phục hồi)"
+          title="Mở kho Bản Nháp & Quản lý món ăn đã xóa (sao lưu Google Drive, phục hồi)"
         >
           <Archive className="w-3.5 h-3.5 text-orange-600 group-hover:scale-110 transition-transform shrink-0" />
           <span>Bản Nháp</span>
@@ -335,7 +335,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
           )}
         </button>
 
-        {/* Các nút thao tác kho hoa: Xuất CSV, Giảm Giá, Thêm Mới */}
+        {/* Các nút thao tác thực đơn: Xuất CSV, Giảm Giá, Thêm Mới */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 flex-wrap justify-end">
           {/* Export Catalog CSV */}
           <button
@@ -345,7 +345,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
             className={`btn-secondary text-xs py-1.5 sm:py-2 px-2.5 sm:px-3 rounded-xl flex items-center gap-1.5 cursor-pointer text-emerald-800 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition-colors shadow-2xs font-bold ${
               filteredProducts.length === 0 ? 'opacity-50 cursor-not-allowed' : ''
             }`}
-            title="Xuất bảng giá và danh mục mẫu hoa ra file CSV Excel"
+            title="Xuất bảng giá và danh mục món ăn ra file CSV Excel"
           >
             <Download className="w-3.5 h-3.5 text-emerald-600" />
             <span className="hidden sm:inline">Xuất Bảng Giá ({filteredProducts.length})</span>
@@ -357,7 +357,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
             type="button"
             onClick={onOpenBulkDiscount}
             className="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-gradient-to-r from-rose-50 via-amber-50 to-orange-50 border border-rose-200/90 hover:border-rose-400 text-rose-800 hover:text-rose-900 font-bold text-xs shadow-2xs transition-all cursor-pointer hover:shadow-sm"
-            title="Thiết lập sự kiện giảm giá đồng loạt theo % cho toàn bộ kho hoa hoặc từng danh mục dịp lễ"
+            title="Thiết lập sự kiện giảm giá đồng loạt theo % cho toàn bộ thực đơn hoặc từng danh mục"
           >
             <Percent className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-rose-600" />
             <span className="hidden sm:inline">Sự Kiện Giảm Giá</span>
@@ -371,14 +371,14 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
             className="btn-primary text-xs py-1.5 sm:py-2 px-3 sm:px-4 rounded-xl flex items-center gap-1.5 shadow-md cursor-pointer font-bold"
           >
             <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-            <span className="hidden sm:inline">Thêm Mẫu Hoa Mới</span>
-            <span className="sm:hidden">Thêm Hoa</span>
+            <span className="hidden sm:inline">Thêm Món Ăn Mới</span>
+            <span className="sm:hidden">Thêm Món</span>
           </button>
         </div>
       </div>
 
       {/* ========================================================================= */}
-      {/* DANH SÁCH MẪU HOA ĐANG MỞ BÁN (ACTIVE PRODUCTS CATALOG) */}
+      {/* DANH SÁCH MÓN ĂN ĐANG MỞ BÁN (ACTIVE PRODUCTS CATALOG) */}
       {/* ========================================================================= */}
       <div className="space-y-4 animate-in fade-in duration-150">
           {/* Control & Search Row */}
@@ -390,12 +390,12 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Tìm theo tên mẫu hoa hoặc hoa thành phần..."
+                placeholder="Tìm theo tên món ăn hoặc thành phần topping..."
                 className="w-full !pl-10 !pr-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-medium focus:border-emerald-500 focus:outline-none"
               />
             </div>
 
-            {/* Category Filter Chips (Tự rớt 2 hàng trên mobile, không cuộn ngang) */}
+            {/* Category Filter Chips */}
             <div className="flex flex-wrap items-center gap-1.5 text-xs">
               <button
                 type="button"
@@ -408,74 +408,44 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
               >
                 Tất Cả ({products.length})
               </button>
-              <button
-                type="button"
-                onClick={() => setSelectedCategoryFilter('khai-truong')}
-                className={`px-3 py-1 rounded-xl text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap ${
-                  selectedCategoryFilter === 'khai-truong'
-                    ? 'bg-emerald-700 text-white shadow-xs'
-                    : 'bg-white text-slate-600 hover:bg-slate-200/80 border border-slate-200'
-                }`}
-              >
-                Khai Trương
-              </button>
-              <button
-                type="button"
-                onClick={() => setSelectedCategoryFilter('sinh-nhat')}
-                className={`px-3 py-1 rounded-xl text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap ${
-                  selectedCategoryFilter === 'sinh-nhat'
-                    ? 'bg-emerald-700 text-white shadow-xs'
-                    : 'bg-white text-slate-600 hover:bg-slate-200/80 border border-slate-200'
-                }`}
-              >
-                Sinh Nhật
-              </button>
-              <button
-                type="button"
-                onClick={() => setSelectedCategoryFilter('tinh-yeu')}
-                className={`px-3 py-1 rounded-xl text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap ${
-                  selectedCategoryFilter === 'tinh-yeu'
-                    ? 'bg-emerald-700 text-white shadow-xs'
-                    : 'bg-white text-slate-600 hover:bg-slate-200/80 border border-slate-200'
-                }`}
-              >
-                Tình Yêu
-              </button>
-              <button
-                type="button"
-                onClick={() => setSelectedCategoryFilter('lan-ho-diep')}
-                className={`px-3 py-1 rounded-xl text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap ${
-                  selectedCategoryFilter === 'lan-ho-diep'
-                    ? 'bg-emerald-700 text-white shadow-xs'
-                    : 'bg-white text-slate-600 hover:bg-slate-200/80 border border-slate-200'
-                }`}
-              >
-                Lan Hồ Điệp
-              </button>
+              {categories.map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setSelectedCategoryFilter(cat.id)}
+                  className={`px-3 py-1 rounded-xl text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap ${
+                    selectedCategoryFilter === cat.id
+                      ? 'bg-emerald-700 text-white shadow-xs'
+                      : 'bg-white text-slate-600 hover:bg-slate-200/80 border border-slate-200'
+                  }`}
+                >
+                  {cat.name}
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* Summary stats strip (Đã xóa chú thích thừa layout) */}
+          {/* Summary stats strip */}
           <div className="flex items-center justify-between text-xs text-slate-500 px-1 flex-wrap gap-2">
             <div className="flex items-center gap-3">
               <span>
-                Hiển thị <strong>{filteredProducts.length}</strong> / {products.length} mẫu hoa
+                Hiển thị <strong>{filteredProducts.length}</strong> / {products.length} món ăn
               </span>
               {discountedCount > 0 && (
                 <span className="inline-flex items-center gap-1 text-rose-600 font-bold bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200/70 text-[11px]">
                   <Sparkles className="w-3 h-3" />
-                  {discountedCount} mẫu đang ưu đãi
+                  {discountedCount} món đang ưu đãi
                 </span>
               )}
             </div>
           </div>
 
-          {/* BULK ACTION BAR KHI CHỌN NHIỀU MẪU HOA - TONE XANH NHẠT MỜ MƯỢT TƯƠI SÁNG */}
+          {/* BULK ACTION BAR KHI CHỌN NHIỀU MÓN ĂN - TONE XANH NHẠT MỜ MƯỢT TƯƠI SÁNG */}
           {selectedActiveProductIds.length > 0 && (
             <div className="sticky top-20 z-30 p-3 rounded-2xl bg-gradient-to-r from-emerald-50/95 via-teal-50/90 to-emerald-100/95 backdrop-blur-md border border-emerald-200/90 text-slate-800 shadow-xl shadow-emerald-900/10 flex items-center justify-between gap-3 flex-wrap animate-in fade-in slide-in-from-top-2 duration-200">
               <div className="flex items-center gap-2.5">
                 <span className="text-xs font-black bg-emerald-600 text-white px-3 py-1 rounded-xl shadow-xs">
-                  Đã chọn {selectedActiveProductIds.length}/{filteredProducts.length} mẫu
+                  Đã chọn {selectedActiveProductIds.length}/{filteredProducts.length} món
                 </span>
                 <button
                   type="button"
@@ -493,10 +463,10 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                     batchUpdateProductFulfillmentType(selectedActiveProductIds, 'CHO_CAM');
                     setSelectedActiveProductIds([]);
                   }}
-                  className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition-all cursor-pointer active:scale-95"
-                  title="Chuyển các mẫu đã chọn sang Chờ Cắm (chuẩn bị >= 90 phút)"
+                  className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition-all cursor-pointer active:scale-95"
+                  title="Chuyển các món đã chọn sang Chế Biến Theo Đơn (nấu nóng theo đơn)"
                 >
-                  <span>🌸 Chuyển sang Chờ Cắm</span>
+                  <span>🍳 Chuyển sang Nấu Theo Đơn</span>
                 </button>
 
                 <button
@@ -553,13 +523,13 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                       : 'border-slate-200/80 hover:border-emerald-300 shadow-2xs hover:shadow-md'
                   }`}
                 >
-                  {/* Top: Checkbox chọn nhiều & Badge trạng thái Chờ Cắm / Sẵn Giao */}
+                  {/* Top: Checkbox chọn nhiều & Badge trạng thái Nấu Theo Đơn / Sẵn Giao */}
                   <div className="flex items-center justify-between gap-1 pb-1.5 border-b border-slate-100">
                     <button
                       type="button"
                       onClick={() => handleToggleSelectActiveProduct(product.id)}
                       className="p-0.5 text-slate-500 hover:text-emerald-700 flex items-center gap-1.5 cursor-pointer"
-                      title={isSelected ? 'Bỏ chọn mẫu này' : 'Tích chọn để đổi trạng thái'}
+                      title={isSelected ? 'Bỏ chọn món này' : 'Tích chọn để đổi trạng thái'}
                     >
                       {isSelected ? (
                         <CheckSquare className="w-4 h-4 text-emerald-600" />
@@ -576,7 +546,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                         batchUpdateProductFulfillmentType([product.id], nextType);
                       }}
                       className="cursor-pointer transition-transform active:scale-95"
-                      title="Nhấn để đổi nhanh: Chờ Cắm / Sẵn Giao"
+                      title="Nhấn để đổi nhanh: Nấu Theo Đơn / Sẵn Giao"
                     >
                       {product.fulfillmentType === 'SAN_GIAO' ? (
                         <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 flex items-center gap-0.5">
@@ -587,8 +557,8 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                           Ẩn nhãn
                         </span>
                       ) : (
-                        <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200 flex items-center gap-0.5">
-                          <span>🌸</span> Chờ Cắm
+                        <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-orange-100 text-orange-800 border border-orange-200 flex items-center gap-0.5">
+                          <span>🍳</span> Nấu Theo Đơn
                         </span>
                       )}
                     </button>
@@ -643,7 +613,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                         type="button"
                         onClick={() => onOpenEditProduct(product)}
                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200/80 hover:border-emerald-300 text-[11px] font-bold transition-all cursor-pointer"
-                        title={`Chỉnh sửa thông tin & giá mẫu hoa "${product.name}"`}
+                        title={`Chỉnh sửa thông tin & giá món "${product.name}"`}
                       >
                         <Pencil className="w-3 h-3 text-emerald-600" />
                         <span>Sửa</span>
@@ -654,7 +624,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                         type="button"
                         onClick={() => setProductToDelete(product)}
                         className="inline-flex items-center gap-1 p-1 sm:px-2 sm:py-1 rounded-lg bg-slate-100 hover:bg-amber-50 text-slate-500 hover:text-amber-700 border border-slate-200/80 hover:border-amber-300 text-[11px] font-bold transition-all cursor-pointer"
-                        title={`Chuyển mẫu hoa "${product.name}" vào Kho Bản Nháp & Đã Xóa`}
+                        title={`Chuyển món "${product.name}" vào Kho Bản Nháp & Đã Xóa`}
                       >
                         <Trash2 className="w-3 h-3 text-amber-600" />
                         <span className="hidden sm:inline">Xóa</span>
@@ -670,14 +640,14 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
           {filteredProducts.length === 0 && (
             <div className="p-8 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-2">
               <Flower2 className="w-8 h-8 text-slate-400 mx-auto" />
-              <p className="font-bold text-sm text-slate-700">Không tìm thấy mẫu hoa phù hợp</p>
+              <p className="font-bold text-sm text-slate-700">Không tìm thấy món ăn phù hợp</p>
               <p className="text-xs text-slate-500">
-                Thử thay đổi từ khóa tìm kiếm hoặc bấm &quot;Thêm Mẫu Hoa Mới&quot; để tạo mẫu hoa thiết kế.
+                Thử thay đổi từ khóa tìm kiếm hoặc bấm &quot;Thêm Món Ăn Mới&quot; để tạo món ăn vào thực đơn.
               </p>
             </div>
           )}
 
-          {/* THANH PHÂN TRANG MẪU HOA (PAGINATION) */}
+          {/* THANH PHÂN TRANG MÓN ĂN (PAGINATION) */}
           {filteredProducts.length > 0 && (
             <div className="mt-4 p-3 bg-white rounded-2xl border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs">
               <div className="flex items-center gap-2">
@@ -702,7 +672,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                   ))}
                 </div>
                 <span className="text-slate-400 font-mono text-[11px]">
-                  (Tổng {filteredProducts.length} mẫu)
+                  (Tổng {filteredProducts.length} món)
                 </span>
               </div>
 
@@ -757,11 +727,11 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                       Kho Bản Nháp &amp; Mục Đã Xóa
                     </h3>
                     <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-orange-100 text-orange-800 border border-orange-200">
-                      {archivedProducts.length} mẫu hoa
+                      {archivedProducts.length} món ăn
                     </span>
                   </div>
                   <p className="text-[11px] text-slate-500 truncate mt-0.5">
-                    Quản lý phục hồi mẫu hoa và sao lưu dữ liệu sang Google Drive
+                    Quản lý phục hồi món ăn và sao lưu dữ liệu sang Google Drive
                   </p>
                 </div>
               </div>
@@ -783,7 +753,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
               <div className="p-2.5 sm:p-3 rounded-2xl bg-slate-50/90 border border-slate-200/80 flex items-center justify-between gap-2.5 flex-wrap">
                 {/* Stats badge */}
                 <div className="flex items-center gap-2 text-xs font-semibold text-slate-600 px-1">
-                  <span>Kho: <strong className="text-slate-900">{archivedProducts.length}</strong> hoa</span>
+                  <span>Kho: <strong className="text-slate-900">{archivedProducts.length}</strong> món</span>
                   <span className="text-slate-300">•</span>
                   <span>Dung lượng: <strong className="text-emerald-700">{formatBytes(totalTrashSizeBytes)}</strong></span>
                 </div>
@@ -796,7 +766,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                     onClick={handleTriggerDriveBackup}
                     disabled={isBackingUpDrive || archivedProducts.length === 0}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white font-bold text-xs shadow-xs transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-                    title="Đẩy dữ liệu mẫu hoa đã xóa sang Google Drive"
+                    title="Đẩy dữ liệu món ăn đã xóa sang Google Drive"
                   >
                     {isBackingUpDrive ? (
                       <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -811,7 +781,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                     type="button"
                     onClick={() => restoreTrashFromGoogleDrive()}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200/90 font-bold text-xs shadow-2xs transition-all cursor-pointer"
-                    title="Tải lại danh sách hoa đã sao lưu từ Google Drive hoặc tệp JSON"
+                    title="Tải lại danh sách món đã sao lưu từ Google Drive hoặc tệp JSON"
                   >
                     <CloudDownload className="w-3.5 h-3.5 text-blue-600" />
                     <span className="hidden sm:inline">Tải Lại Từ Drive</span>
@@ -829,7 +799,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                 type="text"
                 value={archiveSearchQuery}
                 onChange={(e) => setArchiveSearchQuery(e.target.value)}
-                placeholder="Tìm hoa đã xóa theo tên hoặc thành phần..."
+                placeholder="Tìm món đã xóa theo tên hoặc thành phần..."
                 className="w-full !pl-10 !pr-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-medium focus:border-amber-500 focus:outline-none"
               />
             </div>
@@ -846,12 +816,11 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                 className="px-2.5 py-1 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:border-amber-500 cursor-pointer"
               >
                 <option value="all">Tất Cả Danh Mục ({archivedProducts.length})</option>
-                <option value="khai-truong">Hoa Khai Trương</option>
-                <option value="sinh-nhat">Hoa Sinh Nhật</option>
-                <option value="tinh-yeu">Hoa Tình Yêu</option>
-                <option value="lan-ho-diep">Lan Hồ Điệp</option>
-                <option value="chuc-mung">Hoa Chúc Mừng</option>
-                <option value="chia-buon">Hoa Chia Buồn</option>
+                {categories.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
               </select>
 
               {/* Filter by Time */}
@@ -913,7 +882,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
             <div className="p-2.5 sm:p-3 rounded-2xl bg-amber-500 text-white flex items-center justify-between gap-3 shadow-md animate-in slide-in-from-top-2 duration-150">
               <div className="flex items-center gap-2 text-xs font-bold">
                 <CheckSquare className="w-4 h-4" />
-                <span>Đã chọn {selectedArchiveIds.length} / {filteredArchived.length} mẫu hoa</span>
+                <span>Đã chọn {selectedArchiveIds.length} / {filteredArchived.length} món ăn</span>
               </div>
               <div className="flex items-center gap-2">
                 <button
@@ -969,7 +938,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                           </button>
                         </th>
                         <th className="py-2.5 px-3 w-16">Hình Ảnh</th>
-                        <th className="py-2.5 px-3 min-w-[180px]">Tên &amp; Thành Phần Hoa</th>
+                        <th className="py-2.5 px-3 min-w-[180px]">Tên &amp; Thành Phần Món</th>
                         <th className="py-2.5 px-3 min-w-[120px]">Vị Trí Trước Khi Xóa</th>
                         <th className="py-2.5 px-3 min-w-[100px]">Dung Lượng</th>
                         <th className="py-2.5 px-3 min-w-[140px]">Ngày Xóa &amp; Drive</th>
@@ -1074,7 +1043,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                                   type="button"
                                   onClick={() => setArchiveToRestore(item)}
                                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-[11px] font-bold transition-all cursor-pointer shadow-2xs"
-                                  title="Khôi phục mẫu hoa này về danh mục bán"
+                                  title="Khôi phục món ăn này về danh mục bán"
                                 >
                                   <RotateCcw className="w-3 h-3 text-emerald-600" />
                                   <span>Khôi Phục</span>
@@ -1085,7 +1054,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                                   type="button"
                                   onClick={() => setArchiveToHardDelete(item)}
                                   className="inline-flex items-center gap-1 p-1 sm:px-2 sm:py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 text-[11px] font-bold transition-all cursor-pointer shadow-2xs"
-                                  title="Xóa vĩnh viễn mẫu hoa này khỏi kho lưu trữ"
+                                  title="Xóa vĩnh viễn món ăn này khỏi kho lưu trữ"
                                 >
                                   <Trash2 className="w-3 h-3 text-rose-600" />
                                   <span className="hidden sm:inline">Xóa Hẳn</span>
@@ -1136,7 +1105,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                           : 'border-slate-200/90'
                       }`}
                     >
-                      {/* HÀNG 1: Checkbox + Ảnh + Tên hoa (nhỏ lại, xuống 2 dòng) + Giá bán */}
+                      {/* HÀNG 1: Checkbox + Ảnh + Tên món (nhỏ lại, xuống 2 dòng) + Giá bán */}
                       <div className="flex items-start gap-2.5">
                         {/* Checkbox */}
                         <button
@@ -1167,7 +1136,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                           )}
                         </div>
 
-                        {/* Tên hoa nhỏ lại, xuống dòng 2 hàng + Giá tiền */}
+                        {/* Tên món nhỏ lại, xuống dòng 2 hàng + Giá tiền */}
                         <div className="min-w-0 flex-1">
                           <h4 className="font-bold text-xs text-slate-900 line-clamp-2 leading-snug">
                             {p.name}
@@ -1210,7 +1179,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                             type="button"
                             onClick={() => setArchiveToRestore(item)}
                             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-[11px] font-bold transition-all cursor-pointer shadow-2xs"
-                            title="Khôi phục mẫu hoa này về danh mục bán"
+                            title="Khôi phục món ăn này về danh mục bán"
                           >
                             <RotateCcw className="w-3 h-3 text-emerald-600" />
                             <span>Khôi Phục</span>
@@ -1220,7 +1189,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
                             type="button"
                             onClick={() => setArchiveToHardDelete(item)}
                             className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 text-[11px] font-bold transition-all cursor-pointer shadow-2xs"
-                            title="Xóa vĩnh viễn mẫu hoa này khỏi kho lưu trữ"
+                            title="Xóa vĩnh viễn món ăn này khỏi kho lưu trữ"
                           >
                             <Trash2 className="w-3 h-3 text-rose-600" />
                             <span>Xóa</span>
@@ -1237,7 +1206,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
               <FolderArchive className="w-10 h-10 text-slate-400 mx-auto" />
               <h4 className="font-bold text-sm text-slate-700">Kho Bản Nháp &amp; Đã Xóa Đang Trống</h4>
               <p className="text-xs text-slate-500 max-w-md mx-auto">
-                Hiện không có mẫu hoa nào nằm trong kho lưu trữ đã xóa. Khi bạn xóa bất kỳ mẫu hoa nào ở danh mục bán, mẫu hoa đó sẽ được chuyển vào đây để bảo toàn an toàn.
+                Hiện không có món ăn nào nằm trong kho lưu trữ đã xóa. Khi bạn xóa bất kỳ món ăn nào ở danh mục bán, món ăn đó sẽ được chuyển vào đây để bảo toàn an toàn.
               </p>
             </div>
           )}
@@ -1246,7 +1215,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
         {/* 3. POPUP FOOTER */}
         <div className="p-3 sm:p-4 border-t border-slate-200/80 bg-slate-50/80 flex items-center justify-between gap-3 shrink-0">
           <p className="text-[11px] text-slate-500 hidden sm:block">
-            Mẫu hoa khôi phục sẽ tự động quay về đúng danh mục ban đầu trên website.
+            Món ăn khôi phục sẽ tự động quay về đúng danh mục ban đầu trên website.
           </p>
           <button
             type="button"
@@ -1276,7 +1245,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
           }
         }}
         title="Chuyển Vào Bản Nháp & Kho Đã Xóa"
-        message={`Bạn có chắc muốn chuyển mẫu hoa "${productToDelete?.name}" vào Bản Nháp & Kho Lưu Trữ Đã Xóa? Mẫu hoa sẽ được lưu trữ an toàn và có thể khôi phục lại bất kỳ lúc nào mà không bị mất dữ liệu.`}
+        message={`Bạn có chắc muốn chuyển món "${productToDelete?.name}" vào Bản Nháp & Kho Lưu Trữ Đã Xóa? Món ăn sẽ được lưu trữ an toàn và có thể khôi phục lại bất kỳ lúc nào mà không bị mất dữ liệu.`}
         confirmText="Chuyển Vào Bản Nháp"
         type="warning"
       />
@@ -1291,8 +1260,8 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
             setArchiveToRestore(null);
           }
         }}
-        title="Khôi Phục Mẫu Hoa Về Cửa Hàng"
-        message={`Bạn có chắc chắn muốn khôi phục mẫu hoa "${archiveToRestore?.originalProduct?.name}" về danh mục bán trên website không? Hệ thống sẽ tự động ghép nối vào danh mục tương ứng (${archiveToRestore?.originalCategoryName}) và đảm bảo dữ liệu vận hành hoàn hảo không bị xung đột.`}
+        title="Khôi Phục Món Ăn Về Quán"
+        message={`Bạn có chắc chắn muốn khôi phục món "${archiveToRestore?.originalProduct?.name}" về danh mục bán trên website không? Hệ thống sẽ tự động ghép nối vào danh mục tương ứng (${archiveToRestore?.originalCategoryName}) và đảm bảo dữ liệu vận hành hoàn hảo không bị xung đột.`}
         confirmText="Đồng Ý Khôi Phục"
         type="info"
       />
@@ -1306,9 +1275,9 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
           setSelectedArchiveIds([]);
           setIsBulkRestoreModalOpen(false);
         }}
-        title="Khôi Phục Hàng Loạt Mẫu Hoa Đã Chọn"
-        message={`Bạn có chắc chắn muốn khôi phục ${selectedArchiveIds.length} mẫu hoa đã chọn về danh mục bán trên website không? Hệ thống sẽ tự động giải quyết chống xung đột ID và ghép nối đúng danh mục tương ứng.`}
-        confirmText={`Khôi Phục ${selectedArchiveIds.length} Hoa`}
+        title="Khôi Phục Hàng Loạt Món Ăn Đã Chọn"
+        message={`Bạn có chắc chắn muốn khôi phục ${selectedArchiveIds.length} món ăn đã chọn về danh mục bán trên website không? Hệ thống sẽ tự động giải quyết chống xung đột ID và ghép nối đúng danh mục tương ứng.`}
+        confirmText={`Khôi Phục ${selectedArchiveIds.length} Món`}
         type="info"
       />
 
@@ -1324,7 +1293,7 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
           }
         }}
         title="Xóa Vĩnh Viễn Khỏi Kho Lưu Trữ"
-        message={`CẢNH BÁO NGUY HIỂM: Thao tác này sẽ xóa vĩnh viễn mẫu hoa "${archiveToHardDelete?.originalProduct?.name}" khỏi kho lưu trữ và KHÔNG THỂ PHỤC HỒI LẠI ĐƯỢC NỮA. Bạn có chắc chắn muốn xóa vĩnh viễn không?`}
+        message={`CẢNH BÁO NGUY HIỂM: Thao tác này sẽ xóa vĩnh viễn món ăn "${archiveToHardDelete?.originalProduct?.name}" khỏi kho lưu trữ và KHÔNG THỂ PHỤC HỒI LẠI ĐƯỢC NỮA. Bạn có chắc chắn muốn xóa vĩnh viễn không?`}
         confirmText="Xóa Vĩnh Viễn"
         type="danger"
       />
@@ -1339,8 +1308,8 @@ export const ProductsSubpage: React.FC<ProductsSubpageProps> = ({
           setIsBulkHardDeleteModalOpen(false);
         }}
         title="Xóa Vĩnh Viễn Hàng Loạt Khỏi Kho Lưu Trữ"
-        message={`CẢNH BÁO NGUY HIỂM: Bạn đang chuẩn bị xóa vĩnh viễn ${selectedArchiveIds.length} mẫu hoa khỏi kho lưu trữ. Toàn bộ dữ liệu này sẽ không thể khôi phục lại. Bạn có chắc chắn muốn tiếp tục không?`}
-        confirmText={`Xóa Hẳn ${selectedArchiveIds.length} Mẫu Hoa`}
+        message={`CẢNH BÁO NGUY HIỂM: Bạn đang chuẩn bị xóa vĩnh viễn ${selectedArchiveIds.length} món ăn khỏi kho lưu trữ. Toàn bộ dữ liệu này sẽ không thể khôi phục lại. Bạn có chắc chắn muốn tiếp tục không?`}
+        confirmText={`Xóa Hẳn ${selectedArchiveIds.length} Món Ăn`}
         type="danger"
       />
     </div>

@@ -252,7 +252,7 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
       setSearchError(null);
     } else {
       setSearchedOrder(null);
-      setSearchError(`Không tìm thấy đơn hàng nào khớp với "${query}". Vui lòng kiểm tra lại số điện thoại hoặc mã 6 số ghi trên thiệp hoa!`);
+      setSearchError(`Không tìm thấy đơn hàng nào khớp với "${query}". Vui lòng kiểm tra lại số điện thoại hoặc mã 6 số ghi trên hóa đơn / bill món!`);
     }
   };
 
@@ -266,10 +266,10 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
   // Order timeline step definitions
   const steps: { status: OrderStatus; label: string; desc: string }[] = [
     { status: 'PENDING', label: 'Tiếp nhận', desc: 'Đã nhận đơn' },
-    { status: 'WAITING_DEPOSIT', label: 'Duyệt cọc', desc: 'VietQR tự động' },
-    { status: 'ARRANGING', label: 'Cắm hoa', desc: 'Florist tuyển chọn' },
-    { status: 'SHIPPING', label: 'Đang giao', desc: 'Hỏa tốc Hà Nội' },
-    { status: 'COMPLETED', label: 'Đã giao', desc: 'Kèm bảo hành 3 ngày' }
+    { status: 'WAITING_DEPOSIT', label: 'Duyệt cọc', desc: 'VietQR / COD' },
+    { status: 'ARRANGING', label: 'Nấu món', desc: 'Bếp chế biến nóng' },
+    { status: 'SHIPPING', label: 'Đang giao', desc: 'Hỏa tốc 15-35p' },
+    { status: 'COMPLETED', label: 'Đã giao', desc: 'Giao món nóng tận tay' }
   ];
 
   const getStepIndex = (status: OrderStatus) => {
@@ -335,7 +335,7 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
               </span>
             </div>
             <p className="text-xs text-slate-500 mt-0.5">
-              Theo dõi lộ trình cắm hoa & giao hoa trực tiếp không cần đăng nhập
+              Theo dõi lộ trình nấu món & giao hàng trực tiếp không cần đăng nhập
             </p>
           </div>
         </div>
@@ -348,7 +348,7 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Nhập SĐT đặt hoa (VD: 0829440654) hoặc Mã đơn 6 số..."
+              placeholder="Nhập SĐT đặt món (VD: 0906721442) hoặc Mã đơn 6 số..."
               className="glass-input w-full pl-10 pr-24 py-2.5 rounded-2xl text-xs font-semibold"
             />
             <button
@@ -403,7 +403,7 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
             <div className="absolute inset-0 border-2 border-dashed border-white/60 m-8 rounded-2xl pointer-events-none" />
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-orange-400 to-transparent shadow-[0_0_15px_#f97316] animate-bounce-laser" />
             <div className="absolute bottom-2 left-2 right-2 text-center text-[10px] text-white/90 bg-black/50 py-1 px-2 rounded-xl backdrop-blur-xs">
-              Hướng camera vào mã QR in trên thiệp hoa hoặc bill
+              Hướng camera vào mã QR in trên hóa đơn hoặc bill
             </div>
           </div>
         )}
@@ -549,12 +549,12 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
                 </div>
               </div>
 
-              {/* Florist Greeting Message Card */}
+              {/* Order Note Card */}
               {searchedOrder.cardMessage && (
                 <div className="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs">
                   <span className="text-[10px] font-bold text-amber-800 uppercase tracking-wider flex items-center gap-1 mb-0.5">
                     <FileText className="w-3 h-3 text-amber-600" />
-                    Thông điệp thiệp hoa gửi kèm:
+                    Ghi chú món ăn gửi kèm:
                   </span>
                   <p className="italic text-slate-800 text-[11.5px] font-medium">
                     "{searchedOrder.cardMessage}"
@@ -601,18 +601,18 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
               {/* Financial summary */}
               <div className="p-3 rounded-xl bg-white border border-slate-200 space-y-1.5 text-xs">
                 <div className="flex justify-between text-slate-600">
-                  <span>Tổng tiền hoa:</span>
+                  <span>Tổng tiền món:</span>
                   <span>{formatPrice(searchedOrder.flowerPrice || searchedOrder.totalAmount)}</span>
                 </div>
                 {searchedOrder.shippingFee > 0 && (
                   <div className="flex justify-between text-slate-600">
-                    <span>Phí giao hoa ({searchedOrder.shippingDistanceKm || 2} km):</span>
+                    <span>Phí giao hàng ({searchedOrder.shippingDistanceKm || 2} km):</span>
                     <span>{formatPrice(searchedOrder.shippingFee)}</span>
                   </div>
                 )}
                 {searchedOrder.discountAmount > 0 && (
                   <div className="flex justify-between text-emerald-700 font-medium">
-                    <span>Giảm giá voucher / hoa xu:</span>
+                    <span>Giảm giá voucher / ưu đãi:</span>
                     <span>-{formatPrice(searchedOrder.discountAmount)}</span>
                   </div>
                 )}

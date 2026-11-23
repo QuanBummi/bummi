@@ -29,13 +29,7 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
         <FloatingPetals />
 
         {/* 3. HERO CONTENT CONTAINER */}
-        <div className="relative z-10 max-w-4xl lg:max-w-5xl mx-auto space-y-4 sm:space-y-5">
-          {/* Badge Centered */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100/95 text-amber-900 text-xs font-bold border border-amber-300/80 shadow-xs mx-auto">
-            <Sparkles className="w-3.5 h-3.5 text-orange-600 animate-pulse" />
-            <span>{heroConfig.badge || 'Quán Ăn Vặt VV • Món Ngon Giới Trẻ'}</span>
-          </div>
-
+        <div className="relative z-10 max-w-4xl lg:max-w-5xl mx-auto space-y-3 sm:space-y-4 pt-4 sm:pt-6">
           {/* Welcome Title Centered */}
           <div className="space-y-1.5 sm:space-y-2.5">
             <div className="text-sm sm:text-lg md:text-xl font-bold text-slate-700 tracking-tight flex items-center justify-center gap-2">
@@ -54,6 +48,12 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
               <span className="italic font-serif">Đậm Đà Chuẩn Vị • Ăn Vặt Cực Mê</span>
               <span className="text-amber-500/80 text-xs sm:text-sm">❖ ❖ ❖</span>
             </div>
+          </div>
+
+          {/* Badge Centered - Nhỏ gọn, đặt bên dưới tiêu đề hạ thấp tránh đè vào 2 góc trang */}
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100/90 text-amber-900 text-[11px] sm:text-xs font-bold border border-amber-300/70 shadow-2xs mx-auto">
+            <Sparkles className="w-3 h-3 text-orange-600 animate-pulse shrink-0" />
+            <span className="truncate max-w-[280px] sm:max-w-md">{heroConfig.badge || 'Quán Ăn Vặt VV • Món Ngon Giới Trẻ'}</span>
           </div>
 
           {/* Subtitle Centered */}

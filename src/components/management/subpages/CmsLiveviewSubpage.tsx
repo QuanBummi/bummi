@@ -154,44 +154,44 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
 
   // Additional sections draft (About, Services, Contact, Footer, Branding)
   const [draftServices, setDraftServices] = useState({
-    title: 'Dịch Vụ Thiết Kế Hoa Tươi Cao Cấp',
-    subtitle: 'Hoa cưới cầm tay, trang trí lễ đường, sự kiện doanh nghiệp và hội nghị sang trọng',
-    weddingTitle: 'Gói Hoa Cưới Sang Trọng & Tinh Tế',
-    weddingSubtitle: 'Thiết kế tone pastel theo yêu cầu cô dâu chú rể, hoa nhập khẩu Ecuador & Hà Lan',
-    weddingCta: 'Đặt Lịch Tư Vấn Hoa Cưới'
+    title: 'Dịch Vụ Ăn Vặt & Đồ Uống Giao Nóng',
+    subtitle: 'Mỳ cay 7 cấp độ, mỳ trộn sốt cay, lẩu mini mang về, trà hoa quả và đồ ăn vặt đóng hộp giữ nhiệt',
+    weddingTitle: 'Combo Tiệc Nhóm & Liên Hoan Văn Phòng',
+    weddingSubtitle: 'Phục vụ tiệc ăn vặt sinh nhật, liên hoan lớp học, văn phòng công ty với ưu đãi hấp dẫn',
+    weddingCta: 'Đặt Combo Nhóm Giao Ngay'
   });
 
   const [draftAbout, setDraftAbout] = useState({
     badge: 'CÂU CHUYỆN THƯƠNG HIỆU',
-    title: 'Nghệ Thuật Cắm Hoa V&V Florielle Hà Nội',
-    subtitle: 'Từng cánh hoa được nâng niu tỉ mỉ, gửi trao cảm xúc chân thành và lời chúc an lành trọn vẹn',
-    floristBadge: 'ĐỘI NGŨ FLORIST',
-    floristTitle: 'Nghệ Nhân 10 Năm Kinh Nghiệm',
-    floristSubtitle: 'Tốt nghiệp học viện cắm hoa quốc tế, sáng tạo phong cách hoa hiện đại trang nhã'
+    title: 'Quán Ăn Vặt VV - Hương Vị Đậm Đà Khó Quên',
+    subtitle: 'Từng món ăn được chế biến nóng hổi, nguyên liệu tươi sạch, trọn vẹn hương vị ăn vặt giới trẻ',
+    floristBadge: 'ĐỘI NGŨ ĐẦU BẾP',
+    floristTitle: 'Bếp Trưởng Tâm Huyết',
+    floristSubtitle: 'Chế biến theo công thức độc quyền, sốt cay tê kích thích vị giác'
   });
 
   const [draftContact, setDraftContact] = useState({
-    badge: 'KẾT NỐI VỚI V&V FLORIELLE',
-    title: 'Showroom Hoa Tươi & Xưởng Cắm Hoa Nghệ Thuật',
+    badge: 'KẾT NỐI VỚI QUÁN ĂN VẶT VV',
+    title: 'Cửa Hàng Ăn Vặt & Bếp Giao Nóng Hỏa Tốc',
     hotline: '0906.721.442',
     address: '105 Doãn Kế Thiện, Mai Dịch, Cầu Giấy, Hà Nội',
-    openingHours: '06:30 - 21:30 (Mở cửa tất cả các ngày)',
+    openingHours: '09:00 - 23:00 (Mở cửa tất cả các ngày)',
     mapCta: 'Xem Chỉ Đường Google Maps'
   });
 
   const [draftFooter, setDraftFooter] = useState({
-    brandName: 'V&V Florielle - Tiệm Hoa Tươi Nghệ Thuật',
-    slogan: 'Hoa tươi thiết kế cao cấp, giao hỏa tốc 15 - 60 phút nội thành Hà Nội',
+    brandName: 'Quán Ăn Vặt VV - Món Ngon Nóng Hổi',
+    slogan: 'Mỳ cay, mỳ trộn, lẩu mini, trà trái cây - Giao hỏa tốc 15 - 35 phút',
     hotlineText: 'Hotline CSKH: 0906.721.442',
-    copyright: '© 2026 V&V Florielle. Bản quyền thuộc về Tiệm Hoa Nghệ Thuật V&V Florielle.'
+    copyright: '© 2026 Quán Ăn Vặt VV. Bản quyền thuộc về Quán Ăn Vặt VV.'
   });
 
   const [draftBranding, setDraftBranding] = useState({
-    brandName: 'V&V Florielle',
-    brandSlogan: 'Tinh hoa hoa tươi nghệ thuật - Nâng tầm khoảnh khắc',
-    primaryColor: '#059669',
-    accentColor: '#f43f5e',
-    mascotName: 'Bé Hoa Flori'
+    brandName: 'Quán Ăn Vặt VV',
+    brandSlogan: 'Ăn vặt thả ga - Đậm đà chuẩn vị',
+    primaryColor: '#ea580c',
+    accentColor: '#f59e0b',
+    mascotName: 'Bé Bếp VV 🍜'
   });
 
   // Section Visibility Map
@@ -228,57 +228,57 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
     {
       key: 'home',
       label: 'Trang Chủ (Home Page)',
-      icon: '🌸',
-      description: 'Hero banner, 6 dịp tặng hoa, sản phẩm bestseller, voucher khuyến mãi và cam kết hoa tươi 3h',
+      icon: '🍜',
+      description: 'Hero banner, danh mục món hot, món bestseller, voucher ưu đãi và cam kết giao nóng 15-35p',
       itemCount: 5
     },
     {
       key: 'products',
-      label: 'Mẫu Hoa & Bảng Giá (Catalog)',
-      icon: '💐',
-      description: 'Lưới mẫu hoa tươi nghệ thuật, bộ lọc dịp lễ, phân loại giá bán và huy hiệu Best Seller',
+      label: 'Thực Đơn & Bảng Giá (Catalog)',
+      icon: '🍲',
+      description: 'Lưới món ăn vặt, bộ lọc danh mục mỳ cay, lẩu mini, phân loại giá bán và Best Seller',
       itemCount: 3
     },
     {
       key: 'services',
-      label: 'Dịch Vụ Cưới & Sự Kiện (Services)',
-      icon: '💍',
-      description: 'Hoa cưới cầm tay, trang trí lễ gia tiên, hoa bàn tiệc, hội nghị sự kiện doanh nghiệp',
+      label: 'Dịch Vụ & Combo Tiệc (Services)',
+      icon: '🍢',
+      description: 'Combo ăn vặt nhóm, phục vụ liên hoan, tiệc sinh nhật, văn phòng giao nóng tận nơi',
       itemCount: 2
     },
     {
       key: 'articles',
-      label: 'Cẩm Nang & Mẹo Chăm Sóc (Blog)',
+      label: 'Cẩm Nang Ẩm Thực (Blog)',
       icon: '📖',
-      description: 'Mẹo giữ hoa tươi 7 ngày, ý nghĩa các loài hoa nhập khẩu, xu hướng tone màu hoa 2026',
+      description: 'Bí quyết nấu mỳ cay 7 cấp độ, mẹo chọn món ngon chuẩn vị, review ẩm thực',
       itemCount: 3
     },
     {
       key: 'about',
-      label: 'Giới Thiệu Thương Hiệu (About)',
-      icon: '🌿',
-      description: 'Câu chuyện tình yêu hoa tươi V&V Florielle, tâm huyết florist và tiêu chuẩn chọn hoa cành',
+      label: 'Giới Thiệu Quán Ăn (About)',
+      icon: '🏮',
+      description: 'Câu chuyện thương hiệu Quán Ăn Vặt VV, tâm huyết đầu bếp và tiêu chuẩn nguyên liệu sạch',
       itemCount: 2
     },
     {
       key: 'contact',
       label: 'Liên Hệ & Bản Đồ (Contact)',
       icon: '📍',
-      description: 'Hotline 24/7, kênh Zalo CSKH, địa chỉ xưởng 105 Doãn Kế Thiện và widget Google Maps',
+      description: 'Hotline đặt món, kênh Zalo CSKH, địa chỉ quán 105 Doãn Kế Thiện và widget Google Maps',
       itemCount: 2
     },
     {
       key: 'footer',
       label: 'Chân Trang Website (Footer)',
       icon: '⚓',
-      description: 'Thông tin bản quyền thương hiệu, hotline khiếu nại, chính sách bảo hành hoa hỏng 100%',
+      description: 'Thông tin bản quyền thương hiệu, hotline đặt món, chính sách đổi trả bù món 15p',
       itemCount: 2
     },
     {
       key: 'branding',
       label: 'Nhận Diện Thương Hiệu (Branding)',
       icon: '🎨',
-      description: 'Tên thương hiệu, slogan tiệm hoa, màu sắc nhận diện và trợ lý ảo linh vật Flori',
+      description: 'Tên thương hiệu, slogan quán ăn, màu sắc nhận diện và linh vật Bé Bếp VV 🍜',
       itemCount: 2
     }
   ];
@@ -286,40 +286,40 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
   // Component Tree Configuration per Page
   const pageTreeItems: Record<CmsPageId, { id: string; label: string; icon: string }[]> = {
     home: [
-      { id: 'hero', label: 'Hero Banner Chính', icon: '🌸' },
-      { id: 'categories', label: '6 Dịp Tặng Hoa Phổ Biến', icon: '🎀' },
-      { id: 'bestseller', label: 'Bộ Sưu Tập Bestseller', icon: '👑' },
+      { id: 'hero', label: 'Hero Banner Chính', icon: '🍜' },
+      { id: 'categories', label: 'Danh Mục Món Ăn Hot', icon: '🍲' },
+      { id: 'bestseller', label: 'Bộ Sưu Tập Món Bestseller', icon: '👑' },
       { id: 'promotions', label: 'Voucher & Mã Ưu Đãi Đang Chạy', icon: '🎁' },
-      { id: 'trustBadges', label: 'Cam Kết Hoa Tươi 3 Giờ & Freeship', icon: '⚡' }
+      { id: 'trustBadges', label: 'Cam Kết Giao Nóng 15-35P & Freeship', icon: '⚡' }
     ],
     products: [
-      { id: 'productsHeader', label: 'Tiêu Đề Danh Mục & Bảng Giá', icon: '💐' },
-      { id: 'categoriesFilter', label: 'Thanh Phân Loại Dịp Tặng Hoa', icon: '🌺' },
-      { id: 'productsGrid', label: 'Lưới Sản Phẩm Hoa Thiết Kế', icon: '📦' }
+      { id: 'productsHeader', label: 'Tiêu Đề Thực Đơn & Bảng Giá', icon: '🍲' },
+      { id: 'categoriesFilter', label: 'Thanh Phân Loại Danh Mục Món', icon: '🍜' },
+      { id: 'productsGrid', label: 'Lưới Danh Sách Món Ăn Vặt', icon: '📦' }
     ],
     services: [
-      { id: 'servicesIntro', label: 'Giới Thiệu Dịch Vụ Thiết Kế Hoa', icon: '🎨' },
-      { id: 'servicesWedding', label: 'Gói Hoa Cưới & Sự Kiện Cao Cấp', icon: '💍' }
+      { id: 'servicesIntro', label: 'Giới Thiệu Dịch Vụ Món Ăn', icon: '🎨' },
+      { id: 'servicesWedding', label: 'Combo Tiệc Nhóm & Văn Phòng', icon: '🍢' }
     ],
     articles: [
-      { id: 'articlesHeader', label: 'Tiêu Đề Cẩm Nang Hoa Tươi', icon: '📰' },
-      { id: 'articlesList', label: 'Danh Sách Bài Viết Mẹo Chăm Hoa', icon: '📖' }
+      { id: 'articlesHeader', label: 'Tiêu Đề Cẩm Nang Ẩm Thực', icon: '📰' },
+      { id: 'articlesList', label: 'Danh Sách Bài Viết Ẩm Thực', icon: '📖' }
     ],
     about: [
-      { id: 'aboutStory', label: 'Câu Chuyện Thương Hiệu Florielle', icon: '🌿' },
-      { id: 'aboutFlorist', label: 'Đội Ngũ Nghệ Nhân Florist 10 Năm', icon: '✂️' }
+      { id: 'aboutStory', label: 'Câu Chuyện Quán Ăn Vặt VV', icon: '🏮' },
+      { id: 'aboutFlorist', label: 'Đội Ngũ Bếp Trưởng Tâm Huyết', icon: '🍳' }
     ],
     contact: [
-      { id: 'contactHotline', label: 'Hotline 24/7 & Kênh Zalo CSKH', icon: '📞' },
-      { id: 'contactMap', label: 'Bản Đồ Showroom 105 Doãn Kế Thiện', icon: '📍' }
+      { id: 'contactHotline', label: 'Hotline & Kênh Zalo Đặt Món', icon: '📞' },
+      { id: 'contactMap', label: 'Bản Đồ Quán 105 Doãn Kế Thiện', icon: '📍' }
     ],
     footer: [
       { id: 'footerLinks', label: 'Liên Kết Chân Trang & Bản Quyền', icon: '⚓' },
-      { id: 'footerPolicy', label: 'Cam Kết Đổi Trả & Bảo Hành Hoa', icon: '🛡️' }
+      { id: 'footerPolicy', label: 'Chính Sách Đổi Trả & Bồi Hoàn Món', icon: '🛡️' }
     ],
     branding: [
-      { id: 'brandIdentity', label: 'Tên Thương Hiệu & Slogan Tiệm', icon: '🏷️' },
-      { id: 'brandMascot', label: 'Linh Vật Trợ Lý Ảo Bé Hoa Flori', icon: '🧚' }
+      { id: 'brandIdentity', label: 'Tên Thương Hiệu & Slogan Quán', icon: '🏷️' },
+      { id: 'brandMascot', label: 'Linh Vật Bé Bếp VV 🍜', icon: '🍳' }
     ]
   };
 
@@ -327,11 +327,11 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
 
   const workspaceMetaMap: Record<CmsPageId, { title: string; shortTitle: string }> = {
     home: { title: 'CHỈNH SỬA TRANG CHỦ', shortTitle: 'Trang chủ' },
-    products: { title: 'CHỈNH SỬA BẢNG GIÁ & CATALOG', shortTitle: 'Mẫu hoa' },
-    services: { title: 'CHỈNH SỬA DỊCH VỤ & HOA CƯỚI', shortTitle: 'Dịch vụ' },
+    products: { title: 'CHỈNH SỬA BẢNG GIÁ & THỰC ĐƠN', shortTitle: 'Thực đơn' },
+    services: { title: 'CHỈNH SỬA DỊCH VỤ & COMBO NHÓM', shortTitle: 'Dịch vụ' },
     articles: { title: 'CHỈNH SỬA CẨM NANG & TIN TỨC', shortTitle: 'Cẩm nang' },
     about: { title: 'CHỈNH SỬA GIỚI THIỆU THƯƠNG HIỆU', shortTitle: 'Giới thiệu' },
-    contact: { title: 'CHỈNH SỬA LIÊN HỆ & SHOWROOM', shortTitle: 'Liên hệ' },
+    contact: { title: 'CHỈNH SỬA LIÊN HỆ & CỬA HÀNG', shortTitle: 'Liên hệ' },
     footer: { title: 'CHỈNH SỬA CHÂN TRANG FOOTER', shortTitle: 'Chân trang' },
     branding: { title: 'QUẢN LÝ NHẬN DIỆN & LINH VẬT', shortTitle: 'Thương hiệu' }
   };
@@ -775,7 +775,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
             <CmsPreviewTarget
               editor={previewEditor}
               target="aboutFlorist"
-              label="Đội Ngũ Nghệ Nhân Florist (Bấm để sửa)"
+              label="Đội Ngũ Bếp Trưởng (Bấm để sửa)"
             >
               <div className="p-6 rounded-2xl bg-emerald-50/50 border border-emerald-200 space-y-2">
                 <span className="text-xs font-bold text-emerald-800 uppercase">
@@ -794,7 +794,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
             <CmsPreviewTarget
               editor={previewEditor}
               target="contactHotline"
-              label="Hotline 24/7 & Showroom (Bấm để sửa)"
+              label="Hotline Đặt Món & Quán Ăn (Bấm để sửa)"
             >
               <div className="p-6 rounded-2xl bg-white border border-slate-200 space-y-3">
                 <span className="text-xs font-bold text-sky-700 uppercase">
@@ -803,7 +803,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
                 <h3 className="text-xl font-bold text-slate-800">{draftContact.title}</h3>
                 <div className="space-y-1 text-xs text-slate-700">
                   <p>
-                    <strong>Hotline Đặt Hoa:</strong> {draftContact.hotline}
+                    <strong>Hotline Đặt Món:</strong> {draftContact.hotline}
                   </p>
                   <p>
                     <strong>Địa chỉ:</strong> {draftContact.address}
@@ -878,12 +878,12 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
             >
               <div className="p-6 rounded-2xl bg-amber-50/60 border border-amber-200 flex items-center gap-4">
                 <div className="w-16 h-16 rounded-2xl bg-white border border-amber-200 flex items-center justify-center text-3xl shadow-xs">
-                  🌸
+                  🍜
                 </div>
                 <div>
                   <h4 className="font-bold text-sm text-slate-800">{draftBranding.mascotName}</h4>
                   <p className="text-xs text-slate-600">
-                    Linh vật hoạt họa hỗ trợ khách hàng, chọn hoa và nhận diện thương hiệu.
+                    Linh vật hoạt họa hỗ trợ khách hàng, chọn món và nhận diện thương hiệu.
                   </p>
                 </div>
               </div>
@@ -911,7 +911,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
                 value={draftHero.badge || ''}
                 onChange={(e) => setDraftHero({ ...draftHero, badge: e.target.value })}
                 className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-emerald-600"
-                placeholder="Tiệm Hoa Tươi Nghệ Thuật..."
+                placeholder="Quán Ăn Vặt VV..."
               />
             </div>
             <div>
@@ -921,7 +921,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
                 value={draftHero.title || ''}
                 onChange={(e) => setDraftHero({ ...draftHero, title: e.target.value })}
                 className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-emerald-600"
-                placeholder="Hoa Tươi Thiết Kế..."
+                placeholder="Món Ăn Vặt Nóng Hổi..."
               />
             </div>
             <div>
@@ -931,7 +931,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
                 value={draftHero.subtitle || ''}
                 onChange={(e) => setDraftHero({ ...draftHero, subtitle: e.target.value })}
                 className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-emerald-600"
-                placeholder="Mỗi bó hoa là một tác phẩm..."
+                placeholder="Mỗi món ăn là một trải nghiệm chuẩn vị..."
               />
             </div>
             <div>
@@ -941,7 +941,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
                 value={draftHero.ctaText || ''}
                 onChange={(e) => setDraftHero({ ...draftHero, ctaText: e.target.value })}
                 className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-emerald-600"
-                placeholder="Khám Phá Mẫu Hoa Ngay"
+                placeholder="Khám Phá Thực Đơn Ngay"
               />
             </div>
             <div>
@@ -1008,16 +1008,16 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
         return (
           <div className="space-y-4">
             <p className="text-xs text-slate-600">
-              Chỉnh sửa thông tin 6 dịp tặng hoa hiển thị trên trang chủ và bộ lọc:
+              Chỉnh sửa thông tin danh mục món ăn hiển thị trên trang chủ và bộ lọc:
             </p>
             <div className="space-y-3 max-h-[420px] overflow-y-auto pr-1">
               {draftCategories.slice(0, 6).map((cat, idx) => (
                 <div key={cat.id} className="p-3 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
                   <span className="text-[10px] font-bold uppercase text-emerald-700">
-                    Dịp #{idx + 1}: {cat.name}
+                    Danh mục #{idx + 1}: {cat.name}
                   </span>
                   <div>
-                    <label className="block text-[11px] font-medium text-slate-600">Tên Dịp</label>
+                    <label className="block text-[11px] font-medium text-slate-600">Tên Danh Mục</label>
                     <input
                       type="text"
                       value={cat.name}
@@ -1067,12 +1067,12 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
         return (
           <div className="space-y-4">
             <p className="text-xs text-slate-600">
-              Khu vực hiển thị các mẫu hoa bán chạy nhất tiệm. Mẫu hoa được quản lý tự động từ phân hệ Kho Mẫu Hoa.
+              Khu vực hiển thị các món ăn bán chạy nhất quán. Món ăn được quản lý tự động từ phân hệ Quản lý Thực đơn.
             </p>
-            <div className="p-3.5 rounded-xl bg-pink-50/80 border border-pink-200 text-xs text-pink-900 space-y-1.5">
+            <div className="p-3.5 rounded-xl bg-orange-50/80 border border-orange-200 text-xs text-orange-900 space-y-1.5">
               <p className="font-bold">💡 Mẹo trưng bày Bestseller:</p>
               <p className="text-[11px] leading-relaxed">
-                Để gán một mẫu hoa vào danh sách Bestseller xuất hiện ở vị trí ưu tiên trên trang chủ, bạn hãy vào <strong>Kho Mẫu Hoa</strong> và bật công tắc <strong>Best Seller</strong> của sản phẩm đó.
+                Để gán một món ăn vào danh sách Bestseller xuất hiện ở vị trí ưu tiên trên trang chủ, bạn hãy vào <strong>Quản lý Thực đơn</strong> và gắn nhãn <strong>Best Seller</strong> hoặc <strong>Hot</strong> của món đó.
               </p>
             </div>
           </div>
@@ -1139,12 +1139,12 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
         return (
           <div className="space-y-4">
             <p className="text-xs text-slate-600">
-              Khu vực 4 cam kết chất lượng hoa tươi (Giao nhanh 15-60p, hoa tươi trong ngày, chụp ảnh thật, quà tặng thiệp & nơ).
+              Khu vực 4 cam kết chất lượng món ăn (Giao nóng 15-35p, nguyên liệu tươi sạch, đóng gói hộp giữ nhiệt, đổi trả bù món 15p).
             </p>
             <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1">
-              <p className="font-bold">✅ Tiêu chuẩn cam kết V&V Florielle</p>
+              <p className="font-bold">✅ Tiêu chuẩn cam kết Quán Ăn Vặt VV</p>
               <p className="text-[11px] text-emerald-800">
-                Hiển thị nổi bật giúp tăng 45% tỷ lệ chốt đơn và sự tin cậy của khách hàng đặt hoa online.
+                Hiển thị nổi bật giúp tăng 45% tỷ lệ chốt đơn và sự tin cậy của khách hàng đặt món online.
               </p>
             </div>
           </div>
@@ -1173,9 +1173,9 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
               />
             </div>
             <div className="pt-2 border-t border-slate-200 space-y-3">
-              <span className="text-[11px] font-bold uppercase text-pink-700">Khối Hoa Cưới</span>
+              <span className="text-[11px] font-bold uppercase text-orange-700">Khối Combo Tiệc</span>
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Tiêu đề gói cưới</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Tiêu đề gói combo</label>
                 <input
                   type="text"
                   value={draftServices.weddingTitle}
@@ -1228,9 +1228,9 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
               />
             </div>
             <div className="pt-2 border-t border-slate-200 space-y-3">
-              <span className="text-[11px] font-bold uppercase text-emerald-800">Khối Đội Ngũ Florist</span>
+              <span className="text-[11px] font-bold uppercase text-emerald-800">Khối Đội Ngũ Bếp Trưởng</span>
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Tiêu đề nghệ nhân</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Tiêu đề bếp trưởng</label>
                 <input
                   type="text"
                   value={draftAbout.floristTitle}
@@ -1256,7 +1256,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Hotline Đặt Hoa</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1">Hotline Đặt Món</label>
               <input
                 type="text"
                 value={draftContact.hotline}
@@ -1342,7 +1342,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Tên linh vật tiệm hoa</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1">Tên linh vật quán ăn</label>
               <input
                 type="text"
                 value={draftBranding.mascotName}
