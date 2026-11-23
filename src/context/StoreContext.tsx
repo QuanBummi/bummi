@@ -764,27 +764,39 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   };
 
-  // Persistence Loaders (Enforce clean sync of exactly 54 products - 9 per category)
+  // Persistence Loaders (Enforce clean sync of snacks & drinks menu with auto-heal for demo images)
   const [products, setProducts] = useState<FlowerProduct[]>(() => {
-    const catalogVersion = localStorage.getItem('vv_anvat_products_catalog_version');
-    if (catalogVersion !== 'v1_18_food_products') {
-      localStorage.setItem('vv_anvat_products_catalog_version', 'v1_18_food_products');
-      localStorage.setItem('vv_anvat_products', JSON.stringify(INITIAL_PRODUCTS));
+    const CURRENT_CATALOG_VERSION = 'v2_food_products_snack_menu';
+    const catalogVersion = typeof window !== 'undefined' ? localStorage.getItem('vv_anvat_products_catalog_version') : null;
+    
+    if (catalogVersion !== CURRENT_CATALOG_VERSION) {
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('vv_anvat_products_catalog_version', CURRENT_CATALOG_VERSION);
+        localStorage.setItem('vv_anvat_products', JSON.stringify(INITIAL_PRODUCTS));
+      }
       return INITIAL_PRODUCTS;
     }
-    const saved = localStorage.getItem('vv_anvat_products');
+    
+    const saved = typeof window !== 'undefined' ? localStorage.getItem('vv_anvat_products') : null;
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length >= 18) {
-          // Verify each category has products
-          const requiredCats = ['my-cay', 'my-tron', 'lau-mini', 'an-vat-chien', 'tra-tra-sua', 'combo-nhom'];
-          const isComplete = requiredCats.every((cId) => parsed.some((p: FlowerProduct) => p.categoryId === cId));
-          if (isComplete) return parsed;
+          // Auto-heal: Ensure all items have valid imageUrl matching current INITIAL_PRODUCTS if empty or broken
+          const healed = parsed.map((item: FlowerProduct) => {
+            const initialMatch = INITIAL_PRODUCTS.find((p) => p.id === item.id);
+            if (initialMatch && (!item.imageUrl || item.imageUrl.trim() === '')) {
+              return { ...item, imageUrl: initialMatch.imageUrl };
+            }
+            return item;
+          });
+          return healed;
         }
       } catch (e) {}
     }
-    localStorage.setItem('vv_anvat_products', JSON.stringify(INITIAL_PRODUCTS));
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('vv_anvat_products', JSON.stringify(INITIAL_PRODUCTS));
+    }
     return INITIAL_PRODUCTS;
   });
 

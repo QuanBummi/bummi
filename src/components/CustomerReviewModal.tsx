@@ -165,7 +165,7 @@ export const CustomerReviewModal: React.FC = () => {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header with Snack Food Gradient */}
-        <div className="relative px-6 pt-5 pb-4 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white shrink-0">
+        <div className="relative px-6 pt-5 pb-4 bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 text-white shrink-0">
           <button
             type="button"
             onClick={handleClose}
@@ -395,7 +395,7 @@ export const CustomerReviewModal: React.FC = () => {
             <button
               type="submit"
               disabled={isSubmitting || isUploadingPhoto || comment.trim().length < 5}
-              className="flex-2 py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white text-xs font-bold hover:shadow-lg hover:shadow-emerald-600/25 active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2"
+              className="flex-2 py-3 px-4 rounded-xl bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 text-white text-xs font-bold hover:shadow-lg hover:shadow-orange-500/25 active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2"
             >
               {isSubmitting ? (
                 <span>Đang gửi đánh giá...</span>

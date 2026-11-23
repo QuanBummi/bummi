@@ -49,6 +49,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     addToCart(product, 1, 'Cay Vừa (Cấp 2)', 'Giao nóng giòn!', true);
   };
 
+  const fallbackSnackImage = 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=800&auto=format&fit=crop&q=80';
+  const displayImage = product.imageUrl && product.imageUrl.trim() !== '' ? product.imageUrl : fallbackSnackImage;
+
   return (
     <div
       onClick={() => setSelectedProduct(product)}
@@ -57,34 +60,23 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       {/* Top Media Container - REAL PHOTOGRAPHY IMAGE */}
       <div className="relative p-2 sm:p-2.5">
         <div className="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-100 shadow-inner group">
-          {!imageError && product.imageUrl ? (
-            <>
-              {!imageLoaded && (
-                <div className="absolute inset-0 bg-gradient-to-br from-emerald-50/70 via-slate-100 to-teal-50/50 animate-pulse" />
-              )}
-              <img
-                src={product.imageUrl}
-                alt={product.name}
-                className={`w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-108 ${
-                  imageLoaded ? 'opacity-100' : 'opacity-0'
-                }`}
-                loading="lazy"
-                onLoad={() => setImageLoaded(true)}
-                onError={() => setImageError(true)}
-              />
-            </>
-          ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-emerald-50/90 via-teal-50/50 to-rose-50/70 text-emerald-800 p-3 text-center select-none relative overflow-hidden">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-emerald-100/80 border border-emerald-200/70 flex items-center justify-center text-emerald-700 shadow-inner mb-1.5 group-hover:scale-110 transition-transform">
-                <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600 animate-pulse" />
-              </div>
-              <span className="text-[10.5px] sm:text-[11.5px] font-bold text-slate-700 tracking-wide">
-                Quán Ăn Vặt VV
-              </span>
-              <span className="text-[8.5px] sm:text-[9.5px] text-orange-600 font-medium mt-0.5">
-                Chế Biến Nóng
-              </span>
-            </div>
+          <img
+            src={imageError ? fallbackSnackImage : displayImage}
+            alt={product.name}
+            className={`w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-108 ${
+              imageLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
+            loading="lazy"
+            onLoad={() => setImageLoaded(true)}
+            onError={(e) => {
+              if (!imageError) {
+                setImageError(true);
+                (e.currentTarget as HTMLImageElement).src = fallbackSnackImage;
+              }
+            }}
+          />
+          {!imageLoaded && (
+            <div className="absolute inset-0 bg-gradient-to-br from-amber-50/70 via-slate-100 to-orange-50/50 animate-pulse" />
           )}
         </div>
 
