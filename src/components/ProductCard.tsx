@@ -148,7 +148,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           </div>
 
           {/* Product Name */}
-          <h3 className="font-bold text-xs sm:text-sm text-slate-800 line-clamp-2 leading-snug group-hover:text-emerald-700 transition-colors min-h-[32px] sm:min-h-[38px]">
+          <h3 className="font-bold text-xs sm:text-sm text-slate-800 line-clamp-2 leading-snug group-hover:text-orange-700 transition-colors min-h-[32px] sm:min-h-[38px]">
             {product.name}
           </h3>
 
@@ -164,7 +164,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               </span>
             ))}
             {product.flowerTypes.length > 1 && (
-              <span className="text-[8.5px] sm:text-[9.5px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded-md border border-emerald-200/60 shrink-0">
+              <span className="text-[8.5px] sm:text-[9.5px] font-bold text-orange-700 bg-orange-50 px-1.5 py-0.5 rounded-md border border-orange-200/60 shrink-0">
                 +{product.flowerTypes.length - 1}
               </span>
             )}
@@ -189,7 +189,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             )}
           </div>
 
-          {/* Hàng dưới: 2 nút riêng biệt [🛒 Thêm giỏ] và [⚡ Đặt hoa] đồng bộ theo màu Branding */}
+          {/* Hàng dưới: 2 nút riêng biệt [🛒 Thêm giỏ] và [⚡ Đặt món] đồng bộ theo màu Branding */}
           <div className="grid grid-cols-2 gap-1.5 w-full">
             <button
               type="button"
@@ -199,13 +199,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
                 !product.isAvailable ? 'opacity-50 cursor-not-allowed bg-slate-100 text-slate-400 border-slate-200' : ''
               }`}
               style={product.isAvailable ? {
-                borderColor: 'var(--primary-border, rgba(16, 185, 129, 0.35))',
-                backgroundColor: 'var(--primary-light, #ecfdf5)',
-                color: 'var(--primary-color, #059669)',
+                borderColor: 'var(--primary-border, rgba(234, 88, 12, 0.35))',
+                backgroundColor: 'var(--primary-light, #fff7ed)',
+                color: 'var(--primary-color, #ea580c)',
               } : undefined}
-              title="Thêm hoa vào giỏ để chọn tiếp nhiều bó"
+              title="Thêm món vào giỏ để chọn tiếp món khác"
             >
-              <ShoppingBag className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" style={{ color: 'var(--primary-color, #059669)' }} />
+              <ShoppingBag className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" style={{ color: 'var(--primary-color, #ea580c)' }} />
               <span className="truncate">Thêm giỏ</span>
             </button>
 
@@ -217,13 +217,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
                 !product.isAvailable ? 'opacity-50 cursor-not-allowed bg-slate-400' : ''
               }`}
               style={product.isAvailable ? {
-                background: 'linear-gradient(135deg, var(--primary-color, #059669) 0%, var(--primary-hover, #047857) 100%)',
-                boxShadow: '0 4px 14px var(--primary-glow, rgba(16, 185, 129, 0.25))',
+                background: 'linear-gradient(135deg, var(--primary-color, #ea580c) 0%, var(--primary-hover, #c2410c) 100%)',
+                boxShadow: '0 4px 14px var(--primary-glow, rgba(234, 88, 12, 0.25))',
               } : undefined}
-              title="Đặt mua ngay 1 bó này và thanh toán"
+              title="Đặt món này giao nóng ngay"
             >
               <Zap className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 text-amber-300 fill-amber-300" />
-              <span className="truncate">Đặt hoa</span>
+              <span className="truncate">Đặt món</span>
             </button>
           </div>
         </div>

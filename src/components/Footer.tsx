@@ -34,26 +34,26 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
               onClick={() => onOpenPopup && onOpenPopup('locations')}
               className="flex items-center sm:items-start gap-1.5 min-[375px]:gap-2 sm:gap-3 p-1.5 min-[375px]:p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/70 hover:bg-white/90 backdrop-blur-md border border-white/90 shadow-2xs transition-all cursor-pointer hover:-translate-y-0.5 active:scale-98"
             >
-              <div className="w-6 h-6 min-[375px]:w-7 min-[375px]:h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-emerald-50/90 text-emerald-700 flex items-center justify-center shrink-0 border border-emerald-200/80 shadow-2xs">
+              <div className="w-6 h-6 min-[375px]:w-7 min-[375px]:h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-orange-50/90 text-orange-700 flex items-center justify-center shrink-0 border border-orange-200/80 shadow-2xs">
                 <img src="/icons/icon-truck-3d.png" alt="Giao hỏa tốc" className="w-4 h-4 sm:w-6 sm:h-6 object-contain drop-shadow-xs" />
               </div>
               <div className="min-w-0">
                 <h4 className="font-bold text-slate-800 text-[10px] min-[375px]:text-[11px] sm:text-sm leading-tight truncate">
-                  Giao Hoả Tốc 15P
+                  Ship Nóng Hỏa Tốc
                 </h4>
                 <p className="text-[8.5px] min-[375px]:text-[9.5px] sm:text-xs text-slate-500 mt-0.5 truncate leading-relaxed">
-                  15P nội &amp; 60P ngoại thành HN.
+                  20 - 35P nội thành Hà Nội.
                 </p>
               </div>
             </div>
 
-            {/* Card 2: Hoa Tuyển Chọn Thượng Hạng */}
+            {/* Card 2: Món Ngon Chuẩn Vị */}
             <div
               onClick={() => onOpenPopup && onOpenPopup('guarantee')}
               className="flex items-center sm:items-start gap-1.5 min-[375px]:gap-2 sm:gap-3 p-1.5 min-[375px]:p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/70 hover:bg-white/90 backdrop-blur-md border border-white/90 shadow-2xs transition-all cursor-pointer hover:-translate-y-0.5 active:scale-98"
             >
               <div className="w-6 h-6 min-[375px]:w-7 min-[375px]:h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-rose-50/90 text-rose-700 flex items-center justify-center shrink-0 border border-rose-200/80 shadow-2xs">
-                <img src="/icons/icon-heart-3d.png" alt="Hoa tuyển chọn thượng hạng" className="w-4 h-4 sm:w-6 sm:h-6 object-contain drop-shadow-xs" />
+                <img src="/icons/icon-heart-3d.png" alt="Món ngon chuẩn vị" className="w-4 h-4 sm:w-6 sm:h-6 object-contain drop-shadow-xs" />
               </div>
               <div className="min-w-0">
                 <h4 className="font-bold text-slate-800 text-[10px] min-[375px]:text-[11px] sm:text-sm leading-tight truncate">
@@ -123,75 +123,75 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
               <div className="space-y-1 sm:space-y-2 text-[8px] min-[375px]:text-[9px] sm:text-xs pt-1 sm:pt-2 border-t border-slate-100/80">
                 <div
                   onClick={() => setCurrentView('contact')}
-                  className="flex items-center gap-1 cursor-pointer hover:text-emerald-700 transition-colors truncate"
+                  className="flex items-center gap-1 cursor-pointer hover:text-orange-700 transition-colors truncate"
                   title={settings.address}
                 >
-                  <MapPin className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-emerald-600 shrink-0" />
+                  <MapPin className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-orange-600 shrink-0" />
                   <span className="truncate">{settings.address || '105 Doãn Kế Thiện, CG'}</span>
                 </div>
                 <div className="flex items-center gap-1 truncate">
-                  <PhoneCall className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-emerald-600 shrink-0" />
+                  <PhoneCall className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-orange-600 shrink-0" />
                   <a
                     href={`tel:${settings.hotline.replace(/[^0-9]/g, '')}`}
-                    className="text-slate-900 font-bold hover:text-emerald-700 hover:underline truncate"
+                    className="text-slate-900 font-bold hover:text-orange-700 hover:underline truncate"
                   >
                     {settings.hotline}
                   </a>
                 </div>
                 <div className="flex items-center gap-1 truncate text-slate-500">
-                  <Clock className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-emerald-600 shrink-0" />
-                  <span className="truncate">06:30 - 21:30</span>
+                  <Clock className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-orange-600 shrink-0" />
+                  <span className="truncate">{settings.openingHours || '09:00 - 23:00'}</span>
                 </div>
               </div>
             </div>
 
-            {/* Card 2: Khung Danh Mục Hoa Tiêu Biểu */}
+            {/* Card 2: Khung Danh Mục Món Ăn Tiêu Biểu */}
             <div className="rounded-xl sm:rounded-2xl bg-white/60 hover:bg-white/75 backdrop-blur-md border border-white/80 p-2 sm:p-5 shadow-2xs space-y-1.5 sm:space-y-3 transition-colors flex flex-col justify-between">
               <div>
                 <div className="font-bold text-[10px] min-[375px]:text-[11.5px] sm:text-sm text-slate-900 flex items-center gap-1 sm:gap-2">
-                  <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 shrink-0" />
-                  <span className="truncate">Danh Mục Hoa</span>
+                  <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-orange-500 shrink-0" />
+                  <span className="truncate">Thực Đơn Hot</span>
                 </div>
                 <ul className="space-y-1 sm:space-y-2 text-[8px] min-[375px]:text-[9px] sm:text-xs text-slate-600 mt-1 sm:mt-2">
                   <li
                     onClick={() => {
-                      setSelectedCategory('khai-truong');
+                      setSelectedCategory('my-cay');
                       setCurrentView('store');
                     }}
-                    className="hover:text-emerald-700 cursor-pointer transition-colors flex items-center gap-1 truncate"
+                    className="hover:text-orange-700 cursor-pointer transition-colors flex items-center gap-1 truncate"
                   >
-                    <span className="text-emerald-600 shrink-0 text-[8px] sm:text-xs">❖</span>
-                    <span className="truncate">Khai trương tài lộc</span>
+                    <span className="text-orange-600 shrink-0 text-[8px] sm:text-xs">❖</span>
+                    <span className="truncate">Mỳ Cay 7 Cấp Độ</span>
                   </li>
                   <li
                     onClick={() => {
-                      setSelectedCategory('sinh-nhat');
+                      setSelectedCategory('my-tron');
                       setCurrentView('store');
                     }}
-                    className="hover:text-emerald-700 cursor-pointer transition-colors flex items-center gap-1 truncate"
+                    className="hover:text-orange-700 cursor-pointer transition-colors flex items-center gap-1 truncate"
                   >
-                    <span className="text-emerald-600 shrink-0 text-[8px] sm:text-xs">❖</span>
-                    <span className="truncate">Sinh nhật thiết kế</span>
+                    <span className="text-orange-600 shrink-0 text-[8px] sm:text-xs">❖</span>
+                    <span className="truncate">Mỳ Trộn Sốt Cay</span>
                   </li>
                   <li
                     onClick={() => {
-                      setSelectedCategory('tinh-yeu');
+                      setSelectedCategory('lau-mini');
                       setCurrentView('store');
                     }}
-                    className="hover:text-emerald-700 cursor-pointer transition-colors flex items-center gap-1 truncate"
+                    className="hover:text-orange-700 cursor-pointer transition-colors flex items-center gap-1 truncate"
                   >
-                    <span className="text-emerald-600 shrink-0 text-[8px] sm:text-xs">❖</span>
-                    <span className="truncate">Hoa tình yêu Ecuador</span>
+                    <span className="text-orange-600 shrink-0 text-[8px] sm:text-xs">❖</span>
+                    <span className="truncate">Lẩu Mini Mang Về</span>
                   </li>
                   <li
                     onClick={() => {
-                      setSelectedCategory('lan-ho-diep');
+                      setSelectedCategory('an-vat-chien');
                       setCurrentView('store');
                     }}
-                    className="hover:text-emerald-700 cursor-pointer transition-colors flex items-center gap-1 truncate"
+                    className="hover:text-orange-700 cursor-pointer transition-colors flex items-center gap-1 truncate"
                   >
-                    <span className="text-emerald-600 shrink-0 text-[8px] sm:text-xs">❖</span>
-                    <span className="truncate">Lan Hồ Điệp đại sảnh</span>
+                    <span className="text-orange-600 shrink-0 text-[8px] sm:text-xs">❖</span>
+                    <span className="truncate">Ăn Vặt Nóng &amp; Chiên</span>
                   </li>
                 </ul>
               </div>
@@ -200,10 +200,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                 onClick={() => {
                   if (onOpenPopup) onOpenPopup('care');
                 }}
-                className="hover:text-emerald-700 cursor-pointer transition-colors text-emerald-700 font-semibold pt-1 border-t border-slate-100/80 flex items-center gap-1 text-[8px] min-[375px]:text-[9px] sm:text-xs truncate"
+                className="hover:text-orange-700 cursor-pointer transition-colors text-orange-700 font-semibold pt-1 border-t border-slate-100/80 flex items-center gap-1 text-[8px] min-[375px]:text-[9px] sm:text-xs truncate"
               >
-                <Droplets className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-emerald-600 shrink-0" />
-                <span className="truncate">Cẩm nang chăm hoa</span>
+                <Droplets className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-orange-600 shrink-0" />
+                <span className="truncate">Cẩm nang ẩm thực</span>
               </div>
             </div>
 
@@ -212,11 +212,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
               <div>
                 <div className="font-bold text-[10px] min-[375px]:text-[11.5px] sm:text-sm text-slate-900 flex items-center justify-between gap-1">
                   <span className="flex items-center gap-1 truncate">
-                    <QrCode className="w-3 h-3 sm:w-4 sm:h-4 text-emerald-600 shrink-0" />
+                    <QrCode className="w-3 h-3 sm:w-4 sm:h-4 text-orange-600 shrink-0" />
                     <span className="truncate">Quét VietQR</span>
                   </span>
-                  <span className="text-[7.5px] min-[375px]:text-[8.5px] sm:text-[10px] bg-emerald-100 text-emerald-800 font-bold px-1 sm:px-1.5 py-0.5 rounded-full shrink-0">
-                    Cọc 50%
+                  <span className="text-[7.5px] min-[375px]:text-[8.5px] sm:text-[10px] bg-orange-100 text-orange-800 font-bold px-1 sm:px-1.5 py-0.5 rounded-full shrink-0">
+                    Freeship 3km
                   </span>
                 </div>
                 <div className="space-y-1 sm:space-y-1.5 text-[8px] min-[375px]:text-[9px] sm:text-xs mt-1 sm:mt-2">
@@ -225,7 +225,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
                   </div>
                   <div className="truncate">
                     STK:{' '}
-                    <strong className="text-emerald-700 font-mono text-[8.5px] min-[375px]:text-[9.5px] sm:text-sm font-black">
+                    <strong className="text-orange-700 font-mono text-[8.5px] min-[375px]:text-[9.5px] sm:text-sm font-black">
                       {settings.bankAccount}
                     </strong>
                   </div>
@@ -238,17 +238,17 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPopup }) => {
               <div className="text-[7.5px] min-[375px]:text-[8.5px] sm:text-[11px] text-slate-500 pt-1 border-t border-slate-100/80 flex flex-col gap-1">
                 <div className="flex items-center justify-between gap-1">
                   <span className="shrink-0">Cú pháp:</span>
-                  <span className="font-mono bg-white px-1 sm:px-2 py-0.5 rounded border border-slate-200 text-emerald-800 font-bold truncate text-[7.5px] min-[375px]:text-[8.5px] sm:text-xs">
-                    VVF [Mã]
+                  <span className="font-mono bg-white px-1 sm:px-2 py-0.5 rounded border border-slate-200 text-orange-800 font-bold truncate text-[7.5px] min-[375px]:text-[8.5px] sm:text-xs">
+                    VVAV [Mã]
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => onOpenPopup && onOpenPopup('policy')}
-                  className="text-left text-[7.5px] min-[375px]:text-[8.5px] sm:text-[10.5px] text-emerald-700 hover:text-emerald-900 font-bold flex items-center gap-1 cursor-pointer hover:underline transition-colors mt-0.5"
+                  className="text-left text-[7.5px] min-[375px]:text-[8.5px] sm:text-[10.5px] text-orange-700 hover:text-orange-900 font-bold flex items-center gap-1 cursor-pointer hover:underline transition-colors mt-0.5"
                 >
                   <FileText className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0" />
-                  <span className="truncate">Quy định cọc &amp; hoàn hủy ↗</span>
+                  <span className="truncate">Chính sách đặt món &amp; ship nóng ↗</span>
                 </button>
               </div>
             </div>

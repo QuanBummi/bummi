@@ -219,12 +219,12 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
     }
     return {
       type: 'FLOWER',
-      label: 'Voucher Tiền Hoa',
+      label: 'Voucher Giảm Món',
       icon: Gift,
-      cardBorder: 'border-rose-300/90 bg-rose-50/60 hover:border-rose-400',
-      badgeBg: 'bg-rose-100 text-rose-800 border-rose-200/80',
-      actionColor: 'bg-rose-600 hover:bg-rose-700 text-white',
-      iconColor: 'text-rose-700'
+      cardBorder: 'border-orange-300/90 bg-orange-50/60 hover:border-orange-400',
+      badgeBg: 'bg-orange-100 text-orange-800 border-orange-200/80',
+      actionColor: 'bg-orange-600 hover:bg-orange-700 text-white',
+      iconColor: 'text-orange-700'
     };
   };
 
@@ -408,7 +408,7 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
                       type="button"
                       onClick={() => addToCart(p, 1, undefined, undefined, false, true)}
                       className="flex-1 py-1.5 px-2 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-800 text-[11px] font-bold transition-colors flex items-center justify-center gap-1 cursor-pointer active:scale-95"
-                      title="Thêm mẫu hoa vào giỏ hàng"
+                      title="Thêm món ăn vào giỏ hàng"
                     >
                       <Plus className="w-3.5 h-3.5 text-orange-600" />
                       <span>Thêm giỏ</span>
@@ -446,7 +446,7 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
                   <span>Mã Giảm Giá Giờ Vàng (Áp dụng trong 1h)</span>
                 </span>
                 <span className="text-[11px] text-orange-700 font-semibold">
-                  Tối đa 1 mã hoa / đơn
+                  Tối đa 1 mã / đơn
                 </span>
               </div>
 
@@ -543,7 +543,7 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
               <span>Kho Voucher &amp; Ưu Đãi Độc Quyền</span>
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
-              Lưu mã vào ví hội viên để tự động giảm giá khi đặt hoa tại V&amp;V Florielle
+              Lưu mã vào ví hội viên để tự động giảm giá khi đặt món tại Quán Ăn Vặt VV
             </p>
           </div>
 
@@ -718,7 +718,7 @@ export const PromotionsTickerSection: React.FC<PromotionsTickerSectionProps> = (
                   { id: 'ALL', label: `Tất cả (${visiblePromotions.length})` },
                   { id: 'FREESHIP', label: '🚚 Mã Vận Chuyển' },
                   { id: 'FLASH_DEAL', label: '🔥 Flash Deal & Sự Kiện' },
-                  { id: 'FLOWER', label: '🎁 Tiền Hoa' }
+                  { id: 'FLOWER', label: '🎁 Giảm Tiền Món' }
                 ].map((tab) => (
                   <button
                     key={tab.id}

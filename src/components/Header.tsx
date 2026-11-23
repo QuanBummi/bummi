@@ -616,7 +616,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                   </button>
                 </form>
 
-                {/* Danh sách gợi ý mẫu hoa trực quan khi gõ từ khóa (Bấm vào mở xem chi tiết ngay) */}
+                {/* Danh sách gợi ý món ăn trực quan khi gõ từ khóa (Bấm vào mở xem chi tiết ngay) */}
                 {localSearch.trim() && (
                   <div className="mt-2 p-2 rounded-2xl bg-white/95 backdrop-blur-2xl border border-white/95 shadow-[0_16px_36px_rgba(0,0,0,0.18)] max-h-72 overflow-y-auto space-y-1">
                     <div className="px-2 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center justify-between">
@@ -704,7 +704,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
               <span className="hidden xl:inline">Trang Chủ</span>
             </button>
 
-            {/* 2. Mẫu Hoa Button & Dropdown (Tự mở mượt mà khi trỏ chuột trên desktop) */}
+            {/* 2. Thực Đơn Món Ăn Button & Dropdown (Tự mở mượt mà khi trỏ chuột trên desktop) */}
             <div
               className="relative shrink-0"
               onMouseEnter={() => {

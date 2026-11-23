@@ -90,11 +90,11 @@ export const MascotAssistant: React.FC = () => {
   const activeTips = useMemo(() => {
     const list = [...MASCOT_TIPS];
     if (weatherState?.condition === 'rain') {
-      list.unshift('🌧️ Hà Nội đang mưa gió, bạn nhớ giữ ấm nha! Tiệm bọc màng chống ướt kỹ lưỡng trước khi shipper giao nhé! 🌸');
+      list.unshift('🌧️ Hà Nội đang mưa gió, bạn nhớ giữ ấm nha! Quán bọc hộp giữ nhiệt kỹ lưỡng ship nóng tận tay nhé! 🍜');
     } else if (weatherState?.condition === 'cold') {
-      list.unshift('❄️ Trời Hà Nội đang trở lạnh, mọi bó hoa đều được bọc chống sốc nhiệt giữ hoa tươi nguyên bản bạn nhé! 🌸');
+      list.unshift('❄️ Trời Hà Nội đang lạnh, làm tô mỳ cay xì xụp hay nồi lẩu mini nghi ngút khói là ấm bụng ngay nè! 🍲');
     } else if (weatherState?.condition === 'storm') {
-      list.unshift('⛈️ Ngoài trời đang có giông bão, tiệm luôn đảm bảo hoa được giao an toàn bằng xe chuyên dụng nhé! 🌸');
+      list.unshift('⛈️ Ngoài trời đang mưa bão, bạn chỉ cần ở nhà đặt món, shipper quán bọc kín giao an toàn nhé! ⚡');
     }
     return list;
   }, [weatherState?.condition]);
@@ -104,7 +104,7 @@ export const MascotAssistant: React.FC = () => {
     {
       id: 'msg-1',
       sender: 'mascot',
-      text: 'Chào bạn nha! Mình là Flori 🌸 - Trợ lý ảo của Tiệm Hoa V&V Florielle. Bạn cần mình tư vấn chọn mẫu hoa, thời gian giao hàng hay chính sách cọc đơn nè?',
+      text: 'Chào bạn nha! Mình là Bé Bếp VV 🍜 - Trợ lý của Quán Ăn Vặt VV. Bạn cần mình gợi ý món ngon hot hit, chọn cấp độ mỳ cay hay thông tin ship nóng nè?',
       time: 'Vừa xong'
     }
   ]);
@@ -426,9 +426,9 @@ export const MascotAssistant: React.FC = () => {
             >
               ×
             </button>
-            <div className="flex items-center gap-1 text-[11px] font-bold text-emerald-800 mb-0.5">
+            <div className="flex items-center gap-1 text-[11px] font-bold text-orange-800 mb-0.5">
               <Sparkles className="w-3.5 h-3.5 text-amber-500 animate-spin-slow" />
-              <span>Flori trợ lý ảo</span>
+              <span>Bé Bếp VV</span>
             </div>
             <p className="text-[11px] text-slate-700 leading-snug">
               {activeTips[tipIndex % activeTips.length]}
@@ -436,7 +436,7 @@ export const MascotAssistant: React.FC = () => {
 
             {/* Bubble arrow pointing towards mascot */}
             <div
-              className={`absolute top-1/2 -translate-y-1/2 w-3 h-3 bg-white/95 border-emerald-300 rotate-45 ${
+              className={`absolute top-1/2 -translate-y-1/2 w-3 h-3 bg-white/95 border-orange-300 rotate-45 ${
                 isRightSide
                   ? '-right-1.5 border-t border-r'
                   : '-left-1.5 border-b border-l'
@@ -449,26 +449,26 @@ export const MascotAssistant: React.FC = () => {
         <div
           onClick={handleMascotClick}
           className="relative group cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
-          title="Trợ lý ảo V&V Florielle (Bấm để trò chuyện)"
+          title="Trợ lý ảo Quán Ăn Vặt VV (Bấm để trò chuyện)"
         >
-          {/* Always display the transparent floral mascot logo with dynamic buoyant floating & swaying animation */}
+          {/* Always display the transparent mascot logo with dynamic buoyant floating & swaying animation */}
           <div className="relative w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center select-none animate-mascot-float">
             <img
               src={mascotSrc}
               onError={(e) => {
                 (e.currentTarget as HTMLImageElement).src = '/images/mascot/mascot-1.webp';
               }}
-              alt="Linh vật AI V&V Florielle"
-              className={`w-full h-full object-contain pointer-events-none filter drop-shadow-[0_6px_16px_rgba(5,150,105,0.28)] transition-all duration-300 ${
-                isOpen ? 'scale-105 drop-shadow-[0_8px_20px_rgba(4,120,87,0.45)]' : ''
+              alt="Linh vật AI Quán Ăn Vặt VV"
+              className={`w-full h-full object-contain pointer-events-none filter drop-shadow-[0_6px_16px_rgba(234,88,12,0.28)] transition-all duration-300 ${
+                isOpen ? 'scale-105 drop-shadow-[0_8px_20px_rgba(234,88,12,0.45)]' : ''
               }`}
             />
           </div>
 
-          {/* Online status indicator dot (Emerald when idle, pulsing amber when chat is active) */}
+          {/* Online status indicator dot (Orange when idle, pulsing amber when chat is active) */}
           <span
             className={`absolute top-0 right-0 w-3.5 h-3.5 rounded-full border-2 border-white shadow-sm flex items-center justify-center pointer-events-none transition-colors duration-300 ${
-              isOpen ? 'bg-amber-400 animate-pulse' : 'bg-emerald-500'
+              isOpen ? 'bg-amber-400 animate-pulse' : 'bg-orange-500'
             }`}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-white" />
@@ -505,7 +505,7 @@ export const MascotAssistant: React.FC = () => {
             }
           >
             {/* Header */}
-            <div className="p-3.5 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white flex items-center justify-between shadow-sm">
+            <div className="p-3.5 bg-gradient-to-r from-orange-600 via-amber-600 to-orange-700 text-white flex items-center justify-between shadow-sm">
               <div className="flex items-center gap-2">
                 <div className="hidden sm:flex w-9 h-9 rounded-2xl bg-white/20 backdrop-blur-md items-center justify-center shadow-xs border border-white/30 overflow-hidden">
                   <img
@@ -513,30 +513,30 @@ export const MascotAssistant: React.FC = () => {
                     onError={(e) => {
                       (e.currentTarget as HTMLImageElement).src = '/images/mascot/mascot-1.webp';
                     }}
-                    alt="Flori"
+                    alt="Bé Bếp VV"
                     className="w-7 h-7 object-contain"
                   />
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <h3 className="font-bold text-sm">Flori Trợ Lý Ảo</h3>
-                    <span className="text-[9px] font-black bg-white text-emerald-800 px-1.5 py-0.2 rounded-full flex items-center gap-0.5">
+                    <h3 className="font-bold text-sm">Bé Bếp VV Trợ Lý Ảo</h3>
+                    <span className="text-[9px] font-black bg-white text-orange-800 px-1.5 py-0.2 rounded-full flex items-center gap-0.5">
                       {settings.geminiApiKey ? <Sparkles className="w-2.5 h-2.5 text-purple-600" /> : null}
                       <span>{settings.geminiApiKey ? 'Gemini AI' : 'AI 24/7'}</span>
                     </span>
                   </div>
-                  <p className="text-[10px] text-emerald-100 flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse" />
-                    <span>Giải đáp thông tin tiệm hoa &amp; dịch vụ</span>
+                  <p className="text-[10px] text-orange-100 flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse" />
+                    <span>Tư vấn món ngon &amp; dịch vụ giao nhanh</span>
                   </p>
                 </div>
               </div>
 
                 <div className="flex items-center gap-1">
                   <button
-                    onClick={() => testCuteVoice('Chào bạn nha! Mình là trợ lý AI nữ của Tiệm Hoa V&V Florielle đây nè!')}
+                    onClick={() => testCuteVoice('Chào bạn nha! Mình là trợ lý AI của Quán Ăn Vặt VV đây nè!')}
                     className="p-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/20 transition-colors"
-                    title="Nghe thử giọng đọc AI nữ"
+                    title="Nghe thử giọng đọc AI"
                   >
                     <Volume2 className="w-4 h-4" />
                   </button>
@@ -553,14 +553,14 @@ export const MascotAssistant: React.FC = () => {
               {/* Quick FAQ Chips: Co giãn 2 hàng flex-wrap trên mobile, không bị khuất ngang */}
               <div className="px-2.5 py-1.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center gap-1 text-xs">
                 <span className="text-[9.5px] font-bold text-slate-400 uppercase tracking-wider shrink-0 flex items-center gap-1 mr-0.5">
-                  <HelpCircle className="w-3 h-3 text-emerald-600" />
+                  <HelpCircle className="w-3 h-3 text-orange-600" />
                   <span>Hỏi nhanh:</span>
                 </span>
                 {FAQ_CHIPS.map((chip, idx) => (
                   <button
                     key={idx}
                     onClick={() => handleSendQuestion(chip.q, chip.a)}
-                    className="py-0.5 px-2 rounded-lg bg-white hover:bg-emerald-50 text-[10px] font-semibold text-slate-700 hover:text-emerald-800 border border-slate-200/80 hover:border-emerald-300 whitespace-nowrap shadow-2xs transition-all cursor-pointer"
+                    className="py-0.5 px-2 rounded-lg bg-white hover:bg-orange-50 text-[10px] font-semibold text-slate-700 hover:text-orange-800 border border-slate-200/80 hover:border-orange-300 whitespace-nowrap shadow-2xs transition-all cursor-pointer"
                   >
                     {chip.q}
                   </button>
@@ -577,30 +577,30 @@ export const MascotAssistant: React.FC = () => {
                   }`}
                 >
                   {msg.sender === 'mascot' && (
-                    <div className="w-7 h-7 rounded-full bg-emerald-50 text-emerald-800 flex items-center justify-center shrink-0 shadow-xs border border-emerald-200 overflow-hidden">
-                      <img src={settings.mascotImageUrl || '/images/mascot/mascot-1.webp'} alt="Flori" className="w-5 h-5 object-contain" />
+                    <div className="w-7 h-7 rounded-full bg-orange-50 text-orange-800 flex items-center justify-center shrink-0 shadow-xs border border-orange-200 overflow-hidden">
+                      <img src={settings.mascotImageUrl || '/images/mascot/mascot-1.webp'} alt="Bé Bếp VV" className="w-5 h-5 object-contain" />
                     </div>
                   )}
 
                   <div
                     className={`max-w-[82%] p-3 rounded-2xl leading-relaxed shadow-xs ${
                       msg.sender === 'user'
-                        ? 'bg-emerald-600 text-white rounded-tr-none'
+                        ? 'bg-orange-600 text-white rounded-tr-none'
                         : 'bg-slate-100/90 text-slate-800 rounded-tl-none border border-slate-200/60'
                     }`}
                   >
                     <p className="text-xs leading-relaxed">{msg.text}</p>
                     <div
                       className={`mt-1 flex items-center justify-between text-[9px] ${
-                        msg.sender === 'user' ? 'text-emerald-200' : 'text-slate-400'
+                        msg.sender === 'user' ? 'text-orange-200' : 'text-slate-400'
                       }`}
                     >
                       <span>{msg.time}</span>
                       {msg.sender === 'mascot' && (
                         <button
                           onClick={() => handleSpeakMessage(msg.text)}
-                          className="hover:text-emerald-700 flex items-center gap-0.5 ml-2 font-semibold"
-                          title="Đọc bằng giọng AI nữ"
+                          className="hover:text-orange-700 flex items-center gap-0.5 ml-2 font-semibold"
+                          title="Đọc bằng giọng AI"
                         >
                           <Volume2 className="w-3 h-3" />
                           <span>Nghe</span>
@@ -612,12 +612,12 @@ export const MascotAssistant: React.FC = () => {
               ))}
               {isAiThinking && (
                 <div className="flex gap-2 items-start justify-start animate-in fade-in duration-200">
-                  <div className="w-7 h-7 rounded-full bg-emerald-50 text-emerald-800 flex items-center justify-center shrink-0 shadow-xs border border-emerald-200 overflow-hidden">
-                    <img src={settings.mascotImageUrl || '/images/mascot/mascot-1.webp'} alt="Flori" className="w-5 h-5 object-contain" />
+                  <div className="w-7 h-7 rounded-full bg-orange-50 text-orange-800 flex items-center justify-center shrink-0 shadow-xs border border-orange-200 overflow-hidden">
+                    <img src={settings.mascotImageUrl || '/images/mascot/mascot-1.webp'} alt="Bé Bếp VV" className="w-5 h-5 object-contain" />
                   </div>
-                  <div className="p-2.5 px-3.5 rounded-2xl bg-white/95 text-emerald-950 rounded-tl-none border border-emerald-200 shadow-2xs flex items-center gap-2 text-xs">
-                    <Sparkles className="w-3.5 h-3.5 text-emerald-600 animate-spin" />
-                    <span className="font-medium text-[11px]">Flori đang suy nghĩ câu trả lời cho bạn nè...</span>
+                  <div className="p-2.5 px-3.5 rounded-2xl bg-white/95 text-orange-950 rounded-tl-none border border-orange-200 shadow-2xs flex items-center gap-2 text-xs">
+                    <Sparkles className="w-3.5 h-3.5 text-orange-600 animate-spin" />
+                    <span className="font-medium text-[11px]">Bé Bếp VV đang suy nghĩ câu trả lời cho bạn nè...</span>
                   </div>
                 </div>
               )}
@@ -634,7 +634,7 @@ export const MascotAssistant: React.FC = () => {
             >
               <input
                 type="text"
-                placeholder="Hỏi Flori về hoa, dịch vụ, giao hàng..."
+                placeholder="Hỏi Bé Bếp VV về mỳ cay, lẩu mini, ship hàng..."
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
                 className="glass-input flex-1 text-xs py-2 px-3 rounded-xl"
@@ -642,7 +642,7 @@ export const MascotAssistant: React.FC = () => {
               <button
                 type="submit"
                 disabled={!inputText.trim()}
-                className="p-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white disabled:opacity-40 transition-colors shadow-sm"
+                className="p-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white disabled:opacity-40 transition-colors shadow-sm cursor-pointer"
                 title="Gửi câu hỏi"
               >
                 <Send className="w-4 h-4" />

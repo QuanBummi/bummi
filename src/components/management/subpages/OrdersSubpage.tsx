@@ -258,7 +258,7 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
       'Hẹn Giao',
       'Sản Phẩm',
       'Lời Chúc Thiệp',
-      'Tiền Hoa (VNĐ)',
+      'Tiền Món (VNĐ)',
       'Cước Vận Chuyển (VNĐ)',
       'Giảm Voucher (VNĐ)',
       'Tổng Tiền (VNĐ)',
@@ -300,7 +300,7 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `Danh_Sach_Don_Hoa_VVFlorielle_${new Date().toISOString().split('T')[0]}.csv`;
+    link.download = `Danh_Sach_Don_Mon_QuanAnVatVV_${new Date().toISOString().split('T')[0]}.csv`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -312,7 +312,7 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
       isOpen: true,
       orderId,
       mode,
-      reason: mode === 'ORDER_REJECT' ? 'Tạm hết loại hoa tươi theo mẫu trong kho' : 'Số tiền chuyển chưa đủ 50% tiền cọc'
+      reason: mode === 'ORDER_REJECT' ? 'Tạm hết nguyên liệu / món ăn trong kho' : 'Số tiền chuyển chưa đủ 50% tiền cọc'
     });
   };
 
@@ -365,7 +365,7 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
     switch (st) {
       case 'PENDING': return '1. Chờ tiệm duyệt kho';
       case 'WAITING_DEPOSIT': return '2. Chờ khách cọc 50%';
-      case 'ARRANGING': return '3. Florist đang cắm hoa';
+      case 'ARRANGING': return '3. Bếp đang nấu món nóng';
       case 'SHIPPING': return '4. Shipper đang giao';
       case 'COMPLETED': return '5. Đã hoàn thành';
       case 'CANCELLED': return 'Đã hủy / Từ chối';
@@ -480,7 +480,7 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
             type="button"
             onClick={() => setOrderToPrint(order)}
             className="py-1 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors shadow-2xs"
-            title="In phiếu giao hoa bàn giao shipper kèm lời chúc thiệp"
+            title="In phiếu giao món bàn giao shipper kèm ghi chú"
           >
             <Printer className="w-3.5 h-3.5 text-slate-600" />
             <span className="hidden sm:inline">In Phiếu Giao</span>
@@ -504,7 +504,7 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
                 return;
               }
 
-              // Các trạng thái can thiệp sâu (Đang cắm hoa, Đang giao, Hoàn thành, Đã hủy) yêu cầu xác thực mã PIN cấp 2
+              // Các trạng thái can thiệp sâu (Đang nấu món, Đang giao, Hoàn thành, Đã hủy) yêu cầu xác thực mã PIN cấp 2
               setPendingStatusOverride({ orderId: order.id, newStatus: nextStatus, oldStatus: order.status });
               setOverridePinInput('');
               setOverridePinError('');
@@ -512,9 +512,9 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
             className="text-xs font-semibold py-1 px-3 rounded-xl border border-purple-200 bg-purple-50 text-purple-900 focus:outline-none cursor-pointer"
             title="Quy trình đơn hàng (Đổi giữa Chờ kho và Chờ cọc tự do; đổi trạng thái khác yêu cầu mã PIN cấp 2)"
           >
-            <option value="PENDING">1. Chờ tiệm duyệt kho</option>
+            <option value="PENDING">1. Chờ quán duyệt đơn</option>
             <option value="WAITING_DEPOSIT">2. Chờ khách cọc 50%</option>
-            <option value="ARRANGING">3. Florist đang cắm hoa</option>
+            <option value="ARRANGING">3. Bếp đang nấu món nóng</option>
             <option value="SHIPPING">4. Shipper đang giao</option>
             <option value="COMPLETED">5. Đã hoàn thành</option>
             <option value="CANCELLED">Đã hủy / Từ chối</option>
@@ -560,7 +560,7 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               className="text-slate-600 hover:text-emerald-700 hover:underline flex items-center gap-1 group"
-              title="Mở Google Maps chỉ đường giao hoa"
+              title="Mở Google Maps chỉ đường giao hàng"
             >
               <span>{order.recipientAddress}</span>
               <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-emerald-600 shrink-0" />
@@ -586,7 +586,7 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
           {order.senderAgreedOverDistance && (
             <div className="mt-1">
               <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
-                ⚠️ Giao xa {order.shippingDistanceKm}km - Khách cam kết tự chịu chất lượng hoa
+                ⚠️ Giao xa {order.shippingDistanceKm}km - Khách cam kết tự nhận món đảm bảo độ nóng giòn
               </span>
             </div>
           )}
@@ -800,7 +800,7 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
                 className="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
               >
                 <XCircle className="w-3.5 h-3.5 text-rose-600" />
-                <span>Hết Hoa / Từ Chối</span>
+                <span>Hết Món / Từ Chối</span>
               </button>
             </>
           )}
@@ -816,7 +816,7 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
                     className="btn-primary text-xs py-1.5 px-3.5 bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-sm flex items-center gap-1.5 cursor-pointer font-bold"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>Duyệt Cọc 50% &amp; Bắt Đầu Cắm Hoa</span>
+                    <span>Duyệt Cọc 50% &amp; Bắt Đầu Nấu Món</span>
                   </button>
 
                   <button
@@ -877,7 +877,7 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
                 disabled={submittingOrderId === order.id}
                 onClick={() => setOrderToConfirmDelivery(order)}
                 className="btn-primary text-xs py-1.5 px-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl shadow-sm flex items-center gap-1.5 cursor-pointer font-bold transition-all active:scale-95"
-                title="Xác nhận shipper đã bàn giao hoa thành công đến tay người nhận"
+                title="Xác nhận shipper đã bàn giao món ăn thành công đến tay người nhận"
               >
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>Xác Nhận Đã Giao Thành Công</span>
@@ -891,7 +891,7 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
                   setFailReason('Khách không nghe máy sau 3 cuộc gọi');
                 }}
                 className="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
-                title="Báo cáo shipper không giao được hoa (khách boom hàng, sai địa chỉ...)"
+                title="Báo cáo shipper không giao được món (khách boom hàng, sai địa chỉ...)"
               >
                 <XCircle className="w-3.5 h-3.5 text-rose-600" />
                 <span>Giao Thất Bại / Hủy Đơn</span>
@@ -929,7 +929,7 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
 
         <div className="text-right">
           <div className="text-[11px] text-slate-400">
-            Giá hoa: {formatPrice(order.flowerPrice)} + Ship: {formatPrice(order.shippingFee || 0)}
+            Giá món: {formatPrice(order.flowerPrice)} + Ship: {formatPrice(order.shippingFee || 0)}
             {order.discountAmount > 0 && ` - Giảm: ${formatPrice(order.discountAmount)}`}
           </div>
           <div className="text-base font-extrabold text-purple-800">
@@ -1060,7 +1060,7 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
               className={`btn-secondary py-1.5 px-3 text-xs rounded-xl flex items-center gap-1.5 cursor-pointer text-emerald-800 bg-emerald-50/90 border border-emerald-200/80 hover:bg-emerald-100 transition-colors shadow-2xs font-bold ${
                 filteredOrders.length === 0 ? 'opacity-50 cursor-not-allowed' : ''
               }`}
-              title="Xuất danh sách đơn hoa lọc được ra file CSV Excel"
+              title="Xuất danh sách đơn món lọc được ra file CSV Excel"
             >
               <Download className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
               <span className="hidden sm:inline">Xuất CSV ({filteredOrders.length})</span>
@@ -1126,7 +1126,7 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >
-            Đang cắm ({arrangingCount})
+            Đang nấu ({arrangingCount})
           </button>
           <button
             type="button"

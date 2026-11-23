@@ -575,10 +575,10 @@ export const CartDrawer: React.FC = () => {
     } else {
       setAppliedFlowerVoucher({
         code: res.promo?.code || code,
-        title: res.promo?.title || 'Ưu đãi hoa tươi',
+        title: res.promo?.title || 'Ưu đãi món ăn',
         discountAmount: res.discountAmount
       });
-      showToast(`Áp dụng mã hoa ${res.promo?.code || code}: Giảm ${formatPrice(res.discountAmount)}`, 'success');
+      showToast(`Áp dụng mã giảm ${res.promo?.code || code}: Giảm ${formatPrice(res.discountAmount)}`, 'success');
     }
 
     setVoucherCodeInput('');
@@ -707,13 +707,13 @@ export const CartDrawer: React.FC = () => {
     triggerHaptic([30, 40, 30]);
 
     if (selectedCartItems.length === 0) {
-      showToast('Vui lòng chọn ít nhất 1 mẫu hoa để đặt mua!', 'error');
+      showToast('Vui lòng chọn ít nhất 1 món để đặt mua!', 'error');
       return;
     }
 
     const unavailableItem = selectedCartItems.find((item) => item.product.isAvailable === false);
     if (unavailableItem) {
-      showToast(`Mẫu hoa "${unavailableItem.product.name}" hiện đang tạm hết hoa tươi! Vui lòng bỏ chọn để tiếp tục.`, 'error');
+      showToast(`Món "${unavailableItem.product.name}" hiện đang tạm hết! Vui lòng bỏ chọn để tiếp tục.`, 'error');
       return;
     }
 
@@ -863,13 +863,13 @@ export const CartDrawer: React.FC = () => {
   };
 
   const cleanPhone = (createdOrder?.senderPhone || senderPhone || '0900000000').replace(/\D/g, '');
-  const memoText = `VVF ${createdOrder?.id || '849201'} ${cleanPhone}`;
+  const memoText = `VVAV ${createdOrder?.id || '849201'} ${cleanPhone}`;
   const depositVal = createdOrder?.depositAmount || Math.round(totalAmount * 0.5);
 
   const bankCode = settings.bankId || 'VCB';
   const autoVietQrUrl = `https://img.vietqr.io/image/${bankCode}-${settings.bankAccount || '1029384756'}-compact2.png?amount=${depositVal}&addInfo=${encodeURIComponent(
     memoText
-  )}&accountName=${encodeURIComponent(settings.bankHolder || 'V&V FLORIELLE')}`;
+  )}&accountName=${encodeURIComponent(settings.bankHolder || 'QUAN AN VAT VV')}`;
 
   const displayedQrUrl = !settings.useAutoVietQr && settings.bankQrImageUrl ? settings.bankQrImageUrl : autoVietQrUrl;
 
@@ -892,17 +892,17 @@ export const CartDrawer: React.FC = () => {
         {/* Drawer Header */}
         <div className="relative flex items-center justify-center pb-3 border-b border-slate-200 text-center">
           <div className="flex items-center justify-center gap-2 mx-auto">
-            <ShoppingBag className="w-5 h-5 text-emerald-600" />
+            <ShoppingBag className="w-5 h-5 text-orange-600" />
             <h3 className="font-extrabold text-slate-900 text-base text-center">
-              {step === 'cart' && `Giỏ hoa của bạn (${cart.length})`}
-              {step === 'checkout' && 'Thông tin nhận hoa & Cọc đơn'}
+              {step === 'cart' && `Giỏ hàng của bạn (${cart.length})`}
+              {step === 'checkout' && 'Thông tin nhận món & Đặt hàng'}
               {step === 'success' && 'Xác nhận đơn & Quét mã VietQR'}
             </h3>
           </div>
           <button
             onClick={handleClose}
             className="absolute right-0 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
-            title="Đóng giỏ hoa"
+            title="Đóng giỏ hàng"
           >
             <X className="w-4 h-4" />
           </button>
@@ -970,9 +970,9 @@ export const CartDrawer: React.FC = () => {
                   <div className="w-16 h-16 rounded-full bg-slate-100 mx-auto flex items-center justify-center text-slate-400">
                     <ShoppingBag className="w-8 h-8" />
                   </div>
-                  <p className="text-sm font-medium">Giỏ hoa hiện đang trống</p>
-                  <button onClick={handleClose} className="btn-secondary text-xs py-2 px-4 rounded-xl">
-                    Khám phá mẫu hoa tươi ngay
+                  <p className="text-sm font-medium">Giỏ hàng hiện đang trống</p>
+                  <button onClick={handleClose} className="btn-secondary text-xs py-2 px-4 rounded-xl cursor-pointer">
+                    Khám phá thực đơn món ngon ngay
                   </button>
                 </div>
               ) : (
@@ -982,14 +982,14 @@ export const CartDrawer: React.FC = () => {
                     <button
                       type="button"
                       onClick={toggleSelectAll}
-                      className="flex items-center gap-2 hover:text-emerald-700 cursor-pointer"
+                      className="flex items-center gap-2 hover:text-orange-700 cursor-pointer"
                     >
                       {selectedItemIds.size === cart.length ? (
-                        <CheckSquare className="w-4 h-4 text-emerald-600" />
+                        <CheckSquare className="w-4 h-4 text-orange-600" />
                       ) : (
                         <Square className="w-4 h-4 text-slate-400" />
                       )}
-                      <span>Chọn tất cả ({cart.length} mẫu hoa)</span>
+                      <span>Chọn tất cả ({cart.length} món)</span>
                     </button>
                     <span className="text-[11px] text-slate-500 font-normal">
                       Đã chọn: <strong className="text-emerald-800 font-bold">{selectedItemIds.size}</strong>/{cart.length}
@@ -1573,10 +1573,10 @@ export const CartDrawer: React.FC = () => {
                   <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
                     <div className="font-bold text-slate-900 text-xs flex items-center justify-between">
                       <span className="flex items-center gap-1.5">
-                        <CreditCard className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>4. Phương thức thanh toán &amp; Cọc đơn</span>
+                        <CreditCard className="w-3.5 h-3.5 text-orange-600" />
+                        <span>4. Phương thức thanh toán</span>
                       </span>
-                      <span className="text-[10px] text-emerald-700 font-bold">
+                      <span className="text-[10px] text-orange-700 font-bold">
                         {isDepositRequired ? `Chính sách cọc ${currentDepositRate}%` : 'COD 100% (Không cần cọc)'}
                       </span>
                     </div>
@@ -1587,11 +1587,11 @@ export const CartDrawer: React.FC = () => {
                         onClick={() => setPaymentChoice('VIETQR')}
                         className={`p-2.5 rounded-xl border text-xs font-bold transition-all flex flex-col items-center gap-1 ${
                           paymentChoice === 'VIETQR'
-                            ? 'bg-emerald-50 border-emerald-600 text-emerald-900 shadow-xs'
+                            ? 'bg-orange-50 border-orange-600 text-orange-900 shadow-xs'
                             : 'bg-white border-slate-200 text-slate-600'
                         }`}
                       >
-                        <CreditCard className="w-4 h-4 text-emerald-600" />
+                        <CreditCard className="w-4 h-4 text-orange-600" />
                         <span>Chuyển khoản VietQR</span>
                       </button>
 
@@ -1600,12 +1600,12 @@ export const CartDrawer: React.FC = () => {
                         onClick={() => setPaymentChoice('COD')}
                         className={`p-2.5 rounded-xl border text-xs font-bold transition-all flex flex-col items-center gap-1 ${
                           paymentChoice === 'COD'
-                            ? 'bg-emerald-50 border-emerald-600 text-emerald-900 shadow-xs'
+                            ? 'bg-orange-50 border-orange-600 text-orange-900 shadow-xs'
                             : 'bg-white border-slate-200 text-slate-600'
                         }`}
                       >
-                        <Banknote className="w-4 h-4 text-emerald-600" />
-                        <span>{isDepositRequired ? `COD (Cọc ${currentDepositRate}% VietQR)` : 'COD (Nhận hoa trả tiền)'}</span>
+                        <Banknote className="w-4 h-4 text-orange-600" />
+                        <span>{isDepositRequired ? `COD (Cọc ${currentDepositRate}% VietQR)` : 'COD (Nhận món trả tiền mặt)'}</span>
                       </button>
                     </div>
 
@@ -1814,8 +1814,8 @@ export const CartDrawer: React.FC = () => {
               className="flex items-center justify-between py-2 px-3 rounded-xl bg-gradient-to-r from-amber-50/70 via-rose-50/50 to-orange-50/60 border border-amber-200/90 cursor-pointer hover:bg-amber-100/50 transition-colors"
             >
               <div className="flex items-center gap-1.5 min-w-0">
-                <Ticket className="w-4 h-4 text-rose-500 shrink-0" />
-                <span className="text-xs font-bold text-slate-800">Voucher Tiệm Hoa (Mã Giảm + Freeship)</span>
+                <Ticket className="w-4 h-4 text-orange-500 shrink-0" />
+                <span className="text-xs font-bold text-slate-800">Voucher Quán Ăn Vặt (Mã Giảm + Freeship)</span>
               </div>
 
               <div className="flex items-center gap-1.5 shrink-0">
@@ -1928,7 +1928,7 @@ export const CartDrawer: React.FC = () => {
                   disabled={selectedItemIds.size === 0}
                   onClick={() => {
                     if (selectedItemIds.size === 0) {
-                      showToast('Vui lòng chọn ít nhất 1 mẫu hoa để đặt mua!', 'error');
+                      showToast('Vui lòng chọn ít nhất 1 món để đặt mua!', 'error');
                       return;
                     }
                     setStep('checkout');
@@ -1957,8 +1957,8 @@ export const CartDrawer: React.FC = () => {
                     <Ticket className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-extrabold text-slate-900 text-sm">Kho Voucher V&amp;V Florielle</h3>
-                    <p className="text-[11px] text-slate-500">Áp dụng song song 1 mã hoa + 1 mã vận chuyển</p>
+                    <h3 className="font-extrabold text-slate-900 text-sm">Kho Voucher Quán Ăn Vặt VV</h3>
+                    <p className="text-[11px] text-slate-500">Áp dụng song song 1 mã món + 1 mã vận chuyển</p>
                   </div>
                 </div>
                 <button
