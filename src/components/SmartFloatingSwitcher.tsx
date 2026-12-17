@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Home, Flower2 } from 'lucide-react';
 
-const GATEWAY_ORIGIN = 'https://tiemnhovv.pages.dev';
+const GATEWAY_ORIGIN = 'https://vvbrandgateway.pages.dev';
 const FLORIELLE_ORIGIN = 'https://vvflorielle.pages.dev';
 
 function resolvePeerUrls(): { floralUrl: string; gatewayUrl: string } {
