@@ -457,7 +457,7 @@ export const AppDownloadModalContent: React.FC<PromoModalProps> = () => {
           <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5 text-xs text-slate-700">
             <div className="flex items-center justify-between pb-2 border-b border-slate-200">
               <span className="font-semibold text-slate-600">Dung lượng bộ cài:</span>
-              <span className="font-bold text-orange-700 bg-orange-100 px-2 py-0.5 rounded-lg">Chỉ 0.85 MB</span>
+              <span className="font-bold text-orange-700 bg-orange-100 px-2 py-0.5 rounded-lg">Chỉ ~0.2 MB</span>
             </div>
             <div className="flex items-center justify-between pb-2 border-b border-slate-200">
               <span className="font-semibold text-slate-600">Hệ điều hành tương thích:</span>
@@ -479,7 +479,7 @@ export const AppDownloadModalContent: React.FC<PromoModalProps> = () => {
               className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg shadow-orange-700/25 transition-all cursor-pointer active:scale-95"
             >
               <Download className="w-4 h-4" />
-              <span>Tải Xuống Trực Tiếp (VVAnVat.apk - 0.85MB)</span>
+              <span>Tải Xuống Trực Tiếp (VVAnVat.apk - 0.2MB)</span>
             </a>
             <div className="p-3 rounded-xl bg-amber-50/80 border border-amber-200/70 text-[11px] text-amber-900 space-y-1">
               <div className="font-bold flex items-center gap-1">
