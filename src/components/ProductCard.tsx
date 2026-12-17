@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { FlowerProduct } from '../types';
 import { useStore } from '../context/StoreContext';
-import { Star, ShoppingBag, Eye, Sparkles, Zap } from 'lucide-react';
+import { Star, ShoppingBag, Eye, Sparkles, Zap, Heart, MessageCircle } from 'lucide-react';
 import { PeachBlossomTag } from './PeachBlossomTag';
 
 interface ProductCardProps {
@@ -9,7 +9,8 @@ interface ProductCardProps {
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
-  const { addToCart, setSelectedProduct } = useStore();
+  const { addToCart, setSelectedProduct, featureFlags, isProductInCollection, toggleProductInCollection, setCurrentView } = useStore();
+  const isSaved = isProductInCollection(product.id);
   const [imageError, setImageError] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
 
@@ -63,10 +64,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           <img
             src={imageError ? fallbackSnackImage : displayImage}
             alt={product.name}
-            className={`w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-108 ${
-              imageLoaded ? 'opacity-100' : 'opacity-0'
-            }`}
-            loading="lazy"
+            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-108 opacity-100"
             onLoad={() => setImageLoaded(true)}
             onError={(e) => {
               if (!imageError) {
@@ -104,7 +102,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           >
             <Eye className="w-4 h-4" />
           </button>
-          {product.isAvailable && (
+          {product.isAvailable && featureFlags.canUseCart ? (
             <button
               onClick={handleAddToCartOnly}
               className="p-2.5 rounded-full bg-emerald-600 text-white hover:bg-emerald-700 shadow-md transition-all hover:scale-110"
@@ -112,7 +110,20 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             >
               <ShoppingBag className="w-4 h-4" />
             </button>
-          )}
+          ) : featureFlags.canUseCollection ? (
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleProductInCollection(product.id);
+              }}
+              className={`p-2.5 rounded-full shadow-md transition-all hover:scale-110 ${
+                isSaved ? 'bg-rose-600 text-white' : 'bg-white/95 text-rose-600 hover:bg-rose-50'
+              }`}
+              title={isSaved ? 'Đã lưu trong Bộ sưu tập' : 'Lưu vào Bộ sưu tập'}
+            >
+              <Heart className={`w-4 h-4 ${isSaved ? 'fill-current' : ''}`} />
+            </button>
+          ) : null}
         </div>
       </div>
 
@@ -163,14 +174,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             >
               {formatPrice(product.price)}
             </div>
-            {product.originalPrice && product.originalPrice > product.price && (
+            {featureFlags.canUseFlashSale && product.originalPrice && product.originalPrice > product.price && (
               <div className="text-[10px] sm:text-[11px] text-slate-400 line-through">
                 {formatPrice(product.originalPrice)}
               </div>
             )}
           </div>
 
-          {/* Hàng dưới: 2 nút riêng biệt [🛒 Thêm giỏ] và [⚡ Đặt món] đồng bộ theo màu Branding */}
+          {/* Hàng dưới: Chế độ Bán Hàng [Thêm giỏ + Đặt món] vs Chế độ Trưng Bày [Lưu Bộ sưu tập + Tư vấn Zalo] */}
+          {featureFlags.canUseCart ? (
           <div className="grid grid-cols-2 gap-1.5 w-full">
             <button
               type="button"
@@ -207,6 +219,54 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               <span className="truncate">Đặt món</span>
             </button>
           </div>
+          ) : (
+          <div className="grid grid-cols-2 gap-1.5 w-full">
+            {featureFlags.canUseCollection ? (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  toggleProductInCollection(product.id);
+                }}
+                className={`py-1.5 px-1.5 sm:px-2 rounded-xl border font-bold text-[10px] min-[375px]:text-[11px] sm:text-xs flex items-center justify-center gap-1 active:scale-95 transition-all cursor-pointer shadow-2xs ${
+                  isSaved
+                    ? 'bg-rose-50 text-rose-700 border-rose-300'
+                    : 'bg-orange-50/90 text-orange-800 border-orange-200 hover:bg-orange-100'
+                }`}
+                title="Lưu món ăn vào Bộ sưu tập trong Tài khoản"
+              >
+                <Heart className={`w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 ${isSaved ? 'fill-rose-600 text-rose-600' : 'text-rose-500'}`} />
+                <span className="truncate">{isSaved ? 'Đã lưu' : 'Bộ sưu tập'}</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedProduct(product);
+                }}
+                className="py-1.5 px-1.5 sm:px-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 font-bold text-[10px] min-[375px]:text-[11px] sm:text-xs flex items-center justify-center gap-1 active:scale-95 transition-all cursor-pointer"
+              >
+                <Eye className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                <span className="truncate">Chi tiết</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setCurrentView('contact');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="py-1.5 px-1.5 sm:px-2 rounded-xl text-white font-bold text-[10px] min-[375px]:text-[11px] sm:text-xs flex items-center justify-center gap-1 active:scale-95 transition-all cursor-pointer shadow-sm bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700"
+              title="Mở trang liên hệ quán Bummi"
+            >
+              <MessageCircle className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+              <span className="truncate">Liên hệ</span>
+            </button>
+          </div>
+          )}
         </div>
       </div>
     </div>

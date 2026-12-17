@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useStore } from '../context/StoreContext';
 import {
@@ -49,6 +49,7 @@ import { useBodyScrollLock } from '../utils/scrollLock';
 import { compressImage } from '../utils/imageCompressor';
 import { isValidVietnamesePhone } from '../utils/formatters';
 import { getFlashSaleState } from '../utils/voucherVisibility';
+import { isVoucherCurrentlyActive, formatCountdownClock } from '../utils/orderLifecycle';
 import { resolveCurrentLocation, resolveCurrentLocationWithAddress } from '../utils/geolocation';
 import {
   HANOI_DISTRICTS,
@@ -114,7 +115,10 @@ export const CartDrawer: React.FC = () => {
     setAuthModalMode,
     pendingVoucherToApply,
     setPendingVoucherToApply,
-    isFlashSaleSimulated
+    isFlashSaleSimulated,
+    isDoubleDaySimulated,
+    isHolidaySimulated,
+    lockedVoucherCodes
   } = useStore();
 
   const flashState = useMemo(() => getFlashSaleState(isFlashSaleSimulated), [isFlashSaleSimulated]);
@@ -125,18 +129,21 @@ export const CartDrawer: React.FC = () => {
 
   // Shopee-style Item Selection: Track which items are checked
   const [selectedItemIds, setSelectedItemIds] = useState<Set<string>>(() => new Set(cart.map((i) => i.product.id)));
+  const prevCartIdsRef = useRef<Set<string>>(new Set(cart.map((i) => i.product.id)));
 
-  // Sync selectedItemIds when cart items change
+  // Sync selectedItemIds when cart items change (tôn trọng trạng thái bỏ chọn tất cả của người dùng)
   useEffect(() => {
+    const currentIds = new Set(cart.map((i) => i.product.id));
     setSelectedItemIds((prev) => {
       const next = new Set<string>();
       cart.forEach((item) => {
-        if (prev.has(item.product.id) || prev.size === 0) {
+        if (prev.has(item.product.id) || !prevCartIdsRef.current.has(item.product.id)) {
           next.add(item.product.id);
         }
       });
       return next;
     });
+    prevCartIdsRef.current = currentIds;
   }, [cart]);
 
   const toggleItemSelection = (productId: string) => {
@@ -192,7 +199,7 @@ export const CartDrawer: React.FC = () => {
       const accInfo = res.accuracy ? ` (Độ chính xác: ±${Math.round(res.accuracy)}m)` : '';
       if (!res.isWithinHanoi) {
         showToast(
-          `Vị trí hiện tại cách tiệm ${res.distanceKm}km (ngoài phạm vi giao hoa Hà Nội). Vui lòng chọn địa chỉ người nhận tại Hà Nội!`,
+          `Vị trí hiện tại cách tiệm ${res.distanceKm}km (ngoài phạm vi giao hàng Hà Nội). Vui lòng chọn địa chỉ người nhận tại Hà Nội!`,
           'error'
         );
       } else if (res.warnOverDistance) {
@@ -234,6 +241,15 @@ export const CartDrawer: React.FC = () => {
   // Checkout inputs
   const [senderName, setSenderName] = useState(customer?.fullName || '');
   const [senderPhone, setSenderPhone] = useState(customer?.phone || '');
+  const [customerEmail, setCustomerEmail] = useState(customer?.email || '');
+  const [nowMs, setNowMs] = useState(() => Date.now());
+
+  useEffect(() => {
+    if (step !== 'success') return;
+    const t = setInterval(() => setNowMs(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, [step]);
+
   const [recipientName, setRecipientName] = useState('');
   const [recipientPhone, setRecipientPhone] = useState('');
 
@@ -276,6 +292,7 @@ export const CartDrawer: React.FC = () => {
     if (customer) {
       setSenderName(customer.fullName || '');
       setSenderPhone(customer.phone || '');
+      setCustomerEmail(customer.email || '');
 
       const addresses = customer.savedAddresses || [];
       if (addresses.length > 0) {
@@ -313,7 +330,7 @@ export const CartDrawer: React.FC = () => {
   const [isVoucherModalOpen, setIsVoucherModalOpen] = useState(false);
   const [voucherModalTab, setVoucherModalTab] = useState<'FLOWER' | 'SHIPPING'>('FLOWER');
 
-  // Tầng 1: Voucher Hoa Tươi
+  // Tầng 1: Voucher Món Ăn
   const [appliedFlowerVoucher, setAppliedFlowerVoucher] = useState<{
     code: string;
     title: string;
@@ -340,19 +357,20 @@ export const CartDrawer: React.FC = () => {
   }, [selectedCartItems]);
 
   const shippingFeeCalc = useMemo(() => {
+    if (selectedCartItems.length === 0) return { fee: 0, tierLabel: 'Chưa chọn món' };
     return calculateStandardShippingFee(shippingKm, flowerPrice);
-  }, [shippingKm, flowerPrice]);
+  }, [shippingKm, flowerPrice, selectedCartItems.length]);
 
-  const shippingFee = shippingFeeCalc.fee;
-  const weatherSurcharge = weatherState?.surcharge || 0;
+  const shippingFee = selectedCartItems.length === 0 ? 0 : shippingFeeCalc.fee;
+  const weatherSurcharge = selectedCartItems.length === 0 ? 0 : (weatherState?.surcharge || 0);
 
   const specialHoursCheck = useMemo(() => {
     return checkSpecialOperatingHours(deliveryTimeSlot, deliveryDate, specialHoursSurchargeRate, shiftHours);
   }, [deliveryTimeSlot, deliveryDate, specialHoursSurchargeRate, shiftHours]);
 
-  const specialHoursSurcharge = specialHoursCheck.surcharge;
+  const specialHoursSurcharge = selectedCartItems.length === 0 ? 0 : specialHoursCheck.surcharge;
 
-  // Phát hiện đơn có hoa tươi cần cắm mới (Chờ Cắm) hay chỉ toàn hoa sẵn
+  // Phát hiện đơn có món ăn cần chế biến mới (Chờ Chế Biến) hay chỉ toàn món sẵn
   const hasCustomArrangedFlowers = useMemo(() => {
     return selectedCartItems.some((item) => (item.product.fulfillmentType || 'CHO_CAM') !== 'SAN_GIAO');
   }, [selectedCartItems]);
@@ -390,14 +408,14 @@ export const CartDrawer: React.FC = () => {
     return calculateMaxAllowedPoints(flowerPrice, availablePoints);
   }, [calculateMaxAllowedPoints, flowerPrice, availablePoints]);
 
-  const pointsDiscount = isUsingPoints && (customer || isTestAdminAccount) ? maxAllowedPoints.discountAmount : 0;
-  const flowerVoucherDiscount = appliedFlowerVoucher ? appliedFlowerVoucher.discountAmount : 0;
-  const shippingVoucherDiscount = appliedShippingVoucher ? appliedShippingVoucher.discountAmount : 0;
+  const pointsDiscount = selectedCartItems.length === 0 ? 0 : (isUsingPoints && (customer || isTestAdminAccount) ? maxAllowedPoints.discountAmount : 0);
+  const flowerVoucherDiscount = selectedCartItems.length === 0 ? 0 : (appliedFlowerVoucher ? appliedFlowerVoucher.discountAmount : 0);
+  const shippingVoucherDiscount = selectedCartItems.length === 0 ? 0 : (appliedShippingVoucher ? appliedShippingVoucher.discountAmount : 0);
 
-  const totalDiscountAmount = flowerVoucherDiscount + shippingVoucherDiscount + pointsDiscount;
+  const totalDiscountAmount = selectedCartItems.length === 0 ? 0 : (flowerVoucherDiscount + shippingVoucherDiscount + pointsDiscount);
   const finalFlowerCost = Math.max(0, flowerPrice - flowerVoucherDiscount - pointsDiscount);
-  const finalShippingCost = Math.max(0, shippingFee + weatherSurcharge + specialHoursSurcharge - shippingVoucherDiscount);
-  const totalAmount = finalFlowerCost + finalShippingCost;
+  const finalShippingCost = selectedCartItems.length === 0 ? 0 : Math.max(0, shippingFee + weatherSurcharge + specialHoursSurcharge - shippingVoucherDiscount);
+  const totalAmount = selectedCartItems.length === 0 ? 0 : (finalFlowerCost + finalShippingCost);
 
   // Next voucher milestone for Shopee progress bar
   const nextVoucherMilestone = useMemo(() => {
@@ -415,8 +433,9 @@ export const CartDrawer: React.FC = () => {
     };
   }, [flowerPrice, promotions]);
 
-  // 2-Tier Promo lists for Modal
+  // 2-Tier Promo lists for Modal (Ẩn mã đang bị khóa trong đơn khác hoặc hết khung giờ sự kiện, gộp đếm x1/x2)
   const flowerPromos = useMemo(() => {
+    const simConfig = { isDoubleDaySimulated, isFlashSaleSimulated, isHolidaySimulated };
     const list: Array<{
       code: string;
       title: string;
@@ -430,14 +449,21 @@ export const CartDrawer: React.FC = () => {
       usedCount?: number;
       hourlyDealStart?: string;
       hourlyDealEnd?: string;
+      stackCount?: number;
     }> = [];
-    const seen = new Set<string>();
+    const indexByCode = new Map<string, number>();
 
     if (customer?.userVouchers) {
       customer.userVouchers.forEach((uv) => {
         const isFlower = uv.voucherScope === 'FLOWER' || (!uv.voucherScope && uv.discountType !== 'FREESHIP');
-        if (isFlower && !uv.isUsed && !seen.has(uv.code)) {
-          seen.add(uv.code);
+        if (!isFlower || uv.isUsed) return;
+        if (!isVoucherCurrentlyActive(uv, simConfig)) return;
+        const codeUpper = uv.code.toUpperCase();
+        const idx = indexByCode.get(codeUpper);
+        if (idx !== undefined) {
+          list[idx].stackCount = (list[idx].stackCount || 1) + 1;
+        } else {
+          indexByCode.set(codeUpper, list.length);
           list.push({
             code: uv.code,
             title: uv.title,
@@ -446,7 +472,8 @@ export const CartDrawer: React.FC = () => {
             minOrder: uv.minOrder,
             maxDiscount: uv.maxDiscount,
             badge: 'Ví Của Bạn',
-            validUntil: uv.validUntil
+            validUntil: uv.validUntil,
+            stackCount: 1
           });
         }
       });
@@ -454,29 +481,36 @@ export const CartDrawer: React.FC = () => {
 
     promotions.forEach((p) => {
       const isFlower = p.voucherScope === 'FLOWER' || (!p.voucherScope && p.discountType !== 'FREESHIP');
-      if (isFlower && p.isActive && !seen.has(p.code)) {
-        seen.add(p.code);
-        list.push({
-          code: p.code,
-          title: p.title,
-          discountAmount: p.discountAmount,
-          discountType: p.discountType,
-          minOrder: p.minOrder,
-          maxDiscount: p.maxDiscount,
-          badge: p.badge,
-          validUntil: p.validUntil,
-          usageLimit: p.usageLimit,
-          usedCount: p.usedCount,
-          hourlyDealStart: p.hourlyDealStart,
-          hourlyDealEnd: p.hourlyDealEnd
-        });
+      const codeUpper = p.code.toUpperCase();
+      if (!isFlower || !p.isActive || indexByCode.has(codeUpper)) return;
+      if (!isVoucherCurrentlyActive(p, simConfig)) return;
+      if (customer) {
+        if (lockedVoucherCodes.has(codeUpper)) return;
+        const hadAnyInWallet = (customer.userVouchers || []).some((uv) => uv.code.toUpperCase() === codeUpper);
+        if (hadAnyInWallet || p.usedByCustomerIds?.includes(customer.id)) return;
       }
+      indexByCode.set(codeUpper, list.length);
+      list.push({
+        code: p.code,
+        title: p.title,
+        discountAmount: p.discountAmount,
+        discountType: p.discountType,
+        minOrder: p.minOrder,
+        maxDiscount: p.maxDiscount,
+        badge: p.badge,
+        validUntil: p.validUntil,
+        usageLimit: p.usageLimit,
+        usedCount: p.usedCount,
+        hourlyDealStart: p.hourlyDealStart,
+        hourlyDealEnd: p.hourlyDealEnd
+      });
     });
 
     return list;
-  }, [customer?.userVouchers, promotions]);
+  }, [customer?.userVouchers, customer?.id, promotions, lockedVoucherCodes, isDoubleDaySimulated, isFlashSaleSimulated, isHolidaySimulated]);
 
   const shippingPromos = useMemo(() => {
+    const simConfig = { isDoubleDaySimulated, isFlashSaleSimulated, isHolidaySimulated };
     const list: Array<{
       code: string;
       title: string;
@@ -491,14 +525,21 @@ export const CartDrawer: React.FC = () => {
       hourlyDealStart?: string;
       hourlyDealEnd?: string;
       maxShippingRadiusKm?: number;
+      stackCount?: number;
     }> = [];
-    const seen = new Set<string>();
+    const indexByCode = new Map<string, number>();
 
     if (customer?.userVouchers) {
       customer.userVouchers.forEach((uv) => {
         const isShip = uv.voucherScope === 'SHIPPING' || uv.discountType === 'FREESHIP';
-        if (isShip && !uv.isUsed && !seen.has(uv.code)) {
-          seen.add(uv.code);
+        if (!isShip || uv.isUsed) return;
+        if (!isVoucherCurrentlyActive(uv, simConfig)) return;
+        const codeUpper = uv.code.toUpperCase();
+        const idx = indexByCode.get(codeUpper);
+        if (idx !== undefined) {
+          list[idx].stackCount = (list[idx].stackCount || 1) + 1;
+        } else {
+          indexByCode.set(codeUpper, list.length);
           list.push({
             code: uv.code,
             title: uv.title,
@@ -508,7 +549,8 @@ export const CartDrawer: React.FC = () => {
             maxDiscount: uv.maxDiscount,
             badge: 'Ví Của Bạn',
             validUntil: uv.validUntil,
-            maxShippingRadiusKm: uv.maxShippingRadiusKm
+            maxShippingRadiusKm: uv.maxShippingRadiusKm,
+            stackCount: 1
           });
         }
       });
@@ -516,26 +558,32 @@ export const CartDrawer: React.FC = () => {
 
     promotions.forEach((p) => {
       const isShip = p.voucherScope === 'SHIPPING' || p.discountType === 'FREESHIP';
-      if (isShip && p.isActive && !seen.has(p.code)) {
-        seen.add(p.code);
-        list.push({
-          code: p.code,
-          title: p.title,
-          discountAmount: p.discountAmount,
-          discountType: p.discountType,
-          minOrder: p.minOrder,
-          maxDiscount: p.maxDiscount,
-          badge: p.badge,
-          validUntil: p.validUntil,
-          usageLimit: p.usageLimit,
-          usedCount: p.usedCount,
-          maxShippingRadiusKm: p.maxShippingRadiusKm
-        });
+      const codeUpper = p.code.toUpperCase();
+      if (!isShip || !p.isActive || indexByCode.has(codeUpper)) return;
+      if (!isVoucherCurrentlyActive(p, simConfig)) return;
+      if (customer) {
+        if (lockedVoucherCodes.has(codeUpper)) return;
+        const hadAnyInWallet = (customer.userVouchers || []).some((uv) => uv.code.toUpperCase() === codeUpper);
+        if (hadAnyInWallet || p.usedByCustomerIds?.includes(customer.id)) return;
       }
+      indexByCode.set(codeUpper, list.length);
+      list.push({
+        code: p.code,
+        title: p.title,
+        discountAmount: p.discountAmount,
+        discountType: p.discountType,
+        minOrder: p.minOrder,
+        maxDiscount: p.maxDiscount,
+        badge: p.badge,
+        validUntil: p.validUntil,
+        usageLimit: p.usageLimit,
+        usedCount: p.usedCount,
+        maxShippingRadiusKm: p.maxShippingRadiusKm
+      });
     });
 
     return list;
-  }, [customer?.userVouchers, promotions]);
+  }, [customer?.userVouchers, customer?.id, promotions, lockedVoucherCodes, isDoubleDaySimulated, isFlashSaleSimulated, isHolidaySimulated]);
 
   // Apply single voucher code with 2-tier detection
   const handleApplyVoucherCode = (codeToApply?: string) => {
@@ -731,34 +779,34 @@ export const CartDrawer: React.FC = () => {
     const finalRecipientPhone = isGiftDelivery ? recipientPhone.trim() : senderPhone.trim();
 
     if (!finalRecipientName || !finalRecipientPhone) {
-      showToast('Vui lòng điền thông tin người nhận hoa!', 'error');
+      showToast('Vui lòng điền thông tin người nhận món!', 'error');
       return;
     }
 
     if (!isValidVietnamesePhone(finalRecipientPhone)) {
-      showToast('Số điện thoại người nhận hoa không hợp lệ! Vui lòng nhập đúng 10 số nhà mạng Việt Nam.', 'error');
+      showToast('Số điện thoại người nhận món không hợp lệ! Vui lòng nhập đúng 10 số nhà mạng Việt Nam.', 'error');
       return;
     }
 
     if (!detailStreet.trim()) {
-      showToast('Vui lòng nhập số nhà, ngõ/ngách hoặc tên tòa nhà nhận hoa!', 'error');
+      showToast('Vui lòng nhập số nhà, ngõ/ngách hoặc tên tòa nhà nhận món!', 'error');
       return;
     }
 
     if (shippingKm > maxRadius) {
-      showToast(`Vượt quá bán kính giao hoa tối đa (${maxRadius}km)! Tiệm chỉ nhận đơn dưới ${maxRadius}km.`, 'error');
+      showToast(`Vượt quá bán kính giao hàng tối đa (${maxRadius}km)! Quán chỉ nhận đơn dưới ${maxRadius}km.`, 'error');
       return;
     }
 
     if (shippingKm > warnRadius && !agreedOverDistance) {
-      showToast(`Vui lòng tích đồng ý tự chịu trách nhiệm về chất lượng hoa khi vận chuyển xa trên ${warnRadius}km!`, 'error');
+      showToast(`Vui lòng tích đồng ý nhận món khi vận chuyển xa trên ${warnRadius}km!`, 'error');
       return;
     }
 
     // Auto-save address to customer's address book if logged in and requested
-    if (customer && shouldSaveAsDefault && (!customer.savedAddresses || customer.savedAddresses.length < 4)) {
+    if (customer && shouldSaveAsDefault && (!customer.savedAddresses || customer.savedAddresses.length < 5)) {
       addSavedAddress({
-        name: addressLabel || 'Địa chỉ giao hoa',
+        name: addressLabel || 'Địa chỉ nhận món',
         recipientName: finalRecipientName,
         recipientPhone: finalRecipientPhone,
         city: 'Hà Nội',
@@ -795,6 +843,7 @@ export const CartDrawer: React.FC = () => {
     const newOrder = createOrder({
       senderName: senderName.trim(),
       senderPhone: senderPhone.trim(),
+      customerEmail: customerEmail.trim() || undefined,
       recipientName: finalRecipientName,
       recipientPhone: finalRecipientPhone,
       recipientAddress: fullAddressString,
@@ -829,7 +878,11 @@ export const CartDrawer: React.FC = () => {
     // Remove only the purchased items from cart (Shopee style)
     selectedCartItems.forEach((item) => removeFromCart(item.product.id));
 
-    showToast('Gửi đơn món thành công! Quán đang chuẩn bị và sẽ giao nóng hổi cho bạn.', 'success');
+    if (newOrder.isUnpaidFullDraft) {
+      showToast(`Đã tạo đơn nháp #${newOrder.id}! Vui lòng thanh toán VietQR 100% trước khi hết hạn giữ mã.`, 'info');
+    } else {
+      showToast('Gửi đơn món thành công! Quán đang chuẩn bị và sẽ giao nóng hổi cho bạn.', 'success');
+    }
   };
 
   const handleBillFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -869,7 +922,7 @@ export const CartDrawer: React.FC = () => {
   const bankCode = settings.bankId || 'VCB';
   const autoVietQrUrl = `https://img.vietqr.io/image/${bankCode}-${settings.bankAccount || '1029384756'}-compact2.png?amount=${depositVal}&addInfo=${encodeURIComponent(
     memoText
-  )}&accountName=${encodeURIComponent(settings.bankHolder || 'QUAN AN VAT VV')}`;
+  )}&accountName=${encodeURIComponent(settings.bankHolder || 'BUMMI')}`;
 
   const displayedQrUrl = !settings.useAutoVietQr && settings.bankQrImageUrl ? settings.bankQrImageUrl : autoVietQrUrl;
 
@@ -1124,7 +1177,7 @@ export const CartDrawer: React.FC = () => {
                   {/* Summary Box with 4 Cost Breakdown Tiers */}
                   <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 space-y-1.5 text-xs text-slate-700">
                     <div className="flex justify-between">
-                      <span>Tiền hoa ({selectedItemIds.size} mẫu đã chọn):</span>
+                      <span>Tiền món ({selectedItemIds.size} món đã chọn):</span>
                       <strong className="text-slate-900">{formatPrice(flowerPrice)}</strong>
                     </div>
 
@@ -1135,7 +1188,7 @@ export const CartDrawer: React.FC = () => {
 
                     {appliedFlowerVoucher && (
                       <div className="flex justify-between text-rose-600 font-bold">
-                        <span>Giảm giá hoa ({appliedFlowerVoucher.code}):</span>
+                        <span>Giảm giá món ({appliedFlowerVoucher.code}):</span>
                         <span>-{formatPrice(flowerVoucherDiscount)}</span>
                       </div>
                     )}
@@ -1149,7 +1202,7 @@ export const CartDrawer: React.FC = () => {
 
                     {pointsDiscount > 0 && (
                       <div className="flex justify-between text-amber-700 font-bold">
-                        <span>Dùng Hoa Xu ({maxAllowedPoints.maxPoints} điểm):</span>
+                        <span>Dùng Xu Quán ({maxAllowedPoints.maxPoints} điểm):</span>
                         <span>-{formatPrice(pointsDiscount)}</span>
                       </div>
                     )}
@@ -1200,7 +1253,7 @@ export const CartDrawer: React.FC = () => {
                   <div className="font-bold text-slate-900 text-xs flex items-center gap-1.5">
                     <UserCheck className="w-3.5 h-3.5 text-emerald-600" />
                     <span>
-                      {customer ? `1. Thông tin người đặt hoa (${customer.fullName})` : '1. Thông tin người đặt hoa (Quý khách mua nhanh)'}
+                      {customer ? `1. Thông tin người đặt món (${customer.fullName})` : '1. Thông tin người đặt món (Quý khách mua nhanh)'}
                     </span>
                   </div>
                   {customer ? (
@@ -1209,7 +1262,7 @@ export const CartDrawer: React.FC = () => {
                     </span>
                   ) : (
                     <span className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                      🌸 Đặt hoa nhanh
+                      🍜 Đặt món nhanh
                     </span>
                   )}
                 </div>
@@ -1239,13 +1292,26 @@ export const CartDrawer: React.FC = () => {
                   </div>
                 </div>
 
-                {/* SỔ ĐỊA CHỈ KHÁCH HÀNG (TỐI ĐA 4 ĐỊA CHỈ) */}
+                <div>
+                  <label className="text-[10px] text-slate-500 mb-0.5 block">
+                    Email nhận thông báo &amp; nhắc thanh toán đơn nháp (tùy chọn)
+                  </label>
+                  <input
+                    type="email"
+                    placeholder="name@gmail.com (không bắt buộc)"
+                    value={customerEmail}
+                    onChange={(e) => setCustomerEmail(e.target.value)}
+                    className="glass-input w-full text-xs py-1.5 px-2 rounded-lg"
+                  />
+                </div>
+
+                {/* SỔ ĐỊA CHỈ KHÁCH HÀNG (TỐI ĐA 5 ĐỊA CHỈ) */}
                 {customer && (
                   <div className="pt-2 border-t border-slate-200 space-y-1.5">
                     <div className="flex items-center justify-between text-[11px] font-bold text-slate-700">
                       <span className="flex items-center gap-1">
                         <BookmarkCheck className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>Sổ địa chỉ đã lưu ({customer.savedAddresses?.length || 0}/4):</span>
+                        <span>Sổ địa chỉ đã lưu ({customer.savedAddresses?.length || 0}/5):</span>
                       </span>
                       {(!customer.savedAddresses || customer.savedAddresses.length === 0) && (
                         <span className="text-[10px] text-amber-600 font-semibold">Chưa có sổ địa chỉ</span>
@@ -1290,7 +1356,7 @@ export const CartDrawer: React.FC = () => {
                       </div>
                     ) : (
                       <div className="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200 text-[11px] text-amber-900 leading-snug">
-                        💡 Bạn chưa lưu sổ địa chỉ. Hãy điền địa chỉ nhận hoa bên dưới, hệ thống sẽ lưu vào sổ địa chỉ tối đa 4 địa chỉ để tự động điền cho các lần đặt sau!
+                        💡 Bạn chưa lưu sổ địa chỉ. Hãy điền địa chỉ nhận món bên dưới, hệ thống sẽ lưu vào sổ địa chỉ tối đa 5 địa chỉ để tự động điền cho các lần đặt sau!
                       </div>
                     )}
                   </div>
@@ -1302,7 +1368,7 @@ export const CartDrawer: React.FC = () => {
                 <div className="font-bold text-slate-900 text-xs flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
                     <MapPin className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>2. Địa chỉ nhận hoa tại Hà Nội (Tính Km chuẩn Maps)</span>
+                    <span>2. Địa chỉ nhận món tại Hà Nội (Tính Km chuẩn Maps)</span>
                   </span>
                   <span className="text-[10px] text-emerald-800 font-bold bg-emerald-100/80 px-2 py-0.5 rounded-full shrink-0">
                     Xuất phát: {settings.address ? settings.address.replace(', Cầu Giấy, Hà Nội', '').replace(', Mai Dịch, Cầu Giấy, Hà Nội', '').replace(', Hà Nội', '') : '105 Doãn Kế Thiện'}
@@ -1313,7 +1379,7 @@ export const CartDrawer: React.FC = () => {
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 bg-emerald-50/90 border border-emerald-200 p-2.5 rounded-xl">
                   <div className="flex items-center gap-1.5 text-[11px] text-emerald-950 font-medium">
                     <Navigation className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span>Đang ở nơi nhận hoa? Bấm để tự động tính km chuẩn xác:</span>
+                    <span>Đang ở nơi nhận món? Bấm để tự động tính km chuẩn xác:</span>
                   </div>
                   <button
                     type="button"
@@ -1403,8 +1469,8 @@ export const CartDrawer: React.FC = () => {
                   </span>
                 </div>
 
-                {/* Option to save to address book if logged in and < 4 addresses */}
-                {customer && (!customer.savedAddresses || customer.savedAddresses.length < 4) && (
+                {/* Option to save to address book if logged in and < 5 addresses */}
+                {customer && (!customer.savedAddresses || customer.savedAddresses.length < 5) && (
                   <div className="pt-1 flex items-center gap-2">
                     <label className="flex items-center gap-1.5 text-xs text-slate-700 cursor-pointer">
                       <input
@@ -1413,7 +1479,7 @@ export const CartDrawer: React.FC = () => {
                         onChange={(e) => setShouldSaveAsDefault(e.target.checked)}
                         className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
                       />
-                      <span>Lưu địa chỉ này vào sổ địa chỉ (tối đa 4 địa chỉ)</span>
+                      <span>Lưu địa chỉ này vào sổ địa chỉ (tối đa 5 địa chỉ)</span>
                     </label>
                     {shouldSaveAsDefault && (
                       <input
@@ -1438,7 +1504,7 @@ export const CartDrawer: React.FC = () => {
                     />
                     <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
                       <Gift className="w-4 h-4 text-emerald-600" />
-                      <span>Gửi hoa tặng hộ / Người nhận là người khác</span>
+                      <span>Đặt món gửi tặng / Người nhận là người khác</span>
                     </span>
                   </label>
 
@@ -1482,7 +1548,7 @@ export const CartDrawer: React.FC = () => {
                         </label>
                         {!revealSenderToRecipient && (
                           <span className="text-[10px] font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-full border border-purple-200">
-                            🎁 Tặng hoa giấu tên bí mật
+                            🎁 Đặt món giấu tên bí mật
                           </span>
                         )}
                       </div>
@@ -1610,30 +1676,38 @@ export const CartDrawer: React.FC = () => {
                     </div>
 
                     {paymentChoice === 'VIETQR' && (
-                      <div className="pt-1 flex gap-2">
-                        {isDepositRequired && (
+                      <div className="space-y-1.5">
+                        <div className="pt-1 flex gap-2">
+                          {isDepositRequired && (
+                            <label className="flex-1 p-2 rounded-lg border bg-white cursor-pointer flex items-center gap-2 text-xs">
+                              <input
+                                type="radio"
+                                name="vietqr"
+                                checked={vietQrOption === 'DEPOSIT_50'}
+                                onChange={() => setVietQrOption('DEPOSIT_50')}
+                                className="text-emerald-600"
+                              />
+                              <span>Cọc {currentDepositRate}% ({formatPrice(calculatedDepositAmount)})</span>
+                            </label>
+                          )}
+
                           <label className="flex-1 p-2 rounded-lg border bg-white cursor-pointer flex items-center gap-2 text-xs">
                             <input
                               type="radio"
                               name="vietqr"
-                              checked={vietQrOption === 'DEPOSIT_50'}
-                              onChange={() => setVietQrOption('DEPOSIT_50')}
+                              checked={!isDepositRequired || vietQrOption === 'FULL'}
+                              onChange={() => setVietQrOption('FULL')}
                               className="text-emerald-600"
                             />
-                            <span>Cọc {currentDepositRate}% ({formatPrice(calculatedDepositAmount)})</span>
+                            <span>Thanh toán 100% ({formatPrice(totalAmount)})</span>
                           </label>
-                        )}
+                        </div>
 
-                        <label className="flex-1 p-2 rounded-lg border bg-white cursor-pointer flex items-center gap-2 text-xs">
-                          <input
-                            type="radio"
-                            name="vietqr"
-                            checked={!isDepositRequired || vietQrOption === 'FULL'}
-                            onChange={() => setVietQrOption('FULL')}
-                            className="text-emerald-600"
-                          />
-                          <span>Thanh toán 100% ({formatPrice(totalAmount)})</span>
-                        </label>
+                        {(!isDepositRequired || vietQrOption === 'FULL') && (
+                          <div className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 leading-relaxed">
+                            💡 Đơn <strong>Thanh toán 100%</strong> được giữ ở trạng thái <strong>Đơn nháp (Chờ TT 100%)</strong> tối đa 24h (hoặc hết 23h59/giờ sale), tự kích hoạt ngay khi bạn tải ảnh chuyển khoản.
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>
@@ -1668,17 +1742,28 @@ export const CartDrawer: React.FC = () => {
                 <CheckCircle2 className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-extrabold text-slate-900 text-sm">Đã Gửi Đơn Món Tới Quán!</h4>
+                <h4 className="font-extrabold text-slate-900 text-sm">
+                  {createdOrder.isUnpaidFullDraft ? 'Đơn Nháp Chờ Thanh Toán 100%!' : 'Đã Gửi Đơn Món Tới Quán!'}
+                </h4>
                 <p className="text-[11px] text-slate-500 mt-0.5">
                   Mã đơn hàng: <strong className="text-orange-600 font-mono text-xs">#{createdOrder.id}</strong>
                 </p>
+                {createdOrder.isUnpaidFullDraft && createdOrder.draftExpiresAtMs && (
+                  <div className="mt-1.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-bold">
+                    <Timer className="w-3.5 h-3.5 text-amber-700 animate-pulse" />
+                    <span>Giữ đơn còn: {formatCountdownClock(createdOrder.draftExpiresAtMs - nowMs)}</span>
+                    {createdOrder.draftExpiryLabel && (
+                      <span className="text-[10px] font-medium text-amber-700">({createdOrder.draftExpiryLabel})</span>
+                    )}
+                  </div>
+                )}
               </div>
 
               {/* 3-Step Process Flow Visual */}
               <div className="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-left space-y-2">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-amber-900">
                   <Clock className="w-4 h-4 text-amber-600 shrink-0" />
-                  <span>Quy trình phục vụ Quán Ăn Vặt VV:</span>
+                  <span>Quy trình phục vụ Bummi:</span>
                 </div>
                 <div className="space-y-1.5 text-[11px] text-amber-950 font-medium">
                   <div className="flex items-start gap-2">
@@ -1712,7 +1797,10 @@ export const CartDrawer: React.FC = () => {
               </div>
 
               {/* Collapsible VietQR Preview for Early Deposit */}
-              <details className="text-left rounded-2xl bg-white border border-slate-200/90 p-3 shadow-xs">
+              <details
+                open={Boolean(createdOrder.isUnpaidFullDraft)}
+                className="text-left rounded-2xl bg-white border border-slate-200/90 p-3 shadow-xs"
+              >
                 <summary className="text-xs font-bold text-slate-700 cursor-pointer hover:text-emerald-700 flex items-center justify-between">
                   <span>Xem trước thông tin VietQR (Nếu muốn cọc trước)</span>
                   <ChevronDown className="w-4 h-4 text-slate-400" />
@@ -1808,7 +1896,7 @@ export const CartDrawer: React.FC = () => {
         {/* CỤM ĐÁY 3 HÀNG CHUẨN SHOPEE (VOUCHER, HOA XU, MUA HÀNG) */}
         {step === 'cart' && cart.length > 0 && (
           <div className="pt-2.5 border-t border-slate-200 bg-white/95 -mx-4 -mb-4 sm:-mx-6 sm:-mb-6 px-4 sm:px-6 pb-3 space-y-2 shrink-0 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
-            {/* HÀNG 1: VOUCHER TIỆM HOA BAR */}
+            {/* HÀNG 1: VOUCHER QUÁN ĂN BAR */}
             <div
               onClick={() => setIsVoucherModalOpen(true)}
               className="flex items-center justify-between py-2 px-3 rounded-xl bg-gradient-to-r from-amber-50/70 via-rose-50/50 to-orange-50/60 border border-amber-200/90 cursor-pointer hover:bg-amber-100/50 transition-colors"
@@ -1842,14 +1930,14 @@ export const CartDrawer: React.FC = () => {
                 <Coins className="w-4 h-4 text-amber-500 shrink-0" />
                 <span className="text-xs text-slate-700 font-semibold flex items-center gap-1 flex-wrap">
                   <span>
-                    Dùng {customer ? `${maxAllowedPoints.maxPoints.toLocaleString('vi-VN')} Hoa Xu` : isTestAdminAccount ? `${maxAllowedPoints.maxPoints.toLocaleString('vi-VN')} Hoa Xu (Admin Test)` : 'Hoa Xu'}
+                    Dùng {customer ? `${maxAllowedPoints.maxPoints.toLocaleString('vi-VN')} Xu Quán` : isTestAdminAccount ? `${maxAllowedPoints.maxPoints.toLocaleString('vi-VN')} Xu Quán (Admin Test)` : 'Xu Quán'}
                   </span>
                   {isUsingPoints && maxAllowedPoints.discountAmount > 0 && (
                     <strong className="text-rose-600 font-bold">(-{formatPrice(maxAllowedPoints.discountAmount)})</strong>
                   )}
                   <span
                     className="text-slate-400 hover:text-slate-600 cursor-help"
-                    title="1 Xu = 1₫. Tối đa giảm 50% tiền hoa theo chính sách quán"
+                    title={`1 điểm = ${(settings.pointValueVnd || 1000).toLocaleString('vi-VN')}₫. Tối đa giảm 50% tiền món theo chính sách quán`}
                   >
                     (?)
                   </span>
@@ -1864,7 +1952,7 @@ export const CartDrawer: React.FC = () => {
                   className={`w-11 h-6 flex items-center rounded-full p-1 transition-colors duration-200 cursor-pointer ${
                     isUsingPoints && maxAllowedPoints.maxPoints > 0 ? 'bg-amber-500' : 'bg-slate-300'
                   } ${maxAllowedPoints.maxPoints === 0 ? 'opacity-50 cursor-not-allowed' : ''}`}
-                  title={maxAllowedPoints.maxPoints === 0 ? 'Số dư không đủ điểm hoặc đã đạt giới hạn' : 'Bật/Tắt dùng Hoa Xu'}
+                  title={maxAllowedPoints.maxPoints === 0 ? 'Số dư không đủ điểm hoặc đã đạt giới hạn' : 'Bật/Tắt dùng Xu Quán'}
                 >
                   <div
                     className={`bg-white w-4 h-4 rounded-full shadow-md transform transition-transform duration-200 ${
@@ -1910,7 +1998,7 @@ export const CartDrawer: React.FC = () => {
                 <div className="text-right">
                   <div className="flex items-center justify-end gap-1.5 text-xs">
                     <span className="text-[11px] text-slate-500 hidden sm:inline">
-                      🚚 {shippingFee === 0 ? '15k' : formatPrice(shippingFee)} |
+                      🚚 {selectedCartItems.length === 0 ? '0₫' : shippingFee === 0 ? 'Miễn phí' : formatPrice(shippingFee)} |
                     </span>
                     <span className="font-black text-base sm:text-lg text-[#ee4d2d] fixed-semantic product-price tracking-tight">
                       {formatPrice(totalAmount)}
@@ -1957,7 +2045,7 @@ export const CartDrawer: React.FC = () => {
                     <Ticket className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-extrabold text-slate-900 text-sm">Kho Voucher Quán Ăn Vặt VV</h3>
+                    <h3 className="font-extrabold text-slate-900 text-sm">Kho Voucher Bummi</h3>
                     <p className="text-[11px] text-slate-500">Áp dụng song song 1 mã món + 1 mã vận chuyển</p>
                   </div>
                 </div>
@@ -2000,7 +2088,7 @@ export const CartDrawer: React.FC = () => {
                   }`}
                 >
                   <Tag className="w-3.5 h-3.5 text-rose-500" />
-                  <span>Voucher Hoa ({flowerPromos.length})</span>
+                  <span>Voucher Món ({flowerPromos.length})</span>
                 </button>
                 <button
                   type="button"
@@ -2034,7 +2122,7 @@ export const CartDrawer: React.FC = () => {
                   return (
                     <div
                       key={promo.code}
-                      className={`pt-2.5 first:pt-0 p-3 rounded-2xl border transition-all flex flex-col justify-between gap-2 ${
+                      className={`relative pt-2.5 first:pt-2.5 p-3 rounded-2xl border transition-all flex flex-col justify-between gap-2 ${
                         isSelected
                           ? 'bg-emerald-50/80 border-emerald-400 ring-1 ring-emerald-400'
                           : check.valid
@@ -2042,6 +2130,14 @@ export const CartDrawer: React.FC = () => {
                           : 'bg-slate-50/70 border-slate-200/80 opacity-70'
                       }`}
                     >
+                      {promo.stackCount && promo.stackCount >= 1 && (
+                        <span
+                          className="absolute -top-2 -left-1 z-10 px-2 py-0.5 rounded-full bg-slate-900 text-amber-300 text-[10px] font-black shadow-md border-2 border-white"
+                          title={`Bạn có ${promo.stackCount} lượt mã này`}
+                        >
+                          x{promo.stackCount}
+                        </span>
+                      )}
                       <div className="flex items-start justify-between gap-2">
                         <div className="space-y-1">
                           <div className="flex items-center gap-1.5 flex-wrap">
@@ -2124,7 +2220,7 @@ export const CartDrawer: React.FC = () => {
                   {voucherModalTab === 'FLOWER'
                     ? appliedFlowerVoucher
                       ? `Đang áp dụng: ${appliedFlowerVoucher.code}`
-                      : 'Chưa chọn mã hoa'
+                      : 'Chưa chọn voucher món'
                     : appliedShippingVoucher
                     ? `Đang áp dụng: ${appliedShippingVoucher.code}`
                     : 'Chưa chọn mã vận chuyển'}

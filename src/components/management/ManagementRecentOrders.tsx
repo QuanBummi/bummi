@@ -1,6 +1,7 @@
 import React from 'react';
 import { ChevronRight } from 'lucide-react';
 import { Order } from '../../types';
+import { useStore } from '../../context/StoreContext';
 
 interface ManagementRecentOrdersProps {
   orders: Order[];
@@ -19,6 +20,8 @@ export const ManagementRecentOrders: React.FC<ManagementRecentOrdersProps> = ({
   onApproveDeposit,
   formatPrice
 }) => {
+  const { featureFlags } = useStore();
+  if (featureFlags.isCatalogueMode || !featureFlags.canUseCart) return null;
   return (
     <div className="p-5 sm:p-6 rounded-[28px] bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-sm space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
@@ -45,14 +48,81 @@ export const ManagementRecentOrders: React.FC<ManagementRecentOrdersProps> = ({
         </button>
       </div>
 
-      {/* Quick Orders List (Pending Deposit or Arranging) */}
-      <div className="overflow-x-auto">
+      {/* Mobile Cards View (< 640px): Hiển thị dọc rõ ràng, không phải kéo ngang */}
+      <div className="sm:hidden space-y-2.5">
+        {orders.slice(0, 4).map((ord) => {
+          const statusLabel =
+            ord.status === 'PENDING'
+              ? 'Chờ Duyệt Cọc'
+              : ord.status === 'WAITING_DEPOSIT'
+              ? 'Chờ Cọc'
+              : ord.status === 'ARRANGING'
+              ? 'Đang Chế Biến'
+              : ord.status === 'SHIPPING'
+              ? 'Đang Giao'
+              : ord.status === 'COMPLETED'
+              ? 'Hoàn Thành'
+              : ord.status === 'CANCELLED'
+              ? 'Đã Hủy'
+              : ord.status;
+
+          return (
+            <div key={ord.id} className="p-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 space-y-2 text-xs">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="font-mono font-bold text-slate-900">#{ord.id}</span>
+                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                      ord.status === 'PENDING' ? 'bg-amber-50 text-amber-800 border-amber-200' :
+                      ord.status === 'ARRANGING' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' :
+                      ord.status === 'SHIPPING' ? 'bg-sky-50 text-sky-800 border-sky-200' :
+                      'bg-white text-slate-700 border-slate-200'
+                    }`}>
+                      {statusLabel}
+                    </span>
+                  </div>
+                  <div className="font-semibold text-slate-800 mt-1 truncate">{ord.senderName} · {ord.senderPhone}</div>
+                </div>
+                <div className="text-right shrink-0">
+                  <div className="font-bold text-emerald-700 font-mono">
+                    {formatPrice(ord.depositAmount || Math.round(ord.totalAmount * 0.5))}
+                  </div>
+                  <div className="text-[10px] text-slate-400">
+                    {ord.paymentStatus === 'PAID' ? 'Đã thu 100%' : ord.paymentStatus === 'PARTIAL_PAID' ? 'Đã cọc 50%' : 'Chưa cọc'}
+                  </div>
+                </div>
+              </div>
+              <div className="text-[11px] text-slate-600 line-clamp-1">
+                🍜 {ord.items.map((i) => i.productName).join(', ')}
+              </div>
+              <div className="flex items-center justify-end gap-1.5 pt-1">
+                {ord.paymentBillImage && (
+                  <button type="button" onClick={() => onViewBill(ord)} className="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 border border-sky-200 text-[11px] font-semibold cursor-pointer">
+                    Xem Bill
+                  </button>
+                )}
+                {ord.status === 'PENDING' && (
+                  <button type="button" onClick={() => onApproveDeposit(ord.id)} className="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold cursor-pointer">
+                    Duyệt Cọc
+                  </button>
+                )}
+                <button type="button" onClick={() => onViewOrderDetail(ord.id)} className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 text-[11px] font-semibold cursor-pointer">
+                  Chi Tiết
+                </button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Tablet & Desktop Table View */}
+      <div className="hidden sm:block overflow-x-auto">
         <table className="w-full text-left text-xs">
           <thead>
             <tr className="border-b border-slate-100 text-slate-400 font-semibold uppercase tracking-wider text-[10px]">
               <th className="py-2.5 px-3">Mã Đơn</th>
               <th className="py-2.5 px-3">Khách Đặt</th>
-              <th className="py-2.5 px-3">Mẫu Hoa</th>
+              <th className="py-2.5 px-3">Món Ăn</th>
               <th className="py-2.5 px-3">Cọc 50%</th>
               <th className="py-2.5 px-3">Trạng Thái</th>
               <th className="py-2.5 px-3 text-right">Thao Tác Nhanh</th>
@@ -103,9 +173,15 @@ export const ManagementRecentOrders: React.FC<ManagementRecentOrdersProps> = ({
                     {ord.status === 'PENDING'
                       ? 'Chờ Duyệt Cọc'
                       : ord.status === 'ARRANGING'
-                      ? 'Đang Cắm Hoa'
+                      ? 'Đang Chế Biến'
                       : ord.status === 'SHIPPING'
                       ? 'Đang Giao'
+                      : ord.status === 'WAITING_DEPOSIT'
+                      ? 'Chờ Cọc'
+                      : ord.status === 'COMPLETED'
+                      ? 'Hoàn Thành'
+                      : ord.status === 'CANCELLED'
+                      ? 'Đã Hủy'
                       : ord.status}
                   </span>
                 </td>

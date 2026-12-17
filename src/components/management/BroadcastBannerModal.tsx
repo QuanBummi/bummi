@@ -44,7 +44,7 @@ export const BroadcastBannerModal: React.FC<BroadcastBannerModalProps> = ({
       label: 'Bão & Mưa Lớn',
       icon: CloudRain,
       title: 'THÔNG BÁO VẬN HÀNH THỜI TIẾT XẤU',
-      message: 'Thời tiết mưa bão lớn, tiệm bọc màng bảo vệ 100% cánh hoa và đơn giao có thể trễ 15-30 phút để đảm bảo an toàn cho shipper. Kính mong Quý khách thông cảm!',
+      message: 'Thời tiết mưa bão lớn, quán bọc hộp giữ nhiệt sạch sẽ và đơn giao có thể trễ 15-30 phút để đảm bảo an toàn cho shipper. Kính mong Quý khách thông cảm!',
       type: 'SYSTEM' as const,
       color: 'border-blue-300 bg-blue-50/70 text-blue-900'
     },
@@ -68,7 +68,7 @@ export const BroadcastBannerModal: React.FC<BroadcastBannerModalProps> = ({
       label: 'Bảo Trì Nhẹ',
       icon: AlertTriangle,
       title: 'THÔNG BÁO NÂNG CẤP HỆ THỐNG',
-      message: 'Hệ thống bảo trì máy chủ trong 15 phút. Các đơn hoa đã đặt vẫn được giao nhận đúng giờ cam kết, hotline 0969.862.062 luôn hỗ trợ 24/7.',
+      message: 'Hệ thống bảo trì máy chủ trong 15 phút. Các đơn món đã đặt vẫn được giao nhận đúng giờ cam kết, hotline 0969.862.062 luôn hỗ trợ 24/7.',
       type: 'SYSTEM' as const,
       color: 'border-slate-300 bg-slate-50/70 text-slate-800'
     }
@@ -193,7 +193,7 @@ export const BroadcastBannerModal: React.FC<BroadcastBannerModalProps> = ({
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="VD: THÔNG BÁO GIAO HOA THỜI TIẾT MƯA BÃO..."
+              placeholder="VD: THÔNG BÁO GIAO MÓN THỜI TIẾT MƯA BÃO..."
               className="glass-input w-full text-xs py-2.5 rounded-xl font-bold uppercase text-slate-900"
             />
           </div>

@@ -30,7 +30,8 @@ export const CustomerReviewModal: React.FC = () => {
     setReviewTargetProduct,
     customer,
     orders,
-    submitCustomerReview
+    submitCustomerReview,
+    featureFlags
   } = useStore();
 
   const [rating, setRating] = useState<number>(5);
@@ -180,7 +181,7 @@ export const CustomerReviewModal: React.FC = () => {
             <span>Góc Tri Ân & Đánh Giá</span>
           </div>
           <h3 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-            Gửi Đánh Giá Quán Ăn Vặt VV
+            Gửi Đánh Giá Bummi
           </h3>
           <p className="text-emerald-100 text-xs mt-1 leading-relaxed">
             Chia sẻ cảm nhận chân thực của bạn để giúp quán ngày càng hoàn thiện hương vị món ăn!
@@ -251,7 +252,13 @@ export const CustomerReviewModal: React.FC = () => {
           {/* Product Selector */}
           <div className="space-y-1.5">
             <label className="block text-xs font-bold text-slate-700">
-              Món ăn bạn đã đặt <span className="text-slate-400 font-normal">(hoặc chọn từ đơn hàng)</span>
+              {featureFlags.canUseCart ? (
+                <>
+                  Món ăn bạn đã đặt <span className="text-slate-400 font-normal">(hoặc chọn từ đơn hàng)</span>
+                </>
+              ) : (
+                <>Món ăn bạn quan tâm / đã trải nghiệm</>
+              )}
             </label>
             {pastOrderedProducts.length > 0 ? (
               <div className="space-y-2">
@@ -307,7 +314,11 @@ export const CustomerReviewModal: React.FC = () => {
             <textarea
               value={comment}
               onChange={(e) => setComment(e.target.value)}
-              placeholder="Chia sẻ trải nghiệm về hương vị món ăn, độ cay/nóng, tốc độ giao hàng, thái độ shipper hoặc sự phục vụ của quán..."
+              placeholder={
+                featureFlags.canUseCart
+                  ? 'Chia sẻ trải nghiệm về hương vị món ăn, độ cay/nóng, tốc độ giao hàng, thái độ shipper hoặc sự phục vụ của quán...'
+                  : 'Chia sẻ cảm nhận của bạn về hương vị món ăn, độ cay và sự hỗ trợ tư vấn của Bummi...'
+              }
               rows={4}
               maxLength={500}
               required
@@ -379,7 +390,7 @@ export const CustomerReviewModal: React.FC = () => {
             <div>
               <span className="font-bold">Quy trình kiểm duyệt công khai: </span>
               Để đảm bảo 100% đánh giá là trải nghiệm thực từ khách hàng thật, sau khi gửi, đánh giá sẽ được
-              Ban Quản Trị Quán Ăn Vặt VV kiểm duyệt và duyệt hiển thị lên Trang Chủ trong thời gian sớm nhất.
+              Ban Quản Trị Bummi kiểm duyệt và duyệt hiển thị lên Trang Chủ trong thời gian sớm nhất.
             </div>
           </div>
 

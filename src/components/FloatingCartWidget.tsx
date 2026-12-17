@@ -6,14 +6,16 @@ export const FloatingCartWidget: React.FC = () => {
   const { cart, setIsCartOpen } = useStore();
   const totalCartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
 
-  // Initial draggable position (floating comfortably above bottom dock with plenty of clearance)
+  // Initial draggable position (floating comfortably above bottom dock & Dock 1 with plenty of clearance)
   const getDefaultPos = () => {
     if (typeof window !== 'undefined') {
-      const isMobile = window.innerWidth < 640;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const isSmallMobile = w < 640;
+      const isTablet = w >= 640 && w < 1024;
       return {
-        // Aligned with right-2.5 (10px) on mobile: orb width 60px -> x = innerWidth - 70 leaves 10px right margin
-        x: isMobile ? Math.max(10, window.innerWidth - 70) : Math.max(16, window.innerWidth - 86),
-        y: isMobile ? Math.max(90, window.innerHeight - 210) : Math.max(100, window.innerHeight - 170),
+        x: isSmallMobile ? Math.max(10, w - 70) : Math.max(16, w - 86),
+        y: isSmallMobile ? Math.max(90, h - 210) : isTablet ? Math.max(100, h - 200) : Math.max(100, h - 170),
       };
     }
     return { x: 1200, y: 680 };
@@ -28,20 +30,12 @@ export const FloatingCartWidget: React.FC = () => {
   // Ensure initial placement is at bottom right corner (well above bottom dock) & track resize
   useEffect(() => {
     if (!hasUserMovedRef.current && typeof window !== 'undefined') {
-      const isMobile = window.innerWidth < 640;
-      setPos({
-        x: isMobile ? Math.max(10, window.innerWidth - 70) : Math.max(16, window.innerWidth - 86),
-        y: isMobile ? Math.max(90, window.innerHeight - 210) : Math.max(100, window.innerHeight - 170),
-      });
+      setPos(getDefaultPos());
     }
 
     const handleResize = () => {
-      const isMobile = window.innerWidth < 640;
       if (!hasUserMovedRef.current) {
-        setPos({
-          x: isMobile ? Math.max(10, window.innerWidth - 70) : Math.max(16, window.innerWidth - 86),
-          y: isMobile ? Math.max(90, window.innerHeight - 210) : Math.max(100, window.innerHeight - 170),
-        });
+        setPos(getDefaultPos());
       } else {
         setPos((prev) => ({
           x: Math.max(10, Math.min(prev.x, window.innerWidth - 70)),
@@ -108,7 +102,7 @@ export const FloatingCartWidget: React.FC = () => {
       className="floating-cart-widget fixed z-40 w-[60px] h-[60px] sm:w-16 sm:h-16 flex items-center justify-center select-none group cursor-grab active:cursor-grabbing transition-transform"
       onPointerDown={handlePointerDown}
       onClick={handleCartClick}
-      title="Giỏ hoa của bạn (Bấm để xem)"
+      title="Giỏ món ăn của bạn (Bấm để xem)"
     >
       {/* Outer ambient glow animation */}
       <div className="absolute inset-[-4px] rounded-full bg-gradient-to-tr from-amber-500 to-orange-500 blur-sm opacity-50 group-hover:opacity-80 transition-opacity animate-pulse" />
@@ -127,7 +121,7 @@ export const FloatingCartWidget: React.FC = () => {
 
       {/* Hover pill hint */}
       <div className="absolute -top-8 right-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap bg-emerald-900/90 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-lg backdrop-blur-md border border-white/20">
-        Giỏ hoa ({totalCartCount})
+        Giỏ món ({totalCartCount})
       </div>
     </div>
   );

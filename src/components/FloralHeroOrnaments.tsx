@@ -2,22 +2,23 @@ import React from 'react';
 import { useStore } from '../context/StoreContext';
 
 /**
- * Snack & Culinary Corner Ornaments for Hero Header
- * Top Left: Spicy noodles bowl & chili accent
- * Top Right: Refreshing fruit tea & crispy skewer accent
+ * Mascot Corner Ornaments for Hero Header
+ * Top Left: Mascot 2 (Bé Bếp Rạng Rỡ)
+ * Top Right: Mascot 3 (Bé Bếp Năng Động)
  */
 
 export const FloralCornerTopLeft: React.FC<{ className?: string; src?: string }> = ({ className = '', src }) => {
   const { settings } = useStore();
-  const leftImage = settings.floralCornerTopLeftImage ?? settings.floralCornerTopImage;
-  if (leftImage === 'none' || leftImage === '') return null;
-  const imgSrc = src || leftImage || '/images/snack/snack-corner-noodles-spicy.svg';
+  let leftImage = src || settings.floralCornerTopLeftImage || settings.floralCornerTopImage;
+  if (!leftImage || leftImage === 'none' || leftImage.includes('/floral/')) {
+    leftImage = '/images/mascot/mascot-2.webp';
+  }
   return (
     <div className={`pointer-events-none select-none overflow-hidden ${className}`}>
       <img
-        src={imgSrc}
-        alt="Góc món ngon mỳ cay"
-        className="w-full h-full object-contain opacity-95 transition-transform duration-500 hover:scale-105"
+        src={leftImage}
+        alt="Linh vật góc trái"
+        className="w-full h-full object-contain drop-shadow-md transition-transform duration-500 hover:scale-105"
       />
     </div>
   );
@@ -25,18 +26,16 @@ export const FloralCornerTopLeft: React.FC<{ className?: string; src?: string }>
 
 export const FloralCornerTopRight: React.FC<{ className?: string; src?: string }> = ({ className = '', src }) => {
   const { settings } = useStore();
-  const rightImage = settings.floralCornerTopRightImage ?? settings.floralCornerTopImage;
-  if (rightImage === 'none' || rightImage === '') return null;
-  // If user supplies a custom symmetric image, honor shouldFlip; for our asymmetric tea cup graphic, keep natural orientation
-  const isDefaultSvg = rightImage === '/images/snack/snack-corner-tea-crispy.svg' || !rightImage;
-  const shouldFlip = !isDefaultSvg && settings.floralCornerTopRightFlip !== false;
-  const imgSrc = src || rightImage || '/images/snack/snack-corner-tea-crispy.svg';
+  let rightImage = src || settings.floralCornerTopRightImage || settings.floralCornerTopImage;
+  if (!rightImage || rightImage === 'none' || rightImage.includes('/floral/')) {
+    rightImage = '/images/mascot/mascot-3-flipped.webp';
+  }
   return (
     <div className={`pointer-events-none select-none overflow-hidden ${className}`}>
       <img
-        src={imgSrc}
-        alt="Góc trà sữa ăn vặt"
-        className={`w-full h-full object-contain ${shouldFlip ? '-scale-x-100' : ''} opacity-95 transition-transform duration-500 hover:scale-105`}
+        src={rightImage}
+        alt="Linh vật góc phải"
+        className="w-full h-full object-contain drop-shadow-md transition-transform duration-500 hover:scale-105"
       />
     </div>
   );

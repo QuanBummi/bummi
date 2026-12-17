@@ -1705,7 +1705,7 @@ export const AddVoucherModal: React.FC<AddVoucherModalProps> = ({
                       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
                       let rand = '';
                       for (let i = 0; i < 8; i++) rand += chars.charAt(Math.floor(Math.random() * chars.length));
-                      setNewVoucherCode(`VVAV-SEC-${rand}`);
+                      setNewVoucherCode(`BUMMI-SEC-${rand}`);
                     }}
                     className="text-[10px] font-bold text-purple-700 hover:text-purple-900 cursor-pointer underline flex items-center gap-0.5"
                     title="Sinh mã bảo mật ngẫu nhiên không thể đoán trước"
@@ -1716,7 +1716,7 @@ export const AddVoucherModal: React.FC<AddVoucherModalProps> = ({
                 <input
                   type="text"
                   required
-                  placeholder="VVAV-WEEK10K hoặc VVAV-SEC-..."
+                  placeholder="BUMMI-WEEK10K hoặc BUMMI-SEC-..."
                   value={newVoucherCode}
                   onChange={(e) => setNewVoucherCode(e.target.value.toUpperCase())}
                   className="glass-input w-full text-xs py-2 rounded-xl font-mono font-bold"
@@ -3000,8 +3000,8 @@ export const AdjustPointsModal: React.FC<AdjustPointsModalProps> = ({ customer, 
   if (!customer) return null;
 
   const presets = [
-    { id: 'bday-100', label: '🎂 Sinh Nhật Khách', delta: 100, reason: 'Quà tặng sinh nhật khách hàng từ Quán Ăn Vặt VV' },
-    { id: 'bday-200', label: '👑 Sinh Nhật VIP', delta: 200, reason: 'Quà tặng sinh nhật Hội viên VIP từ Quán Ăn Vặt VV' },
+    { id: 'bday-100', label: '🎂 Sinh Nhật Khách', delta: 100, reason: 'Quà tặng sinh nhật khách hàng từ Bummi' },
+    { id: 'bday-200', label: '👑 Sinh Nhật VIP', delta: 200, reason: 'Quà tặng sinh nhật Hội viên VIP từ Bummi' },
     { id: 'order-50', label: '🍜 Đơn Món +50đ', delta: 50, reason: 'Tích lũy điểm thưởng đơn món tại quầy' },
     { id: 'order-100', label: '🍜 Đơn Món +100đ', delta: 100, reason: 'Tích lũy điểm thưởng đơn món giá trị cao' },
     { id: 'welcome-30', label: '🌟 Hội Viên Mới', delta: 30, reason: 'Thưởng kích hoạt tài khoản hội viên mới' },

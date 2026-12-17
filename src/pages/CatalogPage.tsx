@@ -5,7 +5,7 @@ import { Search, UtensilsCrossed, Home, PhoneCall, Flame } from 'lucide-react';
 import { CategoryId } from '../types';
 
 export const CatalogPage: React.FC = () => {
-  const { products, categories, selectedCategory, setSelectedCategory, setCurrentView, settings } = useStore();
+  const { products, categories, selectedCategory, setSelectedCategory, setCurrentView, settings, featureFlags } = useStore();
   const [searchQuery, setSearchQuery] = useState('');
   const [priceSort, setPriceSort] = useState<'default' | 'asc' | 'desc'>('default');
   const [priceRange, setPriceRange] = useState<'all' | 'under50' | '50to100' | 'over100'>('all');
@@ -87,19 +87,25 @@ export const CatalogPage: React.FC = () => {
               <span className="text-orange-900 font-bold">{currentCat.name}</span>
             </>
           ) : (
-            <span className="text-orange-900 font-bold">Toàn Bộ Món Ăn Quán VV</span>
+            <span className="text-orange-900 font-bold">Toàn Bộ Thực Đơn Bummi</span>
           )}
         </div>
 
         {/* 2. Tiêu đề và mô tả danh mục linh hoạt */}
         <div className="relative z-10 space-y-3 max-w-4xl mx-auto text-center flex flex-col items-center">
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight text-center leading-snug sm:leading-tight max-w-2xl mx-auto">
-            {currentCat && selectedCategory !== 'all' ? currentCat.name : 'Thực Đơn Món Ngon Giới Trẻ • Ship Nóng Hổi'}
+            {currentCat && selectedCategory !== 'all'
+              ? currentCat.name
+              : featureFlags.canUseCart
+              ? 'Thực Đơn Món Ngon Giới Trẻ • Ship Nóng Hổi'
+              : 'Thực Đơn Món Ngon Giới Trẻ • Bummi'}
           </h1>
           <p className="text-xs sm:text-base text-slate-600 leading-relaxed max-w-2xl text-center mx-auto">
             {currentCat && selectedCategory !== 'all'
               ? `${currentCat.description}. ${currentCat.tagline || ''}`
-              : 'Tuyển chọn mỳ cay 7 cấp độ, mỳ trộn phô mai béo ngậy, lẩu mini mang về sôi sục và đồ ăn vặt chiên giòn rụm. Chế biến nóng hổi ngay khi nhận đơn!'}
+              : featureFlags.canUseCart
+              ? 'Tuyển chọn mỳ cay 7 cấp độ, mỳ trộn phô mai béo ngậy, lẩu mini mang về sôi sục và đồ ăn vặt chiên giòn rụm. Chế biến nóng hổi ngay khi nhận đơn!'
+              : 'Tuyển chọn mỳ cay 7 cấp độ, mỳ trộn phô mai béo ngậy, lẩu mini Tomyum & Kim chi và đồ ăn vặt giòn ngon chuẩn vị Bummi.'}
           </p>
 
           <div className="pt-1 flex flex-wrap items-center justify-center gap-3">
@@ -245,20 +251,38 @@ export const CatalogPage: React.FC = () => {
       {/* Custom Snack Banner CTA */}
       <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-orange-600 via-amber-600 to-orange-700 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
         <div className="space-y-1 text-center sm:text-left">
-          <h3 className="text-lg sm:text-xl font-bold">Đặt Combo Tiệc / Nhóm Bạn Thân?</h3>
+          <h3 className="text-lg sm:text-xl font-bold">
+            {featureFlags.canUseCart ? 'Đặt Combo Tiệc / Nhóm Bạn Thân?' : 'Thực Đơn Combo & Tiệc Nhóm Bummi'}
+          </h3>
           <p className="text-xs text-orange-100 max-w-md leading-relaxed">
-            Bếp Quán Ăn Vặt VV nhận lên set món theo yêu cầu, giảm giá theo combo và ship nóng tận nơi cho các buổi liên hoan, sinh nhật hoặc xem bóng đá.
+            {featureFlags.canUseCart
+              ? 'Bếp Bummi nhận lên set món theo yêu cầu, giảm giá theo combo và ship nóng tận nơi cho các buổi liên hoan, sinh nhật hoặc xem bóng đá.'
+              : 'Khám phá thực đơn phong phú tại Bummi hoặc liên hệ quán để được tư vấn set món phù hợp cho các buổi liên hoan, sinh nhật cùng bạn bè.'}
           </p>
         </div>
-        <a
-          href={`https://zalo.me/${settings.hotline.replace(/[^0-9]/g, '')}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="shrink-0 px-6 py-3 rounded-2xl bg-white text-orange-900 font-extrabold text-xs shadow-lg hover:bg-orange-50 transition-all flex items-center gap-2"
-        >
-          <PhoneCall className="w-4 h-4 text-orange-600" />
-          <span>Tư Vấn Zalo 24/7 ({settings.hotline})</span>
-        </a>
+        {featureFlags.canUseCart ? (
+          <a
+            href={`https://zalo.me/${settings.hotline.replace(/[^0-9]/g, '')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0 px-6 py-3 rounded-2xl bg-white text-orange-900 font-extrabold text-xs shadow-lg hover:bg-orange-50 transition-all flex items-center gap-2"
+          >
+            <PhoneCall className="w-4 h-4 text-orange-600" />
+            <span>Tư Vấn Zalo 24/7 ({settings.hotline})</span>
+          </a>
+        ) : (
+          <button
+            type="button"
+            onClick={() => {
+              setCurrentView('contact');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="shrink-0 px-6 py-3 rounded-2xl bg-white text-orange-900 font-extrabold text-xs shadow-lg hover:bg-orange-50 transition-all flex items-center gap-2 cursor-pointer"
+          >
+            <PhoneCall className="w-4 h-4 text-orange-600" />
+            <span>Liên Hệ Bummi ({settings.hotline})</span>
+          </button>
+        )}
       </div>
     </div>
   );

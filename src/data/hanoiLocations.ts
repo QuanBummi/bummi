@@ -495,7 +495,7 @@ export function calculateStandardShippingFee(km: number, flowerPrice: number = 0
  * Kiểm tra khung giờ hoạt động của tiệm & tính phụ phí thời gian đặc biệt:
  * - Tiệm hoạt động: 07:30 - 11:30 và 13:00 - 22:00
  * - Khung giờ đặc biệt: 11:30 - 13:00 (nghỉ trưa) và 22:00 - 07:30 (đêm khuya/sáng sớm)
- * - Tự động tính dựa vào giờ giao dự kiến (Giờ đặt + 30-45 phút cắm hoa chuẩn bị + thời gian shipper di chuyển)
+ * - Tự động tính dựa vào giờ giao dự kiến (Giờ đặt + 15-25 phút bếp chế biến chuẩn bị + thời gian shipper di chuyển)
  */
 export function checkSpecialOperatingHours(
   deliveryTimeSlot: string, 
@@ -539,7 +539,7 @@ export function checkSpecialOperatingHours(
     };
   }
 
-  // Nếu là đơn giao gấp ngay bây giờ (kiểm tra giờ thực tế + 35 phút chuẩn bị cắm hoa):
+  // Nếu là đơn giao gấp ngay bây giờ (kiểm tra giờ thực tế + 20 phút chuẩn bị món ăn):
   const now = new Date();
   const isToday = !deliveryDateStr || deliveryDateStr === now.toISOString().split('T')[0];
   
@@ -547,7 +547,7 @@ export function checkSpecialOperatingHours(
     const currentHour = now.getHours();
     const currentMin = now.getMinutes();
     const totalMinutesNow = currentHour * 60 + currentMin;
-    const estDeliveryMinutes = totalMinutesNow + 40; // 35 phút gói hoa + 5-15 phút ship gần
+    const estDeliveryMinutes = totalMinutesNow + 30; // 15-20 phút nấu món + 10-15 phút ship gần
 
     const isMorningShift = estDeliveryMinutes >= s1Start && estDeliveryMinutes <= s1End;
     const isAfternoonShift = estDeliveryMinutes >= s2Start && estDeliveryMinutes <= s2End;
@@ -556,7 +556,7 @@ export function checkSpecialOperatingHours(
       return {
         isSpecialHour: true,
         surcharge: customSurcharge,
-        reason: `Ước tính giao hoa ngoài giờ hoạt động tiêu chuẩn (${customShifts?.shift1Start || '07:30'}-${customShifts?.shift1End || '11:30'} & ${customShifts?.shift2Start || '13:00'}-${customShifts?.shift2End || '22:00'})`
+        reason: `Ước tính giao món ngoài giờ hoạt động tiêu chuẩn (${customShifts?.shift1Start || '07:30'}-${customShifts?.shift1End || '11:30'} & ${customShifts?.shift2Start || '13:00'}-${customShifts?.shift2End || '22:00'})`
       };
     }
   }

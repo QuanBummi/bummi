@@ -316,7 +316,7 @@ export const StorageManagerModal: React.FC<StorageManagerModalProps> = ({ isOpen
                   </p>
                 ) : (
                   <p className="text-[10px] text-slate-400 mt-1">
-                    Nếu để trống, hệ thống sẽ tự động tạo thư mục mang tên <strong>"V&V Florielle - Kho Biên Lai Cọc"</strong> trong Google Drive của bạn.
+                    Nếu để trống, hệ thống sẽ tự động tạo thư mục mang tên <strong>"Bummi - Kho Biên Lai Cọc"</strong> trong Google Drive của bạn.
                   </p>
                 )}
               </div>
@@ -337,7 +337,7 @@ export const StorageManagerModal: React.FC<StorageManagerModalProps> = ({ isOpen
                   </div>
 
                   <div className="text-[11px] text-purple-950 space-y-1 font-medium leading-relaxed">
-                    <p>1. Truy cập <a href="https://script.google.com" target="_blank" rel="noreferrer" className="underline font-bold text-purple-700">script.google.com</a> (Gmail của tiệm hoa) $\rightarrow$ Tạo <strong>Dự án mới</strong>.</p>
+                    <p>1. Truy cập <a href="https://script.google.com" target="_blank" rel="noreferrer" className="underline font-bold text-purple-700">script.google.com</a> (Gmail của quán) $\rightarrow$ Tạo <strong>Dự án mới</strong>.</p>
                     <p>2. Xóa nội dung mặc định, bấm <strong>Sao chép mã</strong> ở trên và dán vào.</p>
                     <p>3. Bấm <strong>Triển khai (Deploy)</strong> $\rightarrow$ <strong>Tùy chọn triển khai mới (New deployment)</strong> $\rightarrow$ Chọn loại <strong>Ứng dụng web (Web app)</strong>.</p>
                     <p>4. Chọn <em>"Ai có quyền truy cập: Bất kỳ ai (Anyone)"</em> $\rightarrow$ Bấm <strong>Triển khai</strong> $\rightarrow$ Sao chép link dán vào ô URL bên trên.</p>

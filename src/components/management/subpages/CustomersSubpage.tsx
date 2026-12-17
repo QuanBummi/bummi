@@ -119,7 +119,7 @@ export const CustomersSubpage: React.FC<CustomersSubpageProps> = ({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `Danh_Sach_Hoi_Vien_VVFlorielle_${new Date().toISOString().split('T')[0]}.csv`;
+    link.download = `Danh_Sach_Hoi_Vien_QuanAnVatVV_${new Date().toISOString().split('T')[0]}.csv`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -168,13 +168,13 @@ export const CustomersSubpage: React.FC<CustomersSubpageProps> = ({
               type="button"
               onClick={handleExportCustomersCsv}
               disabled={filteredCustomers.length === 0}
-              className={`btn-secondary text-xs py-1.5 sm:py-2 px-3 rounded-xl flex items-center gap-1.5 cursor-pointer text-emerald-800 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition-colors shadow-2xs font-bold ${
+              className={`btn-secondary text-xs py-1.5 sm:py-2 px-3 rounded-xl flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 text-emerald-800 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition-colors shadow-2xs font-bold ${
                 filteredCustomers.length === 0 ? 'opacity-50 cursor-not-allowed' : ''
               }`}
               title="Xuất danh sách hội viên ra file CSV"
             >
-              <Download className="w-3.5 h-3.5 text-emerald-600" />
-              <span className="hidden sm:inline">Xuất CSV ({filteredCustomers.length})</span>
+              <Download className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+              <span className="hidden sm:inline whitespace-nowrap">Xuất CSV ({filteredCustomers.length})</span>
               <span className="sm:hidden">CSV</span>
             </button>
 
@@ -446,7 +446,7 @@ export const CustomersSubpage: React.FC<CustomersSubpageProps> = ({
                   <div className="bg-slate-50/80 p-2.5 rounded-xl border border-slate-100 text-[11px] text-slate-600 space-y-0.5">
                     {cust.favoriteFlowers && (
                       <div>
-                        <strong className="text-slate-700">Hoa yêu thích:</strong>{' '}
+                        <strong className="text-slate-700">Món yêu thích:</strong>{' '}
                         {Array.isArray(cust.favoriteFlowers)
                           ? cust.favoriteFlowers.join(', ')
                           : cust.favoriteFlowers}

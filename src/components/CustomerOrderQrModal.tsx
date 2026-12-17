@@ -251,7 +251,7 @@ export const CustomerOrderQrModal: React.FC<CustomerOrderQrModalProps> = ({
   // Generate SVG QR code pattern based on Order ID
   const orderId = selectedOrder?.id || '849201';
   const qrDataUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(
-    `VVAV-ORDER-${orderId}`
+    `BUMMI-ORDER-${orderId}`
   )}&color=064e3b&bgcolor=ffffff&qzone=2`;
 
   return (
@@ -391,7 +391,7 @@ export const CustomerOrderQrModal: React.FC<CustomerOrderQrModalProps> = ({
                     <span>Bảo Mật Giao Nhận Món Ăn 2 Chiều:</span>
                   </div>
                   <p className="text-[11.5px] leading-relaxed text-slate-600">
-                    Khi shipper Quán Ăn Vặt VV giao món đến nơi, quý khách chỉ cần đưa mã QR này để shipper quét xác nhận. Hệ thống sẽ tự động xác nhận đơn thành công và cộng điểm thưởng tích lũy ngay lập tức!
+                    Khi shipper Bummi giao món đến nơi, quý khách chỉ cần đưa mã QR này để shipper quét xác nhận. Hệ thống sẽ tự động xác nhận đơn thành công và cộng điểm thưởng tích lũy ngay lập tức!
                   </p>
                 </div>
 

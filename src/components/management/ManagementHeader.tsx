@@ -1,3 +1,4 @@
+import { withAppBase } from '../../utils/basePath';
 import React, { useState, useEffect } from 'react';
 import { useStore } from '../../context/StoreContext';
 import {
@@ -56,7 +57,7 @@ const SYSTEM_SHORTCUTS: AdminShortcut[] = [
   },
   {
     id: 'pricing',
-    label: 'Quản Lý Bảng Giá Hoa & Điều Chỉnh Chiết Khấu',
+    label: 'Quản Lý Bảng Giá Món Ăn & Điều Chỉnh Chiết Khấu',
     tab: 'pricing',
     icon: Coins,
     keywords: ['giá', 'bảng giá', 'chiết khấu', 'tăng giá', 'gia', 'bang gia', 'chiet khau']
@@ -77,10 +78,10 @@ const SYSTEM_SHORTCUTS: AdminShortcut[] = [
   },
   {
     id: 'orders',
-    label: 'Quản Lý Đơn Hàng & Tiến Độ Cắm Hoa',
+    label: 'Quản Lý Đơn Hàng & Tiến Độ Bếp Chế Biến',
     tab: 'orders',
     icon: PackageCheck,
-    keywords: ['đơn hàng', 'đơn cọc', 'florist', 'shipper', 'don hang', 'don coc', 'cọc']
+    keywords: ['đơn hàng', 'đơn cọc', 'bếp', 'đầu bếp', 'shipper', 'don hang', 'don coc', 'cọc']
   },
   {
     id: 'settings',
@@ -134,6 +135,19 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
     return () => clearTimeout(timer);
   }, [isSearchOpen, searchQuery]);
 
+  // Đóng nhanh các popover/palette khi bấm ESC
+  useEffect(() => {
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsAccountPopoverOpen(false);
+        setIsNotificationOpen(false);
+        setIsSearchOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleEsc);
+    return () => window.removeEventListener('keydown', handleEsc);
+  }, []);
+
   const handleLogoClick = () => {
     // Quay về trang đầu của trang quản trị / quản lý (dashboard overview)
     if (onNavigateTab) {
@@ -142,7 +156,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
     if (setActiveAdminTab) {
       setActiveAdminTab('dashboard');
     }
-    window.location.hash = isOwner ? '#owner' : '#admin';
+    window.history.replaceState(null, '', withAppBase(isOwner ? '/owner' : '/admin'));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -236,7 +250,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
                 className={`w-8 h-8 rounded-full flex items-center justify-center transition-all shrink-0 cursor-pointer ${
                   isSearchOpen ? 'bg-emerald-600 text-white shadow-sm' : 'hover:bg-white/70 text-slate-700'
                 }`}
-                title="Tìm kiếm nhanh đơn hàng, khách hàng, mẫu hoa, cài đặt PIN/STK"
+                title="Tìm kiếm nhanh đơn hàng, khách hàng, món ăn, cài đặt PIN/STK"
               >
                 <Search className="w-4 h-4" />
               </button>
@@ -360,7 +374,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
                           </span>
                         </div>
                         <p className="text-[10px] text-amber-800/90 mt-0.5 line-clamp-1">
-                          Cần xác nhận thanh toán cọc 50% để florist cắm hoa.
+                          Cần xác nhận thanh toán cọc 50% để bếp chế biến món.
                         </p>
                       </div>
                     </div>
@@ -373,7 +387,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
                       </div>
                       <p className="text-xs font-medium text-slate-600">Chưa có thông báo nào mới</p>
                       <p className="text-[10px] text-slate-400 leading-snug px-3">
-                        Khi có đơn hoa, đối soát cọc VietQR, hoặc cộng điểm thưởng, hệ thống sẽ gửi chuông báo tại đây.
+                        Khi có đơn món, đối soát cọc VietQR, hoặc cộng điểm thưởng, hệ thống sẽ gửi chuông báo tại đây.
                       </p>
                     </div>
                   ) : (
@@ -425,7 +439,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
                   <input
                     type="text"
                     autoFocus
-                    placeholder="Tìm theo SĐT, tên khách, mã đơn, mẫu hoa, 'PIN', 'STK'..."
+                    placeholder="Tìm theo SĐT, tên khách, mã đơn, món ăn, 'PIN', 'STK'..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="w-full pr-16 pl-9 text-xs py-2 rounded-xl bg-slate-50/90 border border-emerald-300/80 shadow-inner focus:outline-none focus:ring-2 focus:ring-emerald-500/30 text-slate-900 placeholder:text-slate-400"
@@ -501,7 +515,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
                         <Sparkles className="w-4 h-4 text-purple-700 shrink-0" />
                         <div className="min-w-0">
                           <p className="text-xs font-bold text-purple-950 truncate">Báo cáo doanh thu</p>
-                          <p className="text-[10px] text-purple-700">Xem doanh số tiệm hoa</p>
+                          <p className="text-[10px] text-purple-700">Xem doanh số quán</p>
                         </div>
                       </button>
                     </div>
@@ -579,11 +593,11 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
                       </div>
                     )}
 
-                    {/* 3. Hàng gợi ý Mẫu Hoa */}
+                    {/* 3. Hàng gợi ý Món Ăn */}
                     {matchingProducts.length > 0 && (
                       <div>
                         <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1 px-1">
-                          Mẫu Hoa &amp; Sửa Giá ({matchingProducts.length})
+                          Món Ăn &amp; Sửa Giá ({matchingProducts.length})
                         </p>
                         <div className="space-y-1">
                           {matchingProducts.map((p) => (
@@ -627,7 +641,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
                             Không tìm thấy kết quả nào cho "{searchQuery}"
                           </p>
                           <p className="text-[10px] text-slate-400">
-                            Thử tìm bằng SĐT khách, tên hoa, hoặc từ khóa "PIN", "STK", "giảm giá"
+                            Thử tìm bằng SĐT khách, tên món, hoặc từ khóa "PIN", "STK", "giảm giá"
                           </p>
                         </div>
                       )}
@@ -644,11 +658,11 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
             type="button"
             onClick={handleLogoClick}
             className="flex items-center justify-center cursor-pointer select-none group transition-transform hover:scale-105 active:scale-95 p-1"
-            title="V&V Florielle - Bấm để quay về trang đầu Quản trị"
+            title="Bummi - Bấm để quay về trang đầu Quản trị"
           >
             <img
-              src={settings?.logoHorizontalUrl || '/logo-vvflorielle-horizontal.webp'}
-              alt={settings?.name || "V&V Florielle"}
+              src={settings?.logoHorizontalUrl || '/bummi-logo.svg'}
+              alt={settings?.name || "Bummi"}
               className="h-10 min-[375px]:h-11 sm:h-14 md:h-16 w-auto max-w-[170px] sm:max-w-[240px] md:max-w-[280px] object-contain filter drop-shadow-[0_2px_10px_rgba(0,0,0,0.12)] transition-transform duration-300"
             />
           </button>
@@ -667,10 +681,10 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
                   setIsNotificationOpen(false);
                   setIsSearchOpen(false);
                 }}
-                className={`w-8 h-8 rounded-full flex items-center justify-center transition-all shrink-0 cursor-pointer ${
-                  isAccountPopoverOpen ? 'bg-white/70 shadow-xs' : 'hover:bg-white/70'
-                }`}
-                title="Thông tin quản trị viên & bảo mật"
+                className={`w-8 h-8 rounded-full flex items-center justify-center transition-all shrink-0 cursor-pointer ring-1 ${
+                  isOwner ? 'ring-emerald-400/70 bg-emerald-50/70' : 'ring-purple-400/70 bg-purple-50/70'
+                } ${isAccountPopoverOpen ? 'shadow-sm scale-105' : 'hover:bg-white/80'}`}
+                title={isOwner ? 'Chủ Tiệm - Bảo mật & Tài khoản' : 'Super Admin - Bảo mật & Tài khoản'}
               >
                 <img src="/icons/icon-shield-3d.png" alt="Bảo mật" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />
               </button>
@@ -748,7 +762,7 @@ export const ManagementHeader: React.FC<ManagementHeaderProps> = ({ role, onNavi
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-slate-400">Quyền hạn:</span>
-                    <span className="font-medium text-slate-700 text-[10.5px]">Toàn quyền tiệm hoa</span>
+                    <span className="font-medium text-slate-700 text-[10.5px]">Toàn quyền quán ăn</span>
                   </div>
                 </div>
 

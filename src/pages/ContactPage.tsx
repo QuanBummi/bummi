@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 
 export const ContactPage: React.FC = () => {
-  const { settings, showToast, setCurrentView } = useStore();
+  const { settings, showToast, setCurrentView, featureFlags } = useStore();
 
   const [senderName, setSenderName] = useState('');
   const [senderPhone, setSenderPhone] = useState('');
@@ -33,7 +33,12 @@ export const ContactPage: React.FC = () => {
       return;
     }
     setIsSubmitted(true);
-    showToast('Cảm ơn bạn! Quán Ăn Vặt VV sẽ liên hệ tư vấn & lên đơn trong 5 phút.', 'success');
+    showToast(
+      featureFlags.canUseCart
+        ? 'Cảm ơn bạn! Bummi sẽ liên hệ tư vấn & lên đơn trong 5 phút.'
+        : 'Cảm ơn bạn! Bummi sẽ liên hệ tư vấn cho bạn trong 5 phút.',
+      'success'
+    );
   };
 
   return (
@@ -52,29 +57,33 @@ export const ContactPage: React.FC = () => {
             <span>Trang chủ</span>
           </button>
           <span className="text-slate-300">/</span>
-          <span className="text-orange-900 font-bold">Liên Hệ &amp; Đặt Bàn / Đặt Món</span>
+          <span className="text-orange-900 font-bold">
+            {featureFlags.canUseCart ? 'Liên Hệ & Đặt Món' : 'Liên Hệ Bummi'}
+          </span>
         </div>
 
         {/* Tiêu đề to căn giữa */}
         <div className="relative z-10 max-w-3xl mx-auto space-y-2.5 text-center flex flex-col items-center">
           <span className="inline-flex items-center justify-center gap-1.5 px-3 py-0.5 rounded-full bg-orange-100 text-orange-800 text-[10.5px] font-black tracking-wider uppercase mx-auto border border-orange-200">
             <Flame className="w-3 h-3 text-orange-600" />
-            {settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội'}
+            {featureFlags.canUseCart ? (settings.address || 'Quận Cầu Giấy, TP. Hà Nội') : 'Quận Cầu Giấy, TP. Hà Nội'}
           </span>
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight text-center">
-            Liên Hệ Quán Ăn Vặt VV
+            Liên Hệ Bummi
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl text-center mx-auto">
-            Chúng mình luôn sẵn sàng lắng nghe và chuẩn bị những phần ăn nóng hổi, thơm ngon nhất cho bạn. Ghé trực tiếp quán hoặc gửi yêu cầu để quán hỗ trợ lên đơn ngay nhé!
+            {featureFlags.canUseCart
+              ? 'Bummi luôn sẵn sàng lắng nghe và chuẩn bị từng phần ăn nóng hổi, thơm ngon cho bạn. Liên hệ Hotline/Zalo hoặc gửi yêu cầu bên dưới nhé!'
+              : 'Bummi luôn sẵn sàng lắng nghe và tư vấn thực đơn món ngon phù hợp nhất cho bạn. Liên hệ qua Hotline/Zalo hoặc gửi lời nhắn bên dưới nhé!'}
           </p>
         </div>
       </div>
 
       {/* 2. THREE MAIN BLOCKS IN 2 ROWS */}
       <div className="space-y-4 sm:space-y-5">
-        {/* HÀNG 1: THÔNG TIN QUÁN & BẢN ĐỒ CHỈ ĐƯỜNG */}
+        {/* HÀNG 1: THÔNG TIN BẾP & BẢN ĐỒ */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
-          {/* KHỐI 1: THÔNG TIN QUÁN */}
+          {/* KHỐI 1: THÔNG TIN BUMMI */}
           <div className="glass-panel p-5 sm:p-6 rounded-[28px] border border-orange-200/70 shadow-sm flex flex-col justify-between space-y-4">
             <div>
               <div className="flex items-center gap-2 mb-3 pb-2.5 border-b border-slate-100">
@@ -82,8 +91,12 @@ export const ContactPage: React.FC = () => {
                   <MapPin className="w-4.5 h-4.5" />
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-sm sm:text-base text-slate-900">Thông Tin Quán Ăn</h3>
-                  <p className="text-[10.5px] text-slate-400">Trụ sở Quán Ăn Vặt VV Cầu Giấy</p>
+                  <h3 className="font-extrabold text-sm sm:text-base text-slate-900">
+                    Thông Tin Bummi
+                  </h3>
+                  <p className="text-[10.5px] text-slate-400">
+                    Lẩu, Mỳ Cay &amp; Ăn Vặt Hà Nội
+                  </p>
                 </div>
               </div>
 
@@ -91,15 +104,21 @@ export const ContactPage: React.FC = () => {
                 <div className="flex items-start gap-2.5">
                   <MapPin className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-slate-800 block">Địa chỉ cơ sở:</strong>
-                    <span className="text-slate-600 leading-relaxed font-medium">{settings.address || '105 Doãn Kế Thiện, Mai Dịch, Cầu Giấy, Hà Nội'}</span>
+                    <strong className="text-slate-800 block">
+                      {featureFlags.canUseCart ? 'Khu vực giao món:' : 'Khu vực:'}
+                    </strong>
+                    <span className="text-slate-600 leading-relaxed font-medium">
+                      {featureFlags.canUseCart ? (settings.address || 'Quận Cầu Giấy, TP. Hà Nội') : 'Quận Cầu Giấy, TP. Hà Nội'}
+                    </span>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-2.5">
                   <PhoneCall className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-slate-800 block">Hotline &amp; Zalo đặt món / giữ bàn:</strong>
+                    <strong className="text-slate-800 block">
+                      {featureFlags.canUseCart ? 'Hotline & Zalo đặt món:' : 'Hotline & Zalo tư vấn:'}
+                    </strong>
                     <a href={`tel:${settings.hotline}`} className="text-orange-600 font-bold hover:underline">
                       {settings.hotline}
                     </a>
@@ -109,8 +128,12 @@ export const ContactPage: React.FC = () => {
                 <div className="flex items-start gap-2.5">
                   <Clock className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-slate-800 block">Giờ mở cửa phục vụ:</strong>
-                    <span className="text-slate-600">{settings.openingHours || '09:30 - 23:30'} (Cả tuần, ship đêm muộn)</span>
+                    <strong className="text-slate-800 block">Giờ hỗ trợ:</strong>
+                    <span className="text-slate-600">
+                      {featureFlags.canUseCart
+                        ? `${settings.openingHours || '09:00 - 23:00'} (Cả tuần, ship đêm muộn)`
+                        : `${settings.openingHours || '09:00 - 23:00'} (Cả tuần)`}
+                    </span>
                   </div>
                 </div>
 
@@ -127,7 +150,11 @@ export const ContactPage: React.FC = () => {
             <div className="space-y-2.5 pt-2 border-t border-slate-100">
               <div className="p-3 rounded-2xl bg-orange-50/80 border border-orange-200/60 text-[11px] text-orange-900 flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-orange-600 shrink-0" />
-                <span>Giao nóng hỏa tốc 20 - 35 phút. Hộp giữ nhiệt chuyên dụng, tặng kèm kim chi &amp; sốt bơ tỏi.</span>
+                <span>
+                  {featureFlags.canUseCart
+                    ? 'Giao nóng hỏa tốc 20 - 35 phút. Hộp giữ nhiệt chuyên dụng, tặng kèm kim chi & sốt bơ tỏi.'
+                    : 'Thực đơn Lẩu Mini, Mỳ Cay 7 Cấp Độ & Mỳ Trộn Phô Mai chuẩn vị giới trẻ.'}
+                </span>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
@@ -151,7 +178,7 @@ export const ContactPage: React.FC = () => {
             </div>
           </div>
 
-          {/* KHỐI 2: BẢN ĐỒ CHỈ ĐƯỜNG CẦU GIẤY */}
+          {/* KHỐI 2: BẢN ĐỒ KHU VỰC */}
           <div className="glass-panel p-5 sm:p-6 rounded-[28px] border border-orange-200/70 shadow-sm flex flex-col justify-between space-y-3">
             <div>
               <div className="flex items-center justify-between mb-3 pb-2.5 border-b border-slate-100">
@@ -160,13 +187,17 @@ export const ContactPage: React.FC = () => {
                     <Navigation className="w-4.5 h-4.5" />
                   </div>
                   <div>
-                    <h3 className="font-extrabold text-sm sm:text-base text-slate-900">Bản Đồ Chỉ Đường</h3>
-                    <p className="text-[10.5px] text-slate-400">{settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội'}</p>
+                    <h3 className="font-extrabold text-sm sm:text-base text-slate-900">
+                      {featureFlags.canUseCart ? 'Bản Đồ Chỉ Đường' : 'Khu Vực Hà Nội'}
+                    </h3>
+                    <p className="text-[10.5px] text-slate-400">
+                      {featureFlags.canUseCart ? (settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội') : 'Quận Cầu Giấy, TP. Hà Nội'}
+                    </p>
                   </div>
                 </div>
 
                 <a
-                  href="https://maps.google.com/?q=105+Doan+Ke+Thien+Cau+Giay+Ha+Noi"
+                  href={featureFlags.canUseCart ? 'https://maps.google.com/?q=105+Doan+Ke+Thien+Cau+Giay+Ha+Noi' : 'https://maps.google.com/?q=Cau+Giay,+Ha+Noi'}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-[11px] font-bold flex items-center gap-1 transition-all"
@@ -180,7 +211,7 @@ export const ContactPage: React.FC = () => {
               {/* Map Embed */}
               <div className="w-full h-56 sm:h-64 lg:h-[260px] rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 relative shadow-inner">
                 <iframe
-                  title="Bản đồ chỉ đường 105 Doãn Kế Thiện"
+                  title={featureFlags.canUseCart ? 'Bản đồ chỉ đường 105 Doãn Kế Thiện' : 'Bản đồ khu vực Quận Cầu Giấy, Hà Nội'}
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3723.8978580045437!2d105.7744319758784!3d21.03677278750247!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x313454b56839b369%3A0xe54ef99723ec0eb!2zMTA1IMSQb8OjbbiBL4bq_IFRoaeG7h24sIE1haSBE4buLY2gsIEPhuqd1IEdp4bqleSwgSMOgIE7hu5lp!5e0!3m2!1svi!2s!4v1700000000000!5m2!1svi!2s"
                   className="w-full h-full border-0"
                   loading="lazy"
@@ -191,21 +222,27 @@ export const ContactPage: React.FC = () => {
 
             <div className="pt-1">
               <p className="text-[11px] text-slate-500 text-center font-medium">
-                📍 Gần các trường ĐH Quốc Gia, Ngoại Ngữ, Sư Phạm — Có chỗ để xe máy thoải mái
+                📍 Khu vực Quận Cầu Giấy &amp; lân cận tại Hà Nội
               </p>
             </div>
           </div>
         </div>
 
-        {/* HÀNG 2: GỬI LỜI NHẮN & ĐẶT MÓN THEO COMBO */}
+        {/* HÀNG 2: GỬI LỜI NHẮN TƯ VẤN */}
         <div className="glass-panel p-5 sm:p-7 rounded-[28px] border border-orange-200/70 shadow-sm">
           <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-slate-100">
             <div className="w-8 h-8 rounded-xl bg-orange-100 text-orange-800 flex items-center justify-center shrink-0">
               <Send className="w-4.5 h-4.5" />
             </div>
             <div>
-              <h3 className="font-extrabold text-sm sm:text-base text-slate-900">Gửi Lời Nhắn &amp; Đặt Tiệc / Đặt Món Theo Yêu Cầu</h3>
-              <p className="text-[10.5px] text-slate-400">Bếp sẽ liên hệ xác nhận đơn và điều chỉnh gia vị theo mong muốn trong 5 phút</p>
+              <h3 className="font-extrabold text-sm sm:text-base text-slate-900">
+                {featureFlags.canUseCart ? 'Gửi Lời Nhắn & Đặt Món Theo Yêu Cầu' : 'Gửi Lời Nhắn Tư Vấn Thực Đơn'}
+              </h3>
+              <p className="text-[10.5px] text-slate-400">
+                {featureFlags.canUseCart
+                  ? 'Bếp sẽ liên hệ xác nhận đơn và điều chỉnh gia vị theo mong muốn trong 5 phút'
+                  : 'Bummi sẽ liên hệ tư vấn thực đơn và hỗ trợ bạn trong 5 phút'}
+              </p>
             </div>
           </div>
 
@@ -216,7 +253,7 @@ export const ContactPage: React.FC = () => {
               </div>
               <h4 className="font-bold text-sm text-slate-900">Đã Gửi Yêu Cầu Thành Công!</h4>
               <p className="text-xs text-slate-600 px-4">
-                Cảm ơn bạn <strong className="font-semibold">{senderName}</strong>. Quán sẽ gọi điện tư vấn và chuẩn bị món qua số <strong className="font-semibold">{senderPhone}</strong> ngay.
+                Cảm ơn bạn <strong className="font-semibold">{senderName}</strong>. Quán sẽ gọi điện tư vấn qua số <strong className="font-semibold">{senderPhone}</strong> ngay.
               </p>
               <button
                 type="button"
@@ -265,7 +302,9 @@ export const ContactPage: React.FC = () => {
                   {/* Hàng 2: Dịp đặt món & Số lượng người */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-700 mb-1">Dịp / Nhu cầu đặt món</label>
+                      <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                        {featureFlags.canUseCart ? 'Dịp / Nhu cầu đặt món' : 'Dịp / Nhu cầu quan tâm'}
+                      </label>
                       <select
                         value={senderOccasion}
                         onChange={(e) => setSenderOccasion(e.target.value)}
@@ -300,7 +339,11 @@ export const ContactPage: React.FC = () => {
                       rows={3}
                       value={senderMessage}
                       onChange={(e) => setSenderMessage(e.target.value)}
-                      placeholder="VD: Cần 2 mỳ cay cấp 2 nhiều kim chi, 1 set lẩu mini tomyum ship lúc 18h30..."
+                      placeholder={
+                        featureFlags.canUseCart
+                          ? 'VD: Cần 2 mỳ cay cấp 2 nhiều kim chi, 1 set lẩu mini tomyum ship lúc 18h30...'
+                          : 'VD: Mình muốn hỏi thêm về thực đơn mỳ cay 7 cấp độ và các set lẩu mini của Bummi...'
+                      }
                       className="w-full px-3 py-2.5 rounded-xl text-xs bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-orange-500/30 text-slate-800 transition-all resize-none"
                     />
                   </div>
@@ -309,15 +352,19 @@ export const ContactPage: React.FC = () => {
                 {/* Phần 2: Thẻ thương hiệu */}
                 <div className="lg:col-span-4 flex flex-col justify-between items-center text-center pt-2 lg:pt-0">
                   <div className="flex-1 flex flex-col items-center justify-center space-y-2 py-2">
-                    <div className="w-16 h-16 rounded-3xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-lg text-white font-black text-2xl">
-                      VV
-                    </div>
+                    <img
+                      src="/bummi-logo.svg"
+                      alt="Bummi"
+                      className="h-14 w-auto object-contain"
+                    />
                     <div className="space-y-1">
                       <p className="text-xs font-bold text-slate-800">
-                        {settings.name || 'Quán Ăn Vặt VV'}
+                        {settings.name || 'Bummi'}
                       </p>
                       <p className="text-[11px] text-slate-400 max-w-[220px] leading-relaxed mx-auto">
-                        {settings.address || '105 Doãn Kế Thiện, Cầu Giấy'} • Nấu nóng 100% khi có đơn • Ship hỏa tốc
+                        {featureFlags.canUseCart
+                          ? `${settings.address || 'Quận Cầu Giấy, TP. Hà Nội'} • Nấu nóng 100% khi có đơn • Ship hỏa tốc`
+                          : 'Quận Cầu Giấy, TP. Hà Nội • Lẩu, Mỳ Cay, Ăn Vặt Bummi'}
                       </p>
                     </div>
                   </div>

@@ -55,7 +55,7 @@ export const ManagementDock: React.FC<ManagementDockProps> = ({ role }) => {
             <div>
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <span className="font-sans font-black text-xs sm:text-base tracking-wide text-slate-900">
-                  Quán Ăn Vặt VV
+                  Bummi
                 </span>
                 <span className="text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full bg-orange-50 text-orange-800 border border-orange-200/80">
                   {isOwner ? 'Bếp Quán' : 'Admin'}
@@ -73,7 +73,7 @@ export const ManagementDock: React.FC<ManagementDockProps> = ({ role }) => {
           <div className="hidden lg:flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50/80 border border-emerald-200/70 text-xs text-emerald-900">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span className="font-medium text-[11px]">
-              {isOwner ? 'Vận Hành Tiệm Hoa • 105 Doãn Kế Thiện' : 'Hệ Thống & Liveview CMS Song Song'}
+              {isOwner ? 'Vận Hành Quán Ăn • 105 Doãn Kế Thiện' : 'Hệ Thống & Liveview CMS Song Song'}
             </span>
           </div>
         </div>
@@ -107,7 +107,7 @@ export const ManagementDock: React.FC<ManagementDockProps> = ({ role }) => {
           <button
             onClick={handleReturnToStore}
             className="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-slate-100/90 hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 border border-slate-200 hover:border-emerald-200 text-xs font-bold shadow-2xs transition-all hover:scale-[1.02] cursor-pointer"
-            title="Chuyển sang giao diện xem và mua hoa của khách hàng"
+            title="Chuyển sang giao diện xem và đặt món của khách hàng"
           >
             <Eye className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
             <span className="hidden sm:inline">Xem Cửa Hàng</span>

@@ -37,12 +37,18 @@ export const AdminWeatherAssistant: React.FC = () => {
     updateShiftSurcharges
   } = useStore();
 
-  // Initial draggable position (Exact matching public storefront mascot: left edge, vertically centered)
+  const getMascotSize = (w: number) => (w >= 640 ? 80 : 64);
+
+  // Initial draggable position (Mid-left safe zone on < 1024px, left-center on Desktop)
   const getDefaultPos = () => {
     if (typeof window !== 'undefined') {
+      const h = window.innerHeight;
+      const isCompact = window.innerWidth < 1024;
       return {
         x: 12,
-        y: Math.max(80, Math.round((window.innerHeight - 80) / 2)),
+        y: isCompact
+          ? Math.max(115, Math.min(Math.round(h * 0.48), h - 235))
+          : Math.max(80, Math.round((h - 80) / 2)),
       };
     }
     return { x: 12, y: 340 };
@@ -77,7 +83,26 @@ export const AdminWeatherAssistant: React.FC = () => {
   // Dragging refs
   const isDraggingRef = useRef(false);
   const hasMovedRef = useRef(false);
+  const hasUserMovedRef = useRef(false);
   const dragStartRef = useRef({ mouseX: 0, mouseY: 0, initialX: 0, initialY: 0 });
+
+  useEffect(() => {
+    const handleResize = () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const size = getMascotSize(w);
+      if (!hasUserMovedRef.current) {
+        setPos(getDefaultPos());
+      } else {
+        setPos((prev) => ({
+          x: Math.max(8, Math.min(prev.x, Math.max(8, w - size - 10))),
+          y: Math.max(70, Math.min(prev.y, Math.max(70, h - size - 90))),
+        }));
+      }
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   // Mobile idle auto-fade logic: Fades to subtle opacity when untouched for 4.5 seconds on mobile
   const resetIdleTimer = () => {
@@ -136,10 +161,12 @@ export const AdminWeatherAssistant: React.FC = () => {
 
       if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
         hasMovedRef.current = true;
+        hasUserMovedRef.current = true;
       }
 
-      const newX = Math.max(8, Math.min(window.innerWidth - 75, dragStartRef.current.initialX + dx));
-      const newY = Math.max(70, Math.min(window.innerHeight - 80, dragStartRef.current.initialY + dy));
+      const size = getMascotSize(window.innerWidth);
+      const newX = Math.max(8, Math.min(window.innerWidth - size - 10, dragStartRef.current.initialX + dx));
+      const newY = Math.max(70, Math.min(window.innerHeight - size - 90, dragStartRef.current.initialY + dy));
       setPos({ x: newX, y: newY });
     };
 
@@ -190,7 +217,7 @@ export const AdminWeatherAssistant: React.FC = () => {
       icon: Sun,
       color: 'text-amber-500 bg-amber-50 border-amber-200',
       currentSurcharge: 0,
-      description: 'Thời tiết chuẩn, giao hoa nhanh chóng và an toàn.'
+      description: 'Thời tiết chuẩn, giao hàng nhanh chóng và an toàn.'
     },
     {
       condition: 'rain',
@@ -206,7 +233,7 @@ export const AdminWeatherAssistant: React.FC = () => {
       icon: Snowflake,
       color: 'text-cyan-600 bg-cyan-50 border-cyan-200',
       currentSurcharge: weatherSurcharges?.cold ?? 5000,
-      description: 'Bọc túi chống sốc nhiệt bảo vệ cánh hoa nguyên bản.'
+      description: 'Bọc túi chống sốc nhiệt giữ độ nóng giòn nguyên bản.'
     },
     {
       condition: 'storm',
@@ -214,7 +241,7 @@ export const AdminWeatherAssistant: React.FC = () => {
       icon: CloudLightning,
       color: 'text-purple-600 bg-purple-50 border-purple-200',
       currentSurcharge: weatherSurcharges?.storm ?? 5000,
-      description: 'Bọc túi bảo vệ hoa 2 lớp cao cấp và giao bằng xe ô tô chuyên dụng.'
+      description: 'Bọc hộp giữ nhiệt 2 lớp cao cấp và giao siêu tốc.'
     }
   ];
 
@@ -262,7 +289,7 @@ export const AdminWeatherAssistant: React.FC = () => {
         }`}
         onPointerDown={handlePointerDown}
         onClick={handleClick}
-        title="Trợ lý thời tiết & vận hành tiệm hoa (Bấm để cập nhật)"
+        title="Trợ lý thời tiết & vận hành quán (Bấm để cập nhật)"
       >
         {/* Transparent Buoyant Floating Mascot (1:1 identical to public storefront Flori, no white circle container) */}
         <div className="relative w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center select-none animate-mascot-float">
@@ -348,10 +375,10 @@ export const AdminWeatherAssistant: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="font-extrabold text-sm sm:text-base text-slate-900 flex items-center gap-1.5">
-                    <span>Trợ Lý Vận Hành &amp; Thời Tiết Tiệm Hoa Flori</span>
+                    <span>Trợ Lý Vận Hành &amp; Thời Tiết Bummi</span>
                   </h3>
                   <p className="text-[11px] sm:text-xs text-slate-500 line-clamp-1">
-                    Cấu hình giờ mở cửa tiệm, phụ phí thời tiết &amp; phụ phí ngoài giờ giao hoa
+                    Cấu hình giờ mở cửa quán, phụ phí thời tiết &amp; phụ phí ngoài giờ giao hàng
                   </p>
                 </div>
               </div>
@@ -376,7 +403,7 @@ export const AdminWeatherAssistant: React.FC = () => {
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-emerald-950 flex items-center gap-1.5">
                         <Clock className="w-4 h-4 text-emerald-700" />
-                        <span>Giờ Hoạt Động Tiệm Hoa (2 Ca):</span>
+                        <span>Giờ Hoạt Động Của Quán (2 Ca):</span>
                       </span>
                       <button
                         type="submit"

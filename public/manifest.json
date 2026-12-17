@@ -1,7 +1,7 @@
 {
-  "name": "Quán Ăn Vặt VV - Món Ngon Nóng Hổi",
-  "short_name": "Ăn Vặt VV",
-  "description": "Quán Ăn Vặt VV - Mỳ Cay 7 Cấp Độ, Lẩu Mini, Đồ Chiên & Trà Sữa Hà Nội",
+  "name": "Bummi - Lẩu, Mỳ Cay, Ăn Vặt Bummi",
+  "short_name": "Bummi",
+  "description": "Bummi - Lẩu, Mỳ Cay, Ăn Vặt Bummi tại Hà Nội",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -10,16 +10,10 @@
   "theme_color": "#ea580c",
   "icons": [
     {
-      "src": "/logo-vvflorielle-square.png",
-      "sizes": "192x192 512x512",
-      "type": "image/png",
+      "src": "/bummi-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any maskable"
-    },
-    {
-      "src": "/logo-vvflorielle-square.webp",
-      "sizes": "192x192 512x512",
-      "type": "image/webp",
-      "purpose": "any"
     }
   ]
 }

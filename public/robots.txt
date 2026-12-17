@@ -8,4 +8,4 @@ Disallow: /hoi-vien
 Disallow: /customer
 Disallow: /gio-hang
 
-Sitemap: https://quananvatvv.pages.dev/sitemap.xml
+Sitemap: https://bummi.pages.dev/sitemap.xml

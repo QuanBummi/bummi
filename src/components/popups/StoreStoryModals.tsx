@@ -19,6 +19,7 @@ interface StoryModalProps {
 
 // 1. Guarantee Modal Content
 export const GuaranteeModalContent: React.FC<StoryModalProps> = ({ onClose }) => {
+  const { featureFlags } = useStore();
   return (
     <div className="space-y-4">
       <div className="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center mx-auto shadow-md shadow-orange-600/10 border border-orange-200/50 shrink-0">
@@ -26,13 +27,13 @@ export const GuaranteeModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
       </div>
       <div className="text-center">
         <h3 className="font-bold text-base text-slate-900 tracking-tight">Cam Kết Món Ngon Nóng Hổi 100%</h3>
-        <p className="text-xs text-slate-500 mt-1">Đặc quyền phục vụ &amp; bảo hành tại Quán Ăn Vặt VV Hà Nội</p>
+        <p className="text-xs text-slate-500 mt-1">Tiêu chuẩn chất lượng &amp; an toàn thực phẩm tại Bummi Hà Nội</p>
       </div>
       <div className="space-y-3 text-xs text-slate-600 bg-slate-50/90 p-4 rounded-2xl border border-slate-200/60 leading-relaxed">
         <div className="flex items-start gap-2.5">
           <CheckCircle2 className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
           <span>
-            <strong>Nấu nóng khi có đơn:</strong> 100% món ăn chỉ bắt đầu chế biến khi nhận đơn để đảm bảo mỳ dai ngon, đồ chiên giòn rụm và lẩu sôi sục.
+            <strong>Chế biến tươi ngon:</strong> Món ăn chế biến mới chuẩn vị để đảm bảo mỳ dai ngon, đồ chiên giòn rụm và lẩu thơm nóng.
           </span>
         </div>
         <div className="flex items-start gap-2.5">
@@ -44,12 +45,20 @@ export const GuaranteeModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
         <div className="flex items-start gap-2.5">
           <CheckCircle2 className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
           <span>
-            <strong>Bảo hành đổi món 100%:</strong> Nếu món ăn bị giao nhầm, thiếu món hoặc nguội lạnh do thời tiết, quán đổi mới hoặc hoàn tiền ngay trong 30 phút.
+            {featureFlags.canUseCart ? (
+              <>
+                <strong>Bảo hành đổi món 100%:</strong> Nếu món ăn bị giao nhầm, thiếu món hoặc nguội lạnh do thời tiết, quán đổi mới hoặc hoàn tiền ngay trong 30 phút.
+              </>
+            ) : (
+              <>
+                <strong>Công thức sốt độc quyền:</strong> Nước dùng lẩu Tomyum &amp; Kim chi hầm nhiều giờ, kết hợp sốt bơ tỏi béo ngậy đặc trưng của Bummi.
+              </>
+            )}
           </span>
         </div>
       </div>
       <button onClick={onClose} className="btn-primary w-full text-xs py-2.5 rounded-xl shadow-md cursor-pointer">
-        Đã hiểu &amp; Tiếp tục đặt món
+        {featureFlags.canUseCart ? 'Đã hiểu & Tiếp tục đặt món' : 'Đã hiểu & Tiếp tục xem thực đơn'}
       </button>
     </div>
   );
@@ -57,7 +66,7 @@ export const GuaranteeModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
 
 // 2. Locations Modal Content
 export const LocationsModalContent: React.FC<StoryModalProps> = ({ onClose }) => {
-  const { settings } = useStore();
+  const { settings, featureFlags } = useStore();
 
   return (
     <div className="space-y-4">
@@ -65,23 +74,31 @@ export const LocationsModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
         <MapPin className="w-6 h-6" />
       </div>
       <div className="text-center">
-        <h3 className="font-bold text-base text-slate-900 tracking-tight">Cơ Sở Quán &amp; Hotline Đặt Món</h3>
-        <p className="text-xs text-slate-500 mt-1">Quán Ăn Vặt VV hân hạnh được phục vụ giới trẻ Hà Nội</p>
+        <h3 className="font-bold text-base text-slate-900 tracking-tight">
+          {featureFlags.canUseCart ? 'Bummi & Hotline Đặt Món' : 'Khu Vực & Hotline Tư Vấn Bummi'}
+        </h3>
+        <p className="text-xs text-slate-500 mt-1">Bummi hân hạnh được hỗ trợ bạn tại Hà Nội</p>
       </div>
       <div className="space-y-3 text-xs text-slate-700 bg-slate-50/90 p-4 rounded-2xl border border-slate-200/60">
         <div className="space-y-1 pb-2 border-b border-slate-200">
           <div className="font-bold text-slate-900 flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-orange-500" />
-            Cơ Sở Cầu Giấy (Điểm hẹn giới trẻ)
+            {featureFlags.canUseCart ? 'Bummi Khu Vực Cầu Giấy' : 'Khu vực Cầu Giấy, Hà Nội'}
           </div>
-          <p className="text-slate-600 text-xs font-medium">{settings.address}</p>
-          <p className="text-slate-500 text-[11px]">Giờ phục vụ: {settings.openingHours || '09:30 - 23:30'} (Ship đêm muộn)</p>
+          <p className="text-slate-600 text-xs font-medium">
+            {featureFlags.canUseCart ? settings.address : 'Quận Cầu Giấy, TP. Hà Nội'}
+          </p>
+          <p className="text-slate-500 text-[11px]">Giờ hỗ trợ: {settings.openingHours || '09:00 - 23:00'}</p>
+          {featureFlags.canUseCart && (
           <p className="text-slate-500 text-[11px]">
             Giao hỏa tốc 20 - 35 phút tận cửa phòng trọ, ký túc xá, nhà riêng &amp; văn phòng
           </p>
+          )}
         </div>
         <div className="flex items-center justify-between pt-1">
-          <span className="text-slate-500">Hotline / Zalo đặt món 24/7:</span>
+          <span className="text-slate-500">
+            {featureFlags.canUseCart ? 'Hotline / Zalo đặt món 24/7:' : 'Hotline / Zalo tư vấn:'}
+          </span>
           <a href={`tel:${settings.hotline}`} className="font-bold text-orange-600 hover:underline">
             {settings.hotline}
           </a>
@@ -92,7 +109,7 @@ export const LocationsModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
         className="btn-primary w-full text-xs py-2.5 flex items-center justify-center gap-2 rounded-xl shadow-md cursor-pointer"
       >
         <PhoneCall className="w-4 h-4" />
-        <span>Gọi đặt món ngay: {settings.hotline}</span>
+        <span>{featureFlags.canUseCart ? `Gọi đặt món ngay: ${settings.hotline}` : `Gọi tư vấn ngay: ${settings.hotline}`}</span>
       </a>
     </div>
   );
@@ -100,19 +117,19 @@ export const LocationsModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
 
 // 3. Services Modal Content
 export const ServicesModalContent: React.FC<StoryModalProps> = ({ onClose }) => {
-  const { settings, setCurrentView } = useStore();
+  const { settings, setCurrentView, featureFlags } = useStore();
 
   return (
     <div className="space-y-5">
       <div className="text-center space-y-1">
         <span className="text-[10px] font-black uppercase tracking-widest text-orange-700 bg-orange-100 px-3 py-0.5 rounded-full">
-          Quán Ăn Vặt VV Cầu Giấy
+          Bummi Hà Nội
         </span>
         <h3 className="font-extrabold text-xl sm:text-2xl text-slate-900 tracking-tight">
-          Dịch Vụ Ăn Vặt &amp; Món Hot Trend Chuyên Nghiệp
+          Món Ngon Giới Trẻ &amp; Ẩm Thực Bummi
         </h3>
         <p className="text-xs text-slate-500 max-w-lg mx-auto">
-          {settings.address} • Đáp ứng trọn vẹn mọi buổi tụ tập bạn bè &amp; ăn vặt đêm muộn
+          {featureFlags.canUseCart ? settings.address : 'Quận Cầu Giấy, TP. Hà Nội'} • Đáp ứng trọn vẹn mọi buổi tụ tập bạn bè
         </p>
       </div>
 
@@ -123,9 +140,11 @@ export const ServicesModalContent: React.FC<StoryModalProps> = ({ onClose }) => 
             <div className="w-10 h-10 rounded-xl bg-orange-100 text-orange-800 flex items-center justify-center">
               <Flame className="w-5 h-5" />
             </div>
-            <h4 className="font-bold text-sm text-slate-900">Món Ăn Hot Trend Nấu Mới</h4>
+            <h4 className="font-bold text-sm text-slate-900">Món Ăn Hot Trend Chuẩn Vị</h4>
             <p className="text-[11px] text-slate-500 leading-relaxed">
-              Mỳ cay 7 cấp độ, mỳ trộn bơ tỏi phô mai, lẩu mini bò Mỹ mang về nấu nóng 100% ngay khi nhận đơn.
+              {featureFlags.canUseCart
+                ? 'Mỳ cay 7 cấp độ, mỳ trộn bơ tỏi phô mai, lẩu mini bò Mỹ mang về nấu nóng 100% ngay khi nhận đơn.'
+                : 'Mỳ cay 7 cấp độ, mỳ trộn bơ tỏi phô mai, lẩu mini bò Mỹ thơm ngon chuẩn vị.'}
             </p>
           </div>
           <button
@@ -146,26 +165,34 @@ export const ServicesModalContent: React.FC<StoryModalProps> = ({ onClose }) => 
             <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center">
               <UtensilsCrossed className="w-5 h-5" />
             </div>
-            <h4 className="font-bold text-sm text-slate-900">Đặt Combo Theo Yêu Cầu</h4>
+            <h4 className="font-bold text-sm text-slate-900">
+              {featureFlags.canUseCart ? 'Đặt Combo Theo Yêu Cầu' : 'Tư Vấn Thực Đơn & Khẩu Vị'}
+            </h4>
             <p className="text-[11px] text-slate-500 leading-relaxed">
-              Tùy chỉnh cấp độ cay, thêm bớt topping, dặn bếp ít đá nhiều sốt theo đúng khẩu vị riêng của bạn.
+              Tùy chỉnh cấp độ cay, chọn topping và khẩu phần phù hợp theo đúng sở thích riêng của bạn.
             </p>
           </div>
           <button
             type="button"
             onClick={() => {
               onClose();
+              if (!featureFlags.canUseCart) {
+                setCurrentView('contact');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+              }
               setTimeout(() => {
                 window.dispatchEvent(new CustomEvent('open-custom-design-modal'));
               }, 50);
             }}
             className="w-full py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold transition-colors text-center cursor-pointer"
           >
-            Gửi Yêu Cầu Cho Bếp →
+            {featureFlags.canUseCart ? 'Gửi Yêu Cầu Cho Bếp →' : 'Liên Hệ Bummi →'}
           </button>
         </div>
 
         {/* Card 3 */}
+        {featureFlags.canUseCart && (
         <div className="p-4 rounded-2xl bg-white/95 border border-sky-200/80 shadow-xs flex flex-col justify-between space-y-3 hover:shadow-md transition-shadow">
           <div className="space-y-1.5">
             <div className="w-10 h-10 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center">
@@ -189,6 +216,7 @@ export const ServicesModalContent: React.FC<StoryModalProps> = ({ onClose }) => 
             Bảng Giá Cước Ship →
           </button>
         </div>
+        )}
 
         {/* Card 4 */}
         <div className="p-4 rounded-2xl bg-white/95 border border-rose-200/80 shadow-xs flex flex-col justify-between space-y-3 hover:shadow-md transition-shadow">
@@ -229,11 +257,11 @@ export const AboutUsModalContent: React.FC<StoryModalProps> = ({ onClose }) => {
         <Flame className="w-6 h-6" />
       </div>
       <div className="text-center">
-        <h3 className="font-bold text-base text-slate-900 tracking-tight">Về Quán Ăn Vặt VV</h3>
+        <h3 className="font-bold text-base text-slate-900 tracking-tight">Về Bummi</h3>
         <p className="text-xs text-slate-500 mt-1">{settings.address}</p>
       </div>
       <p className="text-xs text-slate-600 leading-relaxed text-center">
-        Quán Ăn Vặt VV tự hào là điểm hẹn ẩm thực đường phố hot trend dành cho giới trẻ Hà Nội. Chuyên phục vụ mỳ cay 7 cấp độ, mỳ trộn phô mai, lẩu mini mang về và đồ ăn vặt chiên giòn, chế biến nóng hổi ngay khi nhận đơn!
+        Bummi tự hào là điểm hẹn ẩm thực đường phố hot trend dành cho giới trẻ Hà Nội. Chuyên phục vụ mỳ cay 7 cấp độ, mỳ trộn phô mai, lẩu mini mang về và đồ ăn vặt chiên giòn, chế biến nóng hổi ngay khi nhận đơn!
       </p>
       <button
         type="button"

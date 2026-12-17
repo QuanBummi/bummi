@@ -110,7 +110,7 @@ export const PromotionsSubpage: React.FC<PromotionsSubpageProps> = ({
             <span>Quản Lý Voucher &amp; Mã Khuyến Mại ({promotions.length})</span>
           </h3>
           <p className="text-xs text-slate-500">
-            Cấu hình voucher kép (Hoa &amp; Vận chuyển), Flash Deal khung giờ vàng, Ngày Đôi, Sinh Nhật &amp; Airdrop toàn dân.
+            Cấu hình voucher kép (Món Ăn &amp; Vận chuyển), Flash Deal khung giờ vàng, Ngày Đôi, Sinh Nhật &amp; Airdrop toàn dân.
           </p>
         </div>
 
@@ -252,7 +252,7 @@ export const PromotionsSubpage: React.FC<PromotionsSubpageProps> = ({
           }`}
         >
           <Tag className="w-3.5 h-3.5 shrink-0" />
-          <span className="truncate">🌸 Hoa Tươi ({counts.flower})</span>
+          <span className="truncate">🍜 Món Ăn ({counts.flower})</span>
         </button>
         <button
           type="button"
@@ -295,7 +295,7 @@ export const PromotionsSubpage: React.FC<PromotionsSubpageProps> = ({
                             : 'bg-rose-100 text-rose-800 border border-rose-200'
                         }`}
                       >
-                        {isShipping ? 'VẬN CHUYỂN' : 'GIẢM GIÁ HOA'}
+                        {isShipping ? 'VẬN CHUYỂN' : 'GIẢM GIÁ MÓN'}
                       </span>
                     </div>
 
@@ -337,7 +337,9 @@ export const PromotionsSubpage: React.FC<PromotionsSubpageProps> = ({
                   <div className="mt-2.5 pt-2 border-t border-slate-100 space-y-1 text-xs text-slate-600">
                     <div className="flex justify-between">
                       <span>Mức giảm:</span>
-                      <strong className="text-rose-700 font-extrabold">{formatPrice(promo.discountAmount)}</strong>
+                      <strong className="text-rose-700 font-extrabold">
+                        {promo.discountType === 'PERCENT' ? `${promo.discountAmount}%` : formatPrice(promo.discountAmount)}
+                      </strong>
                     </div>
                     <div className="flex justify-between">
                       <span>Đơn tối thiểu:</span>

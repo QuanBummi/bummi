@@ -23,7 +23,7 @@ import {
 type FilterType = 'ALL' | '5_STAR' | '4_STAR' | '3_STAR' | '2_STAR' | '1_STAR' | 'HAS_PHOTO' | 'PINNED';
 
 export const CustomerReviewsSection: React.FC = () => {
-  const { reviews, openReviewModalForCustomer } = useStore();
+  const { reviews, openReviewModalForCustomer, featureFlags } = useStore();
 
   const [activeFilter, setActiveFilter] = useState<FilterType>('ALL');
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
@@ -42,18 +42,6 @@ export const CustomerReviewsSection: React.FC = () => {
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
   const [activeCardIndex, setActiveCardIndex] = useState(0);
-
-  // Filter pills horizontal scroll controls & cues
-  const filterScrollRef = useRef<HTMLDivElement>(null);
-  const [canFilterScrollLeft, setCanFilterScrollLeft] = useState(false);
-  const [canFilterScrollRight, setCanFilterScrollRight] = useState(false);
-
-  const checkFilterScroll = useCallback(() => {
-    if (!filterScrollRef.current) return;
-    const { scrollLeft, scrollWidth, clientWidth } = filterScrollRef.current;
-    setCanFilterScrollLeft(scrollLeft > 6);
-    setCanFilterScrollRight(scrollLeft < scrollWidth - clientWidth - 6);
-  }, []);
 
   // 1. Tất cả đánh giá ĐÃ DUYỆT VÀ CÓ PHẢN HỒI (dùng làm nguồn dữ liệu chuẩn cho toàn bộ hệ thống)
   const allApprovedReviews = useMemo(() => {
@@ -181,13 +169,6 @@ export const CustomerReviewsSection: React.FC = () => {
     checkScroll();
   }, [limitedReviews]);
 
-  useEffect(() => {
-    checkFilterScroll();
-    const handleResize = () => checkFilterScroll();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, [checkFilterScroll, stats]);
-
   const scrollPrev = () => {
     if (!scrollContainerRef.current) return;
     const { clientWidth } = scrollContainerRef.current;
@@ -218,13 +199,13 @@ export const CustomerReviewsSection: React.FC = () => {
           <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-800 tracking-tight leading-tight">
             Khách Hàng Nói Gì Về{' '}
             <span className="bg-gradient-to-r from-orange-600 via-amber-600 to-orange-700 bg-clip-text text-transparent">
-              Quán Ăn Vặt VV
+              Bummi
             </span>
             ?
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            100% đánh giá minh bạch từ thực khách đã trực tiếp đặt và thưởng thức món ăn nóng hổi tại quán.
-            Mỗi lời khen là nguồn động lực to lớn để đầu bếp và đội ngũ hoàn thiện từng món ăn trao tay.
+            Tổng hợp đánh giá thực tế từ khách hàng đã thưởng thức món ăn của Bummi.
+            Mỗi lời khen là nguồn động lực để Bummi chăm chút từng phần ăn chỉn chu hơn mỗi ngày.
           </p>
         </div>
 
@@ -271,8 +252,12 @@ export const CustomerReviewsSection: React.FC = () => {
               <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-1.5 shadow-2xs">
                 <Truck className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
               </div>
-              <div className="font-bold text-slate-800 text-[10px] sm:text-xs leading-tight">Giao Siêu Tốc</div>
-              <div className="text-[8px] sm:text-[10.5px] text-slate-500 mt-0.5 leading-tight">15-35p tận nơi</div>
+              <div className="font-bold text-slate-800 text-[10px] sm:text-xs leading-tight">
+                {featureFlags.canUseCart ? 'Giao Siêu Tốc' : 'Chuẩn Vị Bummi'}
+              </div>
+              <div className="text-[8px] sm:text-[10.5px] text-slate-500 mt-0.5 leading-tight">
+                {featureFlags.canUseCart ? '15-35p tận nơi' : 'Khu vực Hà Nội'}
+              </div>
             </div>
           </div>
 
@@ -286,21 +271,17 @@ export const CustomerReviewsSection: React.FC = () => {
               <Heart className="w-4 h-4 text-white fill-white" />
               <span>Gửi Đánh Giá Của Bạn</span>
             </button>
-            <p className="text-[10.5px] text-slate-500 mt-1.5 text-center lg:text-right">
-              🍜 Dành riêng cho quý khách đã từng đặt món tại quán
+            <p className="text-[11px] text-slate-500 mt-1.5 text-center lg:text-right whitespace-nowrap">
+              {featureFlags.canUseCart ? '🍜 Xác thực từ thực khách đặt món' : '🍜 Đánh giá thực tế từ thực khách'}
             </p>
           </div>
         </div>
       </div>
 
-      {/* 3. Filter Pills Frame with Horizontal Scroll & Visual Cue */}
+      {/* 3. Filter Pills Frame (flex-wrap, 0 dead scroll arrows) */}
       <div className="relative max-w-4xl mx-auto mb-6">
         <div className="bg-white/80 backdrop-blur-md rounded-2xl p-1 sm:p-1.5 border border-orange-100/90 shadow-2xs">
-          <div
-            ref={filterScrollRef}
-            onScroll={checkFilterScroll}
-            className="flex flex-wrap items-center justify-center gap-1 sm:gap-2 py-0.5 px-0.5"
-          >
+          <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-2 py-0.5 px-0.5">
             {/* Tất cả */}
             <button
               type="button"
@@ -423,28 +404,6 @@ export const CustomerReviewsSection: React.FC = () => {
             )}
           </div>
         </div>
-
-        {/* Khung thể hiện cuộn ngang: Chỉ báo mờ dần + mũi tên trượt sang phải khi có nút bị khuất */}
-        {canFilterScrollRight && (
-          <div
-            onClick={() => filterScrollRef.current?.scrollBy({ left: 100, behavior: 'smooth' })}
-            className="absolute right-0 top-0 bottom-0 w-8 rounded-r-2xl bg-gradient-to-l from-white via-white/80 to-transparent flex items-center justify-end pr-1 text-orange-700 sm:hidden cursor-pointer"
-            title="Cuộn ngang xem thêm bộ lọc"
-          >
-            <ChevronRight className="w-4 h-4 animate-pulse stroke-[2.5]" />
-          </div>
-        )}
-
-        {/* Chỉ báo cuộn sang trái khi đã cuộn */}
-        {canFilterScrollLeft && (
-          <div
-            onClick={() => filterScrollRef.current?.scrollBy({ left: -100, behavior: 'smooth' })}
-            className="absolute left-0 top-0 bottom-0 w-8 rounded-l-2xl bg-gradient-to-r from-white via-white/80 to-transparent flex items-center justify-start pl-1 text-orange-700 sm:hidden cursor-pointer"
-            title="Cuộn ngang về trước"
-          >
-            <ChevronLeft className="w-4 h-4 animate-pulse stroke-[2.5]" />
-          </div>
-        )}
       </div>
 
       {/* 4. Framed Reviews Carousel: Exactly 3 Columns in 1 Row on Desktop, Horizontal Scroll (Max 9 Reviews) */}
@@ -582,7 +541,7 @@ export const CustomerReviewsSection: React.FC = () => {
                           </span>
                         )}
                         <span className="text-[9.5px] font-semibold text-orange-700 bg-orange-50/60 px-1.5 py-0.5 rounded-md border border-orange-100/60">
-                          ✓ Đã đặt món
+                          {featureFlags.canUseCart ? '✓ Đã đặt món' : '✓ Khách hàng thực tế'}
                         </span>
                       </div>
 
@@ -737,7 +696,7 @@ export const CustomerReviewsSection: React.FC = () => {
                     ))}
                   </div>
                   <span className="text-[10px] font-bold text-orange-700 bg-orange-50 px-2 py-0.5 rounded-full border border-orange-100">
-                    ✓ Đã đặt món tại quán
+                    {featureFlags.canUseCart ? '✓ Đã đặt món tại quán' : '✓ Khách hàng thực tế'}
                   </span>
                 </div>
               </div>
@@ -746,7 +705,7 @@ export const CustomerReviewsSection: React.FC = () => {
               {selectedReviewDetail.productName && (
                 <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-2 text-xs text-slate-700">
                   <Flower2 className="w-4 h-4 text-orange-600 shrink-0" />
-                  <span className="font-bold">Món ăn đã đặt:</span>
+                  <span className="font-bold">{featureFlags.canUseCart ? 'Món ăn đã đặt:' : 'Món ăn trải nghiệm:'}</span>
                   <span className="text-slate-600 font-medium">{selectedReviewDetail.productName}</span>
                 </div>
               )}
@@ -854,7 +813,7 @@ export const CustomerReviewsSection: React.FC = () => {
                 <div className="p-4 rounded-2xl bg-gradient-to-br from-emerald-50/90 to-teal-50/70 border border-emerald-200 text-xs text-slate-700 space-y-1.5 shadow-2xs">
                   <div className="flex items-center gap-2 font-bold text-emerald-900 text-xs sm:text-sm">
                     <Store className="w-4 h-4 text-orange-600 shrink-0" />
-                    <span>Phản hồi từ Quán Ăn Vặt VV:</span>
+                    <span>Phản hồi từ Bummi:</span>
                   </div>
                   <p className="text-slate-700 text-xs sm:text-[13px] leading-relaxed italic pl-6">
                     "{selectedReviewDetail.adminReply}"
@@ -890,7 +849,7 @@ export const CustomerReviewsSection: React.FC = () => {
                     </span>
                   </h4>
                   <p className="text-[10px] sm:text-xs text-slate-500 truncate hidden sm:block">
-                    🍜 Đánh giá có tâm từ thực khách đã đặt món và có phản hồi chính thức từ Quán Ăn Vặt VV
+                    🍜 Đánh giá có tâm từ thực khách đã đặt món và có phản hồi chính thức từ Bummi
                   </p>
                 </div>
               </div>

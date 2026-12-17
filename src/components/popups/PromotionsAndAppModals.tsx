@@ -20,6 +20,8 @@ import { useStore } from '../../context/StoreContext';
 import { PromotionItem, UserVoucher } from '../../types';
 import { useFlashSaleTimer } from '../../hooks/useFlashSaleTimer';
 import { isVoucherVisibleOnStorefront } from '../../utils/voucherVisibility';
+import { isVoucherCurrentlyActive } from '../../utils/orderLifecycle';
+import { withAppBase } from '../../utils/basePath';
 
 interface PromoModalProps {
   onClose: () => void;
@@ -115,6 +117,7 @@ export const PromotionsModalContent: React.FC<PromoModalProps> = ({ onClose }) =
     isDoubleDaySimulated,
     isFlashSaleSimulated,
     isHolidaySimulated,
+    lockedVoucherCodes,
     pendingVoucherToApply,
     setPendingVoucherToApply
   } = useStore();
@@ -128,10 +131,12 @@ export const PromotionsModalContent: React.FC<PromoModalProps> = ({ onClose }) =
     return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(p).replace('₫', 'đ');
   };
 
-  const isVoucherSaved = (code: string) => {
-    if (!customer?.userVouchers) return false;
-    return customer.userVouchers.some((v) => v.code === code && !v.isUsed);
+  const getSavedVoucherCount = (code: string) => {
+    if (!customer?.userVouchers) return 0;
+    return customer.userVouchers.filter((v) => v.code.toUpperCase() === code.toUpperCase() && !v.isUsed).length;
   };
+
+  const isVoucherSaved = (code: string) => getSavedVoucherCount(code) > 0;
 
   const handleSaveVoucher = (promo: PromotionItem) => {
     if (!customer) {
@@ -166,14 +171,25 @@ export const PromotionsModalContent: React.FC<PromoModalProps> = ({ onClose }) =
   };
 
   const activePromotions = useMemo(() => {
-    return promotions.filter((p) =>
-      isVoucherVisibleOnStorefront(p, {
-        isDoubleDaySimulated,
-        isFlashSaleSimulated,
-        isHolidaySimulated
-      })
-    );
-  }, [promotions, isDoubleDaySimulated, isFlashSaleSimulated, isHolidaySimulated]);
+    const simConfig = {
+      isDoubleDaySimulated,
+      isFlashSaleSimulated,
+      isHolidaySimulated
+    };
+    return promotions.filter((p) => {
+      if (!isVoucherVisibleOnStorefront(p, simConfig)) return false;
+      if (!isVoucherCurrentlyActive(p, simConfig)) return false;
+      if (customer) {
+        const codeUpper = p.code.toUpperCase();
+        const unusedCount = (customer.userVouchers || []).filter(
+          (v) => v.code.toUpperCase() === codeUpper && !v.isUsed
+        ).length;
+        if (unusedCount === 0 && lockedVoucherCodes.has(codeUpper)) return false;
+        if (unusedCount === 0 && p.usedByCustomerIds?.includes(customer.id)) return false;
+      }
+      return true;
+    });
+  }, [promotions, customer, lockedVoucherCodes, isDoubleDaySimulated, isFlashSaleSimulated, isHolidaySimulated]);
 
   const filteredPromotions = activePromotions.filter((p) => {
     if (activeTab === 'ALL') return true;
@@ -401,7 +417,7 @@ export const AppDownloadModalContent: React.FC<PromoModalProps> = () => {
           <span>Android APK &amp; iOS PWA</span>
         </div>
         <h3 className="font-extrabold text-lg text-slate-900 tracking-tight">
-          Cài Đặt App Quán Ăn Vặt VV
+          Cài Đặt App Bummi
         </h3>
         <p className="text-xs text-slate-500 max-w-sm mx-auto">
           Đặt món siêu tốc, theo dõi tiến độ nấu món theo thời gian thực và nhận thông báo tích điểm VIP
@@ -458,7 +474,7 @@ export const AppDownloadModalContent: React.FC<PromoModalProps> = () => {
 
           <div className="space-y-2 pt-1">
             <a
-              href="/VVAnVat.apk"
+              href={withAppBase('/VVAnVat.apk')}
               download="VVAnVat.apk"
               className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg shadow-orange-700/25 transition-all cursor-pointer active:scale-95"
             >
@@ -485,7 +501,7 @@ export const AppDownloadModalContent: React.FC<PromoModalProps> = () => {
               <span>📱 Hướng Dẫn Cài Đặt Trên iPhone (Không Cần App Store)</span>
             </div>
             <p className="text-[11.5px] text-orange-800 leading-relaxed">
-              Apple không cho cài file APK trực tiếp. Tuy nhiên, bạn có thể thêm Quán Ăn Vặt VV làm ứng dụng chính thức lên màn hình chính iPhone chỉ trong 10 giây bằng công nghệ Apple WebClip:
+              Apple không cho cài file APK trực tiếp. Tuy nhiên, bạn có thể thêm Bummi làm ứng dụng chính thức lên màn hình chính iPhone chỉ trong 10 giây bằng công nghệ Apple WebClip:
             </p>
           </div>
 
@@ -529,7 +545,7 @@ export const AppDownloadModalContent: React.FC<PromoModalProps> = () => {
           </div>
 
           <p className="text-[10px] text-center text-slate-400">
-            ✨ Biểu tượng Quán Ăn Vặt VV sẽ xuất hiện trên màn hình iPhone, mở ứng dụng tràn viền toàn màn hình không thanh địa chỉ như app App Store!
+            ✨ Biểu tượng Bummi sẽ xuất hiện trên màn hình iPhone, mở ứng dụng tràn viền toàn màn hình không thanh địa chỉ như app App Store!
           </p>
         </div>
       )}

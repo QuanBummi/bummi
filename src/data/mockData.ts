@@ -372,20 +372,20 @@ export const INITIAL_PRODUCTS: FlowerProduct[] = [
 ];
 
 export const INITIAL_SHOP_SETTINGS: ShopSettings = {
-  name: 'Quán Ăn Vặt VV',
+  name: 'Bummi',
   slogan: 'Thiên Đường Ăn Vặt Giới Trẻ (Mỳ Cay 7 Cấp Độ • Mỳ Trộn • Lẩu Mini Takeaway)',
   hotline: '0906.721.442',
   zalo: '0906.721.442',
   address: '105 Doãn Kế Thiện, Mai Dịch, Cầu Giấy, Hà Nội',
   email: 'vvanvat@gmail.com',
   openingHours: '09:00 - 23:00',
-  logoHorizontalUrl: '/logo-vvflorielle-horizontal.webp',
-  logoVerticalUrl: '/logo.png',
-  faviconUrl: '/logo.png',
+  logoHorizontalUrl: '/bummi-logo.svg',
+  logoVerticalUrl: '/bummi-logo.svg',
+  faviconUrl: '/bummi-icon.svg',
   bankName: 'Vietcombank',
   bankId: 'VCB',
   bankAccount: '1029384756',
-  bankHolder: 'QUAN AN VAT VV',
+  bankHolder: 'BUMMI',
   bankQrImageUrl: '',
   useAutoVietQr: true,
   freeShipThreshold: 150000,
@@ -396,15 +396,15 @@ export const INITIAL_SHOP_SETTINGS: ShopSettings = {
   maxDeliveryRadiusKm: 30,
   deliveryTimeEstimate: 'Giao hỏa tốc 20 - 35 phút (Hộp giữ nhiệt nóng hổi)',
   mascotImageUrl: '/images/mascot/mascot-1.webp',
-  floralCornerTopImage: '/images/snack/snack-corner-noodles-spicy.svg',
-  floralCornerTopLeftImage: '/images/snack/snack-corner-noodles-spicy.svg',
-  floralCornerTopRightImage: '/images/snack/snack-corner-tea-crispy.svg',
+  floralCornerTopImage: '/images/mascot/mascot-2.webp',
+  floralCornerTopLeftImage: '/images/mascot/mascot-2.webp',
+  floralCornerTopRightImage: '/images/mascot/mascot-3-flipped.webp',
   floralCornerTopRightFlip: false,
-  floralCornerBottomImage: '/images/snack/snack-corner-noodles-spicy.svg',
+  floralCornerBottomImage: '/images/mascot/mascot-2.webp',
   primaryColor: '#ea580c',
   secondaryColor: '#f59e0b',
   fontFamily: 'Montserrat',
-  customDomain: 'https://vvanvat.pages.dev',
+  customDomain: 'https://bummi.pages.dev',
   voiceAlertsEnabled: true,
   autoApproveWaitMinutes: 2,
   depositRate: 0,
@@ -412,34 +412,44 @@ export const INITIAL_SHOP_SETTINGS: ShopSettings = {
   minOrderForDeposit: 0,
   enableAutoApproveDeposit: true,
   pointsPerAmount: 10000,
+  pointValueVnd: 1000,
   pointsMultiplier: 1,
   rainSurcharge: 5000,
   coldSurcharge: 5000,
   stormSurcharge: 10000,
   nightShiftSurcharge: 10000,
   noonShiftSurcharge: 5000,
-  googleDriveWebhookUrl: 'https://script.google.com/macros/s/AKfycbzy5CD4a1T1ez4c6MvSdEZdF5SsKcHf9lesfad8Z2qNLukID18ytU2W-VUH2YFaX02gpw/exec',
-  googleDriveFolderUrl: 'https://drive.google.com/drive/folders/1icGtru1WHHVF48k9M1wL9Fei-wLsg4Bq?usp=sharing',
-  googleDriveFolderId: '1icGtru1WHHVF48k9M1wL9Fei-wLsg4Bq',
+  googleDriveWebhookUrl: 'https://script.google.com/macros/s/AKfycbzVo0owiW1urYaeteIS2KarnoBPbE2Mfo_4gOctR3Ur5ZzlO_yUlQAHH4yO5IrhZIpKvA/exec',
+  googleDriveFolderUrl: '',
+  googleDriveFolderId: '',
   billArchiveRetentionDays: 7,
   autoArchiveToDriveEnabled: true,
   autoPurgeLocalBase64Enabled: true,
+  siteComplianceMode: 'CATALOGUE',
+  enableCartAndOrdering: true,
+  enableWishlistCollection: true,
+  enableFlashSaleCampaigns: true,
+  enableVoucherSystem: true,
+  enableCustomerAccounts: true,
+  enableAiAssistant: true,
+  bctVerifiedBadgeUrl: '',
+  businessOwnerInfo: '',
   geminiApiKey: (typeof window !== 'undefined' && (window as any).__VV_ANVAT_GEMINI_KEY__) ||
     ['AQ.', 'Ab8RN6Id-', 'KPzxy1CW', 'Inp2uJzR', '4BFca-Lb', 'WRCaLaKo', 'kUuDy6lVQ'].join('')
 };
 
 export const AVAILABLE_MASCOTS = [
-  { id: 'mascot-1', name: 'Bé Bếp VV Vui Vẻ', url: '/images/mascot/mascot-1.webp' },
-  { id: 'mascot-2', name: 'Bé Bếp VV Rạng Rỡ', url: '/images/mascot/mascot-2.webp' },
-  { id: 'mascot-3', name: 'Bé Bếp VV Năng Động', url: '/images/mascot/mascot-3.webp' },
-  { id: 'mascot-4', name: 'Bé Bếp VV Dịu Dàng', url: '/images/mascot/mascot-4.webp' },
-  { id: 'mascot-5', name: 'Bé Bếp VV Tinh Nghịch', url: '/images/mascot/mascot-5.webp' },
-  { id: 'mascot-6', name: 'Bé Bếp VV Yêu Thương', url: '/images/mascot/mascot-6.webp' },
+  { id: 'mascot-1', name: 'Bé Bếp Bummi Vui Vẻ', url: '/images/mascot/mascot-1.webp' },
+  { id: 'mascot-2', name: 'Bé Bếp Bummi Rạng Rỡ', url: '/images/mascot/mascot-2.webp' },
+  { id: 'mascot-3', name: 'Bé Bếp Bummi Năng Động', url: '/images/mascot/mascot-3.webp' },
+  { id: 'mascot-4', name: 'Bé Bếp Bummi Dịu Dàng', url: '/images/mascot/mascot-4.webp' },
+  { id: 'mascot-5', name: 'Bé Bếp Bummi Tinh Nghịch', url: '/images/mascot/mascot-5.webp' },
+  { id: 'mascot-6', name: 'Bé Bếp Bummi Yêu Thương', url: '/images/mascot/mascot-6.webp' },
 ];
 
 export const AVAILABLE_FLORAL_CORNERS = [
-  { id: 'floral-rose-peony', name: 'Họa Tiết Cam Ấm', webpUrl: '/images/floral/floral-corner-rose-peony.webp', pngUrl: '/images/floral/floral-corner-rose-peony.png' },
-  { id: 'floral-peach-lisianthus', name: 'Họa Tiết Vàng Nắng', webpUrl: '/images/floral/floral-corner-peach-lisianthus.webp', pngUrl: '/images/floral/floral-corner-peach-lisianthus.png' },
+  { id: 'floral-rose-peony', name: 'Họa Tiết Mỳ Cay Nóng', webpUrl: '/images/snack/snack-corner-noodles-spicy.svg', pngUrl: '/images/snack/snack-corner-noodles-spicy.svg' },
+  { id: 'floral-peach-lisianthus', name: 'Họa Tiết Trà & Đồ Chiên', webpUrl: '/images/snack/snack-corner-tea-crispy.svg', pngUrl: '/images/snack/snack-corner-tea-crispy.svg' },
 ];
 
 export interface BankInfo {
@@ -494,7 +504,7 @@ export const INITIAL_CUSTOMERS: CustomerUser[] = [
     registeredAt: '2026-11-18',
     birthday: '1996-09-19',
     isBirthdateLocked: true,
-    notes: 'Tài khoản khách hàng trải nghiệm dịch vụ Quán Ăn Vặt VV.',
+    notes: 'Tài khoản khách hàng trải nghiệm dịch vụ Bummi.',
     status: 'ACTIVE',
     favoriteFlowers: ['Mỳ Cay Hải Sản 7 Cấp Độ', 'Mỳ Trộn Sốt Cay', 'Lẩu Thái Tomyum Mini'],
     tags: ['Khách Thân Thiết', 'Cầu Giấy'],
@@ -562,7 +572,7 @@ export const INITIAL_ARTICLES: BlogArticle[] = [
     title: 'Bí Quyết Chọn Cấp Độ Mỳ Cay Chuẩn Gu Không Lo Xé Lưỡi',
     summary: 'Hướng dẫn chọn từ cấp 0.5 đến cấp 7 phù hợp thể trạng, vừa thưởng thức trọn vị nước dùng vừa giữ ấm cơ thể.',
     content: [
-      'Mỳ cay 7 cấp độ tại Quán Ăn Vặt VV được hầm từ xương ống và hải sản tươi sống trong 6 giờ, kết hợp ớt bột Hàn Quốc và ớt hiểm tươi truyền thống.',
+      'Mỳ cay 7 cấp độ tại Bummi được hầm từ xương ống và hải sản tươi sống trong 6 giờ, kết hợp ớt bột Hàn Quốc và ớt hiểm tươi truyền thống.',
       'Nếu bạn là người mới bắt đầu, Cấp 0.5 và Cấp 1 là sự lựa chọn an toàn để cảm nhận vị chua ngọt của kim chi. Cấp 2 và Cấp 3 dành cho những tín đồ ăn cay thực thụ với vị cay xé lưỡi đặc trưng.',
       'Với các bạn dám thử thách bản thân ở Cấp 5 đến Cấp 7, hãy chuẩn bị ngay một ly trà sữa trân châu hoặc trà đào cam sả mát lạnh để sẵn sàng chữa cháy nhé!'
     ],
@@ -588,9 +598,9 @@ export const INITIAL_ARTICLES: BlogArticle[] = [
   {
     id: 'art-03',
     title: 'Ăn Lẩu Mini Tại Gia: Tiện Lợi, Đầy Đặn, Nóng Hổi Trong 20 Phút',
-    summary: 'Không cần ra quán chen chúc, set lẩu mini Tomyum & Kim chi mang về của VV sẵn sàng phục vụ bạn mọi lúc mọi nơi.',
+    summary: 'Không cần ra quán chen chúc, set lẩu mini Tomyum & Kim chi mang về của Bummi sẵn sàng phục vụ bạn mọi lúc mọi nơi.',
     content: [
-      'Mỗi set lẩu mini tại Quán Ăn Vặt VV đều được đóng gói sạch sẽ từng khay thịt, tôm, mực, rau nấm và nước dùng đóng chai tiện lợi.',
+      'Mỗi set lẩu mini tại Bummi đều được đóng gói sạch sẽ từng khay thịt, tôm, mực, rau nấm và nước dùng đóng chai tiện lợi.',
       'Khách hàng được tặng kèm bếp cồn mini và cồn thạch, chỉ cần bật lửa là có ngay một nồi lẩu sôi sùng sục tại nhà hoặc văn phòng.',
       'Nước lẩu Tomyum chua cay chuẩn vị Thái đảm bảo ăn một lần là nhớ mãi.'
     ],
@@ -602,7 +612,7 @@ export const INITIAL_ARTICLES: BlogArticle[] = [
 ];
 
 export const INITIAL_HERO_CONFIG: HeroBannerConfig = {
-  badge: 'Quán Ăn Vặt VV • Món Ngon Giới Trẻ',
+  badge: 'Bummi • Món Ngon Giới Trẻ',
   title: 'Thiên Đường Món Ngon Giới Trẻ Hà Nội',
   subtitle: 'Đắm chìm trong vị cay tê của mỳ cay 7 cấp độ, mỳ trộn sốt bơ phô mai béo ngậy, set lẩu mini mang về nóng hổi và trà đào mát lạnh giao tận bàn trong 20-35 phút.',
   ctaText: 'Đặt Món Ăn Ngay 🥢',
@@ -622,7 +632,7 @@ export const INITIAL_CONTACT_CHANNELS: ContactChannel[] = [
 ];
 
 export const INITIAL_MARQUEE_ANNOUNCEMENTS: MarqueeItem[] = [
-  { id: 'marq-01', text: '🔥 Quán Ăn Vặt VV - Mở cửa phục vụ từ 09:00 đến 23:00 tất cả các ngày trong tuần', tag: 'QUÁN ĂN', isEnabled: true, order: 1 },
+  { id: 'marq-01', text: '🔥 Bummi - Mở cửa phục vụ từ 09:00 đến 23:00 tất cả các ngày trong tuần', tag: 'QUÁN ĂN', isEnabled: true, order: 1 },
   { id: 'marq-02', text: '⚡ Mỳ Cay 7 Cấp Độ & Mỳ Trộn Phô Mai: Nước dùng hải sản hầm 6 tiếng, topping ngập tràn', tag: 'HOT DEAL', isEnabled: true, order: 2 },
   { id: 'marq-03', text: '🍲 Lẩu Mini Mang Về: Tặng kèm bếp cồn mini, nước dùng đóng chai và kim chi giòn ngọt', tag: 'TAKEAWAY', isEnabled: true, order: 3 },
   { id: 'marq-04', text: '🚚 Giao hỏa tốc 20 - 35 phút nội thành Hà Nội, đóng hộp giữ nhiệt cẩn thận trao tận tay', tag: 'GIAO NHANH', isEnabled: true, order: 4 }

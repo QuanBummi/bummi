@@ -209,13 +209,13 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
         }, 280);
       }
     } catch (err: any) {
-      console.error('Camera access error:', err);
+      console.info('Camera unavailable, switching to manual input or image upload:', err?.message || err);
       setIsCameraActive(false);
       setIsCameraLoading(false);
       setCameraError(
         err.name === 'NotAllowedError'
-          ? 'Trình duyệt chưa được cấp quyền Camera. Vui lòng bấm Cho phép (Allow) để Shipper quét mã đơn của khách.'
-          : 'Không thể khởi động camera trên thiết bị này hoặc camera đang bận.'
+          ? 'Trình duyệt chưa được cấp quyền Camera. Vui lòng bấm Cho phép (Allow) hoặc dùng tải ảnh / nhập mã thủ công.'
+          : 'Không phát hiện thiết bị Camera khả dụng hoặc camera đang bận. Vui lòng chọn ảnh QR từ máy hoặc nhập mã 6 số bên dưới.'
       );
     }
   };
@@ -248,7 +248,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
       setIsSuccess(false);
     } else {
       setManualInput(cleaned);
-      setCameraError(`Đã đọc được mã "${cleaned}" nhưng không tìm thấy đơn hoa tương ứng trong hệ thống.`);
+      setCameraError(`Đã đọc được mã "${cleaned}" nhưng không tìm thấy đơn món tương ứng trong hệ thống.`);
     }
   };
 
@@ -285,7 +285,11 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
     e.preventDefault();
     const cleanId = manualInput.replace('#', '').trim().toLowerCase();
     const found = orders.find(
-      (o) => o.id.toLowerCase() === cleanId || o.senderPhone === cleanId || o.recipientPhone === cleanId
+      (o) =>
+        o.id.toLowerCase() === cleanId ||
+        o.id.replace(/^(bm|av)-/i, '').toLowerCase() === cleanId ||
+        o.senderPhone === cleanId ||
+        o.recipientPhone === cleanId
     );
     if (found) {
       stopCamera();
@@ -346,14 +350,14 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <h3 className="font-serif font-black text-base sm:text-lg text-emerald-950">
-                Quét Mã QR Đơn Hàng Giao Hoa
+                Quét Mã QR Đơn Hàng Giao Món
               </h3>
               <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase">
                 Shipper / Admin
               </span>
             </div>
             <p className="text-xs text-slate-500 mt-0.5">
-              Xác nhận hoàn thành giao hoa và tự động tích điểm cho khách
+              Xác nhận hoàn thành giao món và tự động tích điểm cho khách
             </p>
           </div>
         </div>
@@ -564,7 +568,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
                     </div>
                     <div className="flex items-center gap-2">
                       <ShoppingBag className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
-                      <span className="truncate">{scannedOrder.items?.[0]?.productName || 'Bó hoa tươi nghệ thuật'}</span>
+                      <span className="truncate">{scannedOrder.items?.[0]?.productName || 'Món ngon chế biến nóng'}</span>
                     </div>
                   </div>
 

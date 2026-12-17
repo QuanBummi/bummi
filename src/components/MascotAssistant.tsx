@@ -31,7 +31,7 @@ interface MascotMessage {
 const FAQ_CHIPS = [
   {
     q: 'Giao đồ ăn trong bao lâu?',
-    a: 'Quán Ăn Vặt VV giao nhanh chỉ từ 20 đến 35 phút tại nội thành Hà Nội. Mọi món ăn đều được đóng hộp giữ nhiệt cẩn thận, tách nước dùng riêng và tặng kèm sốt bơ tỏi, kim chi giòn ngon bạn nhé! 🍜'
+    a: 'Bummi giao nhanh chỉ từ 20 đến 35 phút tại nội thành Hà Nội. Mọi món ăn đều được đóng hộp giữ nhiệt cẩn thận, tách nước dùng riêng và tặng kèm sốt bơ tỏi, kim chi giòn ngon bạn nhé! 🍜'
   },
   {
     q: 'Chọn cấp độ cay thế nào?',
@@ -39,7 +39,7 @@ const FAQ_CHIPS = [
   },
   {
     q: 'Đồ ăn có đảm bảo vệ sinh?',
-    a: 'Quán Ăn Vặt VV cam kết 100% nguyên liệu tươi mới nhập trong ngày: thịt bò Mỹ, tôm mực tươi giòn, rau củ sạch. Đồ chiên sử dụng dầu mới ráo dầu, đạt chuẩn an toàn vệ sinh thực phẩm!'
+    a: 'Bummi cam kết 100% nguyên liệu tươi mới nhập trong ngày: thịt bò Mỹ, tôm mực tươi giòn, rau củ sạch. Đồ chiên sử dụng dầu mới ráo dầu, đạt chuẩn an toàn vệ sinh thực phẩm!'
   },
   {
     q: 'Phí ship & mã giảm giá?',
@@ -55,16 +55,43 @@ const FAQ_CHIPS = [
   },
   {
     q: 'Địa chỉ quán ở đâu?',
-    a: 'Quán Ăn Vặt VV tọa lạc tại 105 Doãn Kế Thiện, Cầu Giấy, Hà Nội. Quán mở cửa đón khách và nhận ship từ 09:00 đến 23:00 tất cả các ngày trong tuần nhé!'
+    a: 'Bummi tọa lạc tại 105 Doãn Kế Thiện, Cầu Giấy, Hà Nội. Quán mở cửa đón khách và nhận ship từ 09:00 đến 23:00 tất cả các ngày trong tuần nhé!'
+  }
+];
+
+const SHOWCASE_FAQ_CHIPS = [
+  {
+    q: 'Chọn cấp độ cay thế nào?',
+    a: 'Quán có 7 cấp độ mỳ cay: Cấp 0 (không cay), Cấp 1 (cay the nhẹ), Cấp 2 (cay vừa chuẩn vị Hàn, được ưa chuộng nhất), Cấp 3 (cay xé lưỡi), Cấp 5-7 (thử thách cực hạn)! 🌶️'
+  },
+  {
+    q: 'Đồ ăn có đảm bảo vệ sinh?',
+    a: 'Bummi cam kết 100% nguyên liệu tươi mới nhập trong ngày: thịt bò Mỹ, tôm mực tươi giòn, rau củ sạch đạt chuẩn an toàn vệ sinh thực phẩm!'
+  },
+  {
+    q: 'Lẩu mini có gì đặc biệt?',
+    a: 'Mỗi phần lẩu mini đều đầy đặn bò Mỹ, hải sản, rau nấm và nước dùng chua cay chuẩn vị Tomyum / Kim chi giòn ngọt.'
+  },
+  {
+    q: 'Khu vực hỗ trợ ở đâu?',
+    a: 'Bummi hoạt động tại khu vực Quận Cầu Giấy, Hà Nội từ 09:00 đến 23:00 tất cả các ngày trong tuần. Bạn có thể bấm mục Liên Hệ để xem thông tin chi tiết nhé!'
   }
 ];
 
 const MASCOT_TIPS = [
-  '🍜 Quán Ăn Vặt VV chào bạn nha! Món ngon đang sẵn sàng nè! 😋',
+  '🍜 Bummi chào bạn nha! Món ngon đang sẵn sàng nè! 😋',
   '⚡ Giao hỏa tốc 20 - 35 phút nóng hổi nội thành Hà Nội!',
   '🌶️ Thử thách Mỳ cay 7 cấp độ và Mỳ trộn phô mai kéo sợi cực đỉnh!',
   '🍲 Lẩu mini mang về: Đầy đặn thịt tôm, tặng kèm bếp cồn tiện lợi!',
   '🎁 Nhập mã ANVATNEW giảm ngay 20.000đ cho đơn đầu tiên!',
+  '🧋 Cậu cần gợi ý món ngon hay cấp độ cay? Chạm vào tớ nhé! 💬'
+];
+
+const SHOWCASE_MASCOT_TIPS = [
+  '🍜 Bummi chào bạn nha! Thực đơn đa dạng đang chờ bạn khám phá! 😋',
+  '🌶️ Khám phá Mỳ cay 7 cấp độ và Mỳ trộn phô mai kéo sợi cực đỉnh!',
+  '🍲 Set Lẩu mini Tomyum & Kim chi đầy đặn thịt tôm tươi ngon!',
+  '❤️ Bấm "Bộ sưu tập" để lưu món ngon yêu thích vào tài khoản của bạn!',
   '🧋 Cậu cần gợi ý món ngon hay cấp độ cay? Chạm vào tớ nhé! 💬'
 ];
 
@@ -73,11 +100,15 @@ export const MascotAssistant: React.FC = () => {
     settings,
     testCuteVoice,
     setIsCartOpen,
+    currentView,
     setCurrentView,
     setAuthModalMode,
     setIsAuthModalOpen,
-    weatherState
+    weatherState,
+    featureFlags
   } = useStore();
+  const isShowcaseMode = !featureFlags.canUseCart;
+  const activeFaqs = isShowcaseMode ? SHOWCASE_FAQ_CHIPS : FAQ_CHIPS;
 
   const [isOpen, setIsOpen] = useState(false);
   // On mobile screens (< 768px), do not auto-show speech bubble to prevent covering hero content
@@ -88,32 +119,45 @@ export const MascotAssistant: React.FC = () => {
 
   // Dynamic Mascot Tips (Includes Real-time Weather Sync from Admin)
   const activeTips = useMemo(() => {
-    const list = [...MASCOT_TIPS];
-    if (weatherState?.condition === 'rain') {
-      list.unshift('🌧️ Hà Nội đang mưa gió, bạn nhớ giữ ấm nha! Quán bọc hộp giữ nhiệt kỹ lưỡng ship nóng tận tay nhé! 🍜');
-    } else if (weatherState?.condition === 'cold') {
-      list.unshift('❄️ Trời Hà Nội đang lạnh, làm tô mỳ cay xì xụp hay nồi lẩu mini nghi ngút khói là ấm bụng ngay nè! 🍲');
-    } else if (weatherState?.condition === 'storm') {
-      list.unshift('⛈️ Ngoài trời đang mưa bão, bạn chỉ cần ở nhà đặt món, shipper quán bọc kín giao an toàn nhé! ⚡');
+    const list = isShowcaseMode ? [...SHOWCASE_MASCOT_TIPS] : [...MASCOT_TIPS];
+    if (!isShowcaseMode) {
+      if (weatherState?.condition === 'rain') {
+        list.unshift('🌧️ Hà Nội đang mưa gió, bạn nhớ giữ ấm nha! Quán bọc hộp giữ nhiệt kỹ lưỡng ship nóng tận tay nhé! 🍜');
+      } else if (weatherState?.condition === 'cold') {
+        list.unshift('❄️ Trời Hà Nội đang lạnh, làm tô mỳ cay xì xụp hay nồi lẩu mini nghi ngút khói là ấm bụng ngay nè! 🍲');
+      } else if (weatherState?.condition === 'storm') {
+        list.unshift('⛈️ Ngoài trời đang mưa bão, bạn chỉ cần ở nhà đặt món, shipper quán bọc kín giao an toàn nhé! ⚡');
+      }
     }
     return list;
-  }, [weatherState?.condition]);
+  }, [weatherState?.condition, isShowcaseMode]);
   const [inputText, setInputText] = useState('');
   const [isAiThinking, setIsAiThinking] = useState(false);
-  const [messages, setMessages] = useState<MascotMessage[]>([
+  const [messages, setMessages] = useState<MascotMessage[]>(() => [
     {
       id: 'msg-1',
       sender: 'mascot',
-      text: 'Chào bạn nha! Mình là Bé Bếp VV 🍜 - Trợ lý của Quán Ăn Vặt VV. Bạn cần mình gợi ý món ngon hot hit, chọn cấp độ mỳ cay hay thông tin ship nóng nè?',
+      text: !featureFlags.canUseCart
+        ? 'Chào bạn nha! Mình là Bé Bếp Bummi 🍜 - Trợ lý của Bummi. Bạn cần mình giới thiệu món ngon, tư vấn cấp độ mỳ cay hay liên hệ hỗ trợ nè?'
+        : 'Chào bạn nha! Mình là Bé Bếp Bummi 🍜 - Trợ lý của Bummi. Bạn cần mình gợi ý món ngon hot hit, chọn cấp độ mỳ cay hay thông tin ship nóng nè?',
       time: 'Vừa xong'
     }
   ]);
 
-  // Initial draggable position (Fixed at exact vertical center on the left edge)
-  const getDefaultPos = () => ({
-    x: 12,
-    y: typeof window !== 'undefined' ? Math.round((window.innerHeight - 80) / 2) : 340,
-  });
+  const getMascotSize = (w: number) => (w >= 640 ? 80 : 64);
+
+  // Initial draggable position (Mid-left safe zone on < 1024px, left-center on Desktop)
+  const getDefaultPos = () => {
+    if (typeof window === 'undefined') return { x: 12, y: 340 };
+    const h = window.innerHeight;
+    const isCompact = window.innerWidth < 1024;
+    return {
+      x: 12,
+      y: isCompact
+        ? Math.max(115, Math.min(Math.round(h * 0.48), h - 235))
+        : Math.max(80, Math.round((h - 80) / 2)),
+    };
+  };
 
   const [pos, setPos] = useState(getDefaultPos);
   const [dimensions, setDimensions] = useState(() => ({
@@ -123,6 +167,7 @@ export const MascotAssistant: React.FC = () => {
   const [isDragging, setIsDragging] = useState(false);
   const isDraggingRef = useRef(false);
   const hasMovedRef = useRef(false);
+  const hasUserMovedRef = useRef(false);
   const lastToggleTimeRef = useRef(0);
   const dragStartRef = useRef({ mouseX: 0, mouseY: 0, initialX: 0, initialY: 0 });
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -134,16 +179,21 @@ export const MascotAssistant: React.FC = () => {
     }
   }, [messages, isOpen]);
 
-  // Keep mascot inside viewport on window resize
+  // Keep mascot cleanly positioned & inside viewport on window resize
   useEffect(() => {
     const handleResize = () => {
       const w = window.innerWidth;
       const h = window.innerHeight;
+      const size = getMascotSize(w);
       setDimensions({ width: w, height: h });
-      setPos((prev) => ({
-        x: Math.max(10, Math.min(prev.x, w - 75)),
-        y: Math.max(65, Math.min(prev.y, h - 85)),
-      }));
+      if (!hasUserMovedRef.current) {
+        setPos(getDefaultPos());
+      } else {
+        setPos((prev) => ({
+          x: Math.max(10, Math.min(prev.x, Math.max(10, w - size - 10))),
+          y: Math.max(70, Math.min(prev.y, Math.max(70, h - size - 90))),
+        }));
+      }
     };
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
@@ -151,8 +201,8 @@ export const MascotAssistant: React.FC = () => {
 
   // Speech bubble cycling: rotates every 14s, visible for 4.5s, hides on page scroll
   useEffect(() => {
-    // Only auto-show tip bubble on desktop to prevent obscuring mobile content
-    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+    // Only auto-show tip bubble on desktop (>=768px) and NOT on Customer Portal
+    if (typeof window !== 'undefined' && (window.innerWidth < 768 || (currentView as string) === 'customer')) {
       setShowBubble(false);
       return;
     }
@@ -162,7 +212,7 @@ export const MascotAssistant: React.FC = () => {
     }, 4500);
 
     const cycleInterval = setInterval(() => {
-      if (!isOpen && (typeof window === 'undefined' || window.innerWidth >= 768)) {
+      if (!isOpen && (currentView as string) !== 'customer' && (typeof window === 'undefined' || window.innerWidth >= 768)) {
         setTipIndex((prev) => (prev + 1) % activeTips.length);
         setShowBubble(true);
         if (hideTimer) clearTimeout(hideTimer);
@@ -182,7 +232,7 @@ export const MascotAssistant: React.FC = () => {
       clearInterval(cycleInterval);
       window.removeEventListener('scroll', handleScroll);
     };
-  }, [isOpen]);
+  }, [isOpen, currentView]);
 
   // Pointer drag event handler (Compatible with Mouse & Touch, matching phototiinlove)
   const handlePointerDown = (e: React.PointerEvent) => {
@@ -206,10 +256,12 @@ export const MascotAssistant: React.FC = () => {
 
       if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
         hasMovedRef.current = true;
+        hasUserMovedRef.current = true;
       }
 
-      const newX = Math.max(10, Math.min(window.innerWidth - 75, dragStartRef.current.initialX + dx));
-      const newY = Math.max(65, Math.min(window.innerHeight - 85, dragStartRef.current.initialY + dy));
+      const size = getMascotSize(window.innerWidth);
+      const newX = Math.max(10, Math.min(window.innerWidth - size - 10, dragStartRef.current.initialX + dx));
+      const newY = Math.max(70, Math.min(window.innerHeight - size - 90, dragStartRef.current.initialY + dy));
       setPos({ x: newX, y: newY });
     };
 
@@ -268,9 +320,9 @@ export const MascotAssistant: React.FC = () => {
       if (!replyText && settings?.geminiApiKey) {
         setIsAiThinking(true);
         try {
-          const systemPrompt = `Bạn là Bé Vui Vẻ 🍜 - Trợ lý ẩm thực AI siêu sành ăn, thân thiện và am hiểu tường tận về các món ăn vặt giới trẻ của "Quán Ăn Vặt VV" (Hà Nội, Hotline/Zalo: ${settings.hotline || '0906.721.442'}, Địa chỉ: ${settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội'}).
+          const systemPrompt = `Bạn là Bé Vui Vẻ 🍜 - Trợ lý ẩm thực AI siêu sành ăn, thân thiện và am hiểu tường tận về các món ăn vặt giới trẻ của "Bummi" (Hà Nội, Hotline/Zalo: ${settings.hotline || '0906.721.442'}, Địa chỉ: ${settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội'}).
 Đặc điểm trả lời của Bé Vui Vẻ:
-- Xưng hô trẻ trung, nhiệt tình: "Bé Vui Vẻ chào bạn nè 🍜", "Ăn Vặt VV xin chào bạn nha!", dùng emoji đồ ăn hấp dẫn (🍜, 🥘, 🍢, 🧋, 🌶️).
+- Xưng hô trẻ trung, nhiệt tình: "Bé Vui Vẻ chào bạn nè 🍜", "Bummi xin chào bạn nha!", dùng emoji đồ ăn hấp dẫn (🍜, 🥘, 🍢, 🧋, 🌶️).
 - Am hiểu món ăn: Mỳ cay 7 cấp độ (từ cấp 0 đến cấp 7), Mỳ trộn Indomie phô mai trứng lòng đào, Lẩu mini mang về (Lẩu Thái Tomyum, Lẩu Kim Chi), Chân gà sả tắc, Nem chua rán, Bánh tráng trộn sốt bơ, Trà đào cam sả, Trà sữa trân châu.
 - Tư vấn chọn cấp độ cay phù hợp khẩu vị khách (Cấp 1-2 cho bạn ăn cay vừa, Cấp 3-5 cho cao thủ ăn cay).
 - Gợi ý combo tiết kiệm cho nhóm bạn, cặp đôi, liên hoan lớp/văn phòng.
@@ -323,7 +375,7 @@ export const MascotAssistant: React.FC = () => {
 
       if (!replyText) {
         const lower = questionText.toLowerCase();
-        const matchedFaq = FAQ_CHIPS.find((f) =>
+        const matchedFaq = activeFaqs.find((f) =>
           lower.includes(f.q.toLowerCase().slice(0, 8)) ||
           (lower.includes('ship') && f.q.includes('ship')) ||
           (lower.includes('giao') && f.q.includes('bao lâu')) ||
@@ -337,11 +389,15 @@ export const MascotAssistant: React.FC = () => {
         if (matchedFaq) {
           replyText = matchedFaq.a;
         } else if (lower.includes('giá') || lower.includes('bao nhiêu')) {
-          replyText = 'Món ăn tại Quán Ăn Vặt VV có mức giá học sinh - sinh viên cực kỳ hợp lý chỉ từ 28.000đ đến 159.000đ cho các set lẩu mini mang về và combo nhóm bạn. Bạn có thể xem thực đơn chi tiết ngay trên web nha! 🍜';
+          replyText = 'Món ăn tại Bummi có mức giá học sinh - sinh viên cực kỳ hợp lý chỉ từ 28.000đ đến 159.000đ cho các set lẩu mini và combo nhóm bạn. Bạn có thể xem thực đơn chi tiết ngay trên web nha! 🍜';
         } else if (lower.includes('hotline') || lower.includes('liên hệ') || lower.includes('sđt') || lower.includes('zalo')) {
-          replyText = `Hotline và Zalo đặt món hỏa tốc của quán là: ${settings.hotline}. Bạn có thể bấm gọi ngay hoặc nhắn tin để quán chuẩn bị món nóng hổi giao ngay nha!`;
+          replyText = isShowcaseMode
+            ? `Hotline và Zalo tư vấn của Bummi là: ${settings.hotline}. Bạn có thể bấm gọi ngay hoặc ghé mục Liên Hệ để được quán hỗ trợ nhé!`
+            : `Hotline và Zalo đặt món hỏa tốc của quán là: ${settings.hotline}. Bạn có thể bấm gọi ngay hoặc nhắn tin để quán chuẩn bị món nóng hổi giao ngay nha!`;
         } else {
-          replyText = `Cảm ơn bạn đã hỏi nè! Bé Vui Vẻ ghi nhận câu hỏi "${questionText}". Quán Ăn Vặt VV luôn sẵn sàng phục vụ món ngon nóng hổi và ship nhanh qua Hotline: ${settings.hotline} nha! 🍜`;
+          replyText = isShowcaseMode
+            ? `Cảm ơn bạn đã hỏi nè! Bé Bếp Bummi ghi nhận câu hỏi "${questionText}". Bạn có thể xem thực đơn hoặc liên hệ quán qua Hotline: ${settings.hotline} nha! 🍜`
+            : `Cảm ơn bạn đã hỏi nè! Bé Vui Vẻ ghi nhận câu hỏi "${questionText}". Bummi luôn sẵn sàng phục vụ món ngon nóng hổi và ship nhanh qua Hotline: ${settings.hotline} nha! 🍜`;
         }
       }
 
@@ -410,7 +466,7 @@ export const MascotAssistant: React.FC = () => {
         onClick={handleMascotClick}
       >
         {/* Floating Greeting Speech Bubble (Dynamic Left / Right depending on screen position) */}
-        {!isOpen && showBubble && (
+        {!isOpen && showBubble && (currentView as string) !== 'customer' && (
           <div
             onClick={handleMascotClick}
             className={`absolute top-1/2 -translate-y-1/2 w-64 p-3 rounded-2xl bg-white/95 backdrop-blur-xl border border-emerald-300 shadow-xl text-xs text-slate-800 cursor-pointer animate-in fade-in zoom-in-95 duration-200 group hover:border-emerald-500 z-10 ${
@@ -428,7 +484,7 @@ export const MascotAssistant: React.FC = () => {
             </button>
             <div className="flex items-center gap-1 text-[11px] font-bold text-orange-800 mb-0.5">
               <Sparkles className="w-3.5 h-3.5 text-amber-500 animate-spin-slow" />
-              <span>Bé Bếp VV</span>
+              <span>Bé Bếp Bummi</span>
             </div>
             <p className="text-[11px] text-slate-700 leading-snug">
               {activeTips[tipIndex % activeTips.length]}
@@ -449,7 +505,7 @@ export const MascotAssistant: React.FC = () => {
         <div
           onClick={handleMascotClick}
           className="relative group cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
-          title="Trợ lý ảo Quán Ăn Vặt VV (Bấm để trò chuyện)"
+          title="Trợ lý ảo Bummi (Bấm để trò chuyện)"
         >
           {/* Always display the transparent mascot logo with dynamic buoyant floating & swaying animation */}
           <div className="relative w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center select-none animate-mascot-float">
@@ -458,7 +514,7 @@ export const MascotAssistant: React.FC = () => {
               onError={(e) => {
                 (e.currentTarget as HTMLImageElement).src = '/images/mascot/mascot-1.webp';
               }}
-              alt="Linh vật AI Quán Ăn Vặt VV"
+              alt="Linh vật AI Bummi"
               className={`w-full h-full object-contain pointer-events-none filter drop-shadow-[0_6px_16px_rgba(234,88,12,0.28)] transition-all duration-300 ${
                 isOpen ? 'scale-105 drop-shadow-[0_8px_20px_rgba(234,88,12,0.45)]' : ''
               }`}
@@ -513,13 +569,13 @@ export const MascotAssistant: React.FC = () => {
                     onError={(e) => {
                       (e.currentTarget as HTMLImageElement).src = '/images/mascot/mascot-1.webp';
                     }}
-                    alt="Bé Bếp VV"
+                    alt="Bé Bếp Bummi"
                     className="w-7 h-7 object-contain"
                   />
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <h3 className="font-bold text-sm">Bé Bếp VV Trợ Lý Ảo</h3>
+                    <h3 className="font-bold text-sm">Bé Bếp Bummi Trợ Lý Ảo</h3>
                     <span className="text-[9px] font-black bg-white text-orange-800 px-1.5 py-0.2 rounded-full flex items-center gap-0.5">
                       {settings.geminiApiKey ? <Sparkles className="w-2.5 h-2.5 text-purple-600" /> : null}
                       <span>{settings.geminiApiKey ? 'Gemini AI' : 'AI 24/7'}</span>
@@ -527,14 +583,14 @@ export const MascotAssistant: React.FC = () => {
                   </div>
                   <p className="text-[10px] text-orange-100 flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse" />
-                    <span>Tư vấn món ngon &amp; dịch vụ giao nhanh</span>
+                    <span>{isShowcaseMode ? 'Giới thiệu thực đơn & tư vấn món ngon' : 'Tư vấn món ngon & dịch vụ giao nhanh'}</span>
                   </p>
                 </div>
               </div>
 
                 <div className="flex items-center gap-1">
                   <button
-                    onClick={() => testCuteVoice('Chào bạn nha! Mình là trợ lý AI của Quán Ăn Vặt VV đây nè!')}
+                    onClick={() => testCuteVoice('Chào bạn nha! Mình là trợ lý AI của Bummi đây nè!')}
                     className="p-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/20 transition-colors"
                     title="Nghe thử giọng đọc AI"
                   >
@@ -556,7 +612,7 @@ export const MascotAssistant: React.FC = () => {
                   <HelpCircle className="w-3 h-3 text-orange-600" />
                   <span>Hỏi nhanh:</span>
                 </span>
-                {FAQ_CHIPS.map((chip, idx) => (
+                {activeFaqs.map((chip, idx) => (
                   <button
                     key={idx}
                     onClick={() => handleSendQuestion(chip.q, chip.a)}
@@ -578,7 +634,7 @@ export const MascotAssistant: React.FC = () => {
                 >
                   {msg.sender === 'mascot' && (
                     <div className="w-7 h-7 rounded-full bg-orange-50 text-orange-800 flex items-center justify-center shrink-0 shadow-xs border border-orange-200 overflow-hidden">
-                      <img src={settings.mascotImageUrl || '/images/mascot/mascot-1.webp'} alt="Bé Bếp VV" className="w-5 h-5 object-contain" />
+                      <img src={settings.mascotImageUrl || '/images/mascot/mascot-1.webp'} alt="Bé Bếp Bummi" className="w-5 h-5 object-contain" />
                     </div>
                   )}
 
@@ -613,11 +669,11 @@ export const MascotAssistant: React.FC = () => {
               {isAiThinking && (
                 <div className="flex gap-2 items-start justify-start animate-in fade-in duration-200">
                   <div className="w-7 h-7 rounded-full bg-orange-50 text-orange-800 flex items-center justify-center shrink-0 shadow-xs border border-orange-200 overflow-hidden">
-                    <img src={settings.mascotImageUrl || '/images/mascot/mascot-1.webp'} alt="Bé Bếp VV" className="w-5 h-5 object-contain" />
+                    <img src={settings.mascotImageUrl || '/images/mascot/mascot-1.webp'} alt="Bé Bếp Bummi" className="w-5 h-5 object-contain" />
                   </div>
                   <div className="p-2.5 px-3.5 rounded-2xl bg-white/95 text-orange-950 rounded-tl-none border border-orange-200 shadow-2xs flex items-center gap-2 text-xs">
                     <Sparkles className="w-3.5 h-3.5 text-orange-600 animate-spin" />
-                    <span className="font-medium text-[11px]">Bé Bếp VV đang suy nghĩ câu trả lời cho bạn nè...</span>
+                    <span className="font-medium text-[11px]">Bé Bếp Bummi đang suy nghĩ câu trả lời cho bạn nè...</span>
                   </div>
                 </div>
               )}
@@ -634,7 +690,7 @@ export const MascotAssistant: React.FC = () => {
             >
               <input
                 type="text"
-                placeholder="Hỏi Bé Bếp VV về mỳ cay, lẩu mini, ship hàng..."
+                placeholder="Hỏi Bé Bếp Bummi về mỳ cay, lẩu mini, ship hàng..."
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
                 className="glass-input flex-1 text-xs py-2 px-3 rounded-xl"

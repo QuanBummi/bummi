@@ -13,7 +13,8 @@ import {
   Flower2,
   UtensilsCrossed,
   Layout,
-  Globe
+  Globe,
+  ArrowLeft
 } from 'lucide-react';
 import { useStore } from '../../../context/StoreContext';
 import { applyTheme } from '../../../utils/themeEngine';
@@ -46,20 +47,32 @@ export interface BrandingData {
 
 const PRESET_FLORAL_CORNERS = [
   {
-    id: 'rose-peony',
-    name: '🌹 Hoa Hồng & Mẫu Đơn Pastel (Mặc định)',
-    url: '/images/floral/floral-corner-rose-peony.webp',
-    desc: 'Quý phái, thanh lịch, tạo cảm giác sang trọng hoàng gia'
+    id: 'mascot-2',
+    name: '🌟 Bé Bếp Rạng Rỡ (Góc Trái - Hướng Phải)',
+    url: '/images/mascot/mascot-2.webp',
+    desc: 'Linh vật bé bếp rạng rỡ, hướng mặt tự nhiên sang phải nhìn vào tiêu đề'
   },
   {
-    id: 'peach-lisianthus',
-    name: '🌸 Cát Tường & Đào Mơ Dịu Dàng',
-    url: '/images/floral/floral-corner-peach-lisianthus.webp',
-    desc: 'Mềm mại, ấm áp, tone pastel nữ tính ngọt ngào'
+    id: 'mascot-3-flipped',
+    name: '⚡ Bé Bếp Năng Động (Góc Phải - Lật Trái)',
+    url: '/images/mascot/mascot-3-flipped.webp',
+    desc: 'Linh vật lật mặt sang trái trên file ảnh để cùng nhìn hướng vào tiêu đề'
+  },
+  {
+    id: 'mascot-3',
+    name: '⚡ Bé Bếp Năng Động (Gốc - Hướng Phải)',
+    url: '/images/mascot/mascot-3.webp',
+    desc: 'Linh vật bé bếp năng động nguyên bản hướng phải'
+  },
+  {
+    id: 'mascot-1',
+    name: '🥖 Bé Bếp Bánh Mì (Linh vật nổi)',
+    url: '/images/mascot/mascot-1.webp',
+    desc: 'Linh vật chuẩn Bummi (bé cầm bánh mì giơ ngón cái)'
   },
   {
     id: 'none',
-    name: '🚫 Không hiển thị hoa góc (Tối giản)',
+    name: '🚫 Không hiển thị họa tiết góc (Tối giản)',
     url: '',
     desc: 'Giao diện phẳng tinh gọn theo phong cách Modern Minimalist'
   }
@@ -167,11 +180,11 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
       try {
         const parsed = JSON.parse(saved);
         return {
-          brandName: parsed.brandName || settings?.name || 'Quán Ăn Vặt VV',
+          brandName: parsed.brandName || settings?.name || 'Bummi',
           tagline: parsed.tagline || settings?.tagline || settings?.slogan || 'Món Ngon Giới Trẻ • Mỳ Cay & Lẩu Mini Ship Nóng',
-          logoHorizontalUrl: parsed.logoHorizontalUrl || parsed.logoUrl || settings?.logoHorizontalUrl || '/logo.png',
-          logoVerticalUrl: parsed.logoVerticalUrl || settings?.logoVerticalUrl || '/logo.png',
-          faviconUrl: parsed.faviconUrl || parsed.miniLogoUrl || settings?.faviconUrl || '/logo.png',
+          logoHorizontalUrl: parsed.logoHorizontalUrl || parsed.logoUrl || settings?.logoHorizontalUrl || '/bummi-logo.svg',
+          logoVerticalUrl: parsed.logoVerticalUrl || settings?.logoVerticalUrl || '/bummi-logo.svg',
+          faviconUrl: parsed.faviconUrl || parsed.miniLogoUrl || settings?.faviconUrl || '/bummi-icon.svg',
           floralCornerTopImage: parsed.floralCornerTopImage || settings?.floralCornerTopImage || '',
           floralCornerTopLeftImage: parsed.floralCornerTopLeftImage || settings?.floralCornerTopLeftImage || '',
           floralCornerTopRightImage: parsed.floralCornerTopRightImage || settings?.floralCornerTopRightImage || '',
@@ -187,11 +200,11 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
       } catch {}
     }
     return {
-      brandName: settings?.name || 'Quán Ăn Vặt VV',
+      brandName: settings?.name || 'Bummi',
       tagline: settings?.tagline || settings?.slogan || 'Món Ngon Giới Trẻ • Mỳ Cay & Lẩu Mini Ship Nóng',
-      logoHorizontalUrl: settings?.logoHorizontalUrl || '/logo.png',
-      logoVerticalUrl: settings?.logoVerticalUrl || '/logo.png',
-      faviconUrl: settings?.faviconUrl || '/logo.png',
+      logoHorizontalUrl: settings?.logoHorizontalUrl || '/bummi-logo.svg',
+      logoVerticalUrl: settings?.logoVerticalUrl || '/bummi-logo.svg',
+      faviconUrl: settings?.faviconUrl || '/bummi-icon.svg',
       floralCornerTopImage: settings?.floralCornerTopImage || '',
       floralCornerTopLeftImage: settings?.floralCornerTopLeftImage || '',
       floralCornerTopRightImage: settings?.floralCornerTopRightImage || '',
@@ -206,7 +219,7 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
 
   const [saving, setSaving] = useState(false);
   const [activeFloralTab, setActiveFloralTab] = useState<'both' | 'left' | 'right'>('both');
-  const [demoText, setDemoText] = useState('Quán Ăn Vặt VV - Món Ngon Giới Trẻ');
+  const [demoText, setDemoText] = useState('Bummi - Món Ngon Giới Trẻ');
 
   // Apply font to DOM dynamically for preview
   const applyFont = (fontFamily: string, customDataUrl?: string, customName?: string) => {
@@ -416,11 +429,11 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
 
   const handleResetDefaults = () => {
     const def: BrandingData = {
-      brandName: 'Quán Ăn Vặt VV',
+      brandName: 'Bummi',
       tagline: 'Món Ngon Giới Trẻ • Mỳ Cay & Lẩu Mini Ship Nóng',
-      logoHorizontalUrl: '/logo.png',
-      logoVerticalUrl: '/logo.png',
-      faviconUrl: '/logo.png',
+      logoHorizontalUrl: '/bummi-logo.svg',
+      logoVerticalUrl: '/bummi-logo.svg',
+      faviconUrl: '/bummi-icon.svg',
       floralCornerTopImage: '',
       floralCornerTopLeftImage: '',
       floralCornerTopRightImage: '',
@@ -469,9 +482,17 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
 
   return (
     <div className="space-y-6 animate-in fade-in duration-200 select-none pb-4">
-      {/* 1. Header chuẩn PhotoTiinLove */}
+      {/* 1. Header chuẩn có nút Trở về */}
       <div className="relative flex items-center justify-between min-h-[44px] pb-3 border-b border-slate-200/80">
-        <div className="w-10 sm:w-28 shrink-0" />
+        <button
+          type="button"
+          onClick={onBackToDashboard}
+          className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-orange-50 text-slate-600 hover:text-orange-700 flex items-center justify-center border border-slate-200/80 transition-all cursor-pointer shrink-0 shadow-2xs"
+          title="Trở về Bàn làm việc"
+          aria-label="Trở về Bàn làm việc"
+        >
+          <ArrowLeft className="w-4 h-4" />
+        </button>
         <div className="text-center mx-auto px-2">
           <small className="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
             NHẬN DIỆN THƯƠNG HIỆU &amp; CMS
@@ -571,7 +592,7 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
                 value={draft.brandName}
                 onChange={(e) => setDraft({ ...draft, brandName: e.target.value })}
                 className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-orange-500 focus:outline-none text-xs font-medium"
-                placeholder="Quán Ăn Vặt VV"
+                placeholder="Bummi"
               />
             </div>
 
@@ -777,12 +798,12 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
                   type="text"
                   value={demoText}
                   onChange={(e) => setDemoText(e.target.value)}
-                  placeholder="Ví dụ: Quán Ăn Vặt VV - Món Ngon Cầu Giấy"
+                  placeholder="Ví dụ: Bummi - Món Ngon Cầu Giấy"
                   className="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-200 focus:border-sky-500 focus:outline-none bg-slate-50/80 font-medium text-slate-800"
                 />
                 <button
                   type="button"
-                  onClick={() => setDemoText('Quán Ăn Vặt VV - Món Ngon Giới Trẻ')}
+                  onClick={() => setDemoText('Bummi - Món Ngon Giới Trẻ')}
                   className="px-3 py-2 text-[11px] rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 font-bold shrink-0 transition-colors cursor-pointer"
                 >
                   Mặc định
@@ -936,7 +957,7 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
 
             {/* Center title demo */}
             <div className="text-center px-2">
-              <span className="text-[10px] uppercase font-extrabold tracking-wider text-orange-700 block">Quán Ăn Vặt VV</span>
+              <span className="text-[10px] uppercase font-extrabold tracking-wider text-orange-700 block">Bummi</span>
               <span className="text-xs sm:text-sm font-bold text-slate-800" style={{ fontFamily: draft.fontFamily }}>
                 Mẫu Xem Trước Góc Đầu Trang
               </span>
@@ -983,7 +1004,7 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <label className="block text-[11px] text-slate-700 font-bold">
-                Chọn Mẫu Hoa Cho {activeFloralTab === 'both' ? 'Cả 2 Bên (Đối Xứng)' : activeFloralTab === 'left' ? 'Góc Trên Bên Trái' : 'Góc Trên Bên Phải'}:
+                Chọn Họa Tiết/Linh Vật Cho {activeFloralTab === 'both' ? 'Cả 2 Bên (Đối Xứng)' : activeFloralTab === 'left' ? 'Góc Trên Bên Trái' : 'Góc Trên Bên Phải'}:
               </label>
               {activeFloralTab !== 'both' && (
                 <button

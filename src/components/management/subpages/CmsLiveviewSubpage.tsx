@@ -133,7 +133,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
   showToast,
   title = 'Trình Quản Lý Giao Diện & Live Webview'
 }) => {
-  const { settings, updateSettings } = useStore();
+  const { settings, updateSettings, products } = useStore();
   // Navigation & Workspace State
   const [selectedPage, setSelectedPage] = useState<CmsPageId>('home');
   const [desktopWorkspaceOpen, setDesktopWorkspaceOpen] = useState(false);
@@ -163,16 +163,16 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
 
   const [draftAbout, setDraftAbout] = useState({
     badge: 'CÂU CHUYỆN THƯƠNG HIỆU',
-    title: 'Quán Ăn Vặt VV - Hương Vị Đậm Đà Khó Quên',
+    title: 'Bummi - Hương Vị Đậm Đà Khó Quên',
     subtitle: 'Từng món ăn được chế biến nóng hổi, nguyên liệu tươi sạch, trọn vẹn hương vị ăn vặt giới trẻ',
-    floristBadge: 'ĐỘI NGŨ ĐẦU BẾP',
-    floristTitle: 'Bếp Trưởng Tâm Huyết',
-    floristSubtitle: 'Chế biến theo công thức độc quyền, sốt cay tê kích thích vị giác'
+    floristBadge: 'TÂM HUYẾT BẾP NHỎ',
+    floristTitle: 'Chế Biến Tỉ Mỉ Từng Phần',
+    floristSubtitle: 'Tự tay chuẩn bị nguyên liệu sạch mỗi ngày, nước sốt đậm đà chuẩn vị'
   });
 
   const [draftContact, setDraftContact] = useState({
-    badge: 'KẾT NỐI VỚI QUÁN ĂN VẶT VV',
-    title: 'Cửa Hàng Ăn Vặt & Bếp Giao Nóng Hỏa Tốc',
+    badge: 'KẾT NỐI VỚI BUMMI',
+    title: 'Bummi - Lẩu, Mỳ Cay & Ăn Vặt Hà Nội',
     hotline: '0906.721.442',
     address: '105 Doãn Kế Thiện, Mai Dịch, Cầu Giấy, Hà Nội',
     openingHours: '09:00 - 23:00 (Mở cửa tất cả các ngày)',
@@ -180,18 +180,18 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
   });
 
   const [draftFooter, setDraftFooter] = useState({
-    brandName: 'Quán Ăn Vặt VV - Món Ngon Nóng Hổi',
+    brandName: 'Bummi - Món Ngon Nóng Hổi',
     slogan: 'Mỳ cay, mỳ trộn, lẩu mini, trà trái cây - Giao hỏa tốc 15 - 35 phút',
     hotlineText: 'Hotline CSKH: 0906.721.442',
-    copyright: '© 2026 Quán Ăn Vặt VV. Bản quyền thuộc về Quán Ăn Vặt VV.'
+    copyright: '© 2026 Bummi. Bản quyền thuộc về Bummi.'
   });
 
   const [draftBranding, setDraftBranding] = useState({
-    brandName: 'Quán Ăn Vặt VV',
+    brandName: 'Bummi',
     brandSlogan: 'Ăn vặt thả ga - Đậm đà chuẩn vị',
     primaryColor: '#ea580c',
     accentColor: '#f59e0b',
-    mascotName: 'Bé Bếp VV 🍜'
+    mascotName: 'Bé Bếp Bummi 🍜'
   });
 
   // Section Visibility Map
@@ -257,7 +257,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
       key: 'about',
       label: 'Giới Thiệu Quán Ăn (About)',
       icon: '🏮',
-      description: 'Câu chuyện thương hiệu Quán Ăn Vặt VV, tâm huyết đầu bếp và tiêu chuẩn nguyên liệu sạch',
+      description: 'Câu chuyện thương hiệu Bummi, tâm huyết đầu bếp và tiêu chuẩn nguyên liệu sạch',
       itemCount: 2
     },
     {
@@ -278,7 +278,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
       key: 'branding',
       label: 'Nhận Diện Thương Hiệu (Branding)',
       icon: '🎨',
-      description: 'Tên thương hiệu, slogan quán ăn, màu sắc nhận diện và linh vật Bé Bếp VV 🍜',
+      description: 'Tên thương hiệu, slogan quán ăn, màu sắc nhận diện và linh vật Bé Bếp Bummi 🍜',
       itemCount: 2
     }
   ];
@@ -306,7 +306,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
       { id: 'articlesList', label: 'Danh Sách Bài Viết Ẩm Thực', icon: '📖' }
     ],
     about: [
-      { id: 'aboutStory', label: 'Câu Chuyện Quán Ăn Vặt VV', icon: '🏮' },
+      { id: 'aboutStory', label: 'Câu Chuyện Bummi', icon: '🏮' },
       { id: 'aboutFlorist', label: 'Đội Ngũ Bếp Trưởng Tâm Huyết', icon: '🍳' }
     ],
     contact: [
@@ -319,7 +319,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
     ],
     branding: [
       { id: 'brandIdentity', label: 'Tên Thương Hiệu & Slogan Quán', icon: '🏷️' },
-      { id: 'brandMascot', label: 'Linh Vật Bé Bếp VV 🍜', icon: '🍳' }
+      { id: 'brandMascot', label: 'Linh Vật Bé Bếp Bummi 🍜', icon: '🍳' }
     ]
   };
 
@@ -435,22 +435,22 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
               >
                 <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-emerald-800 via-teal-900 to-slate-900 text-white p-6 sm:p-10 shadow-md">
                   <div className="relative z-10 max-w-xl space-y-3">
-                    <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                      {draftHero.badge || 'Tiệm Hoa Tươi Nghệ Thuật V&V Florielle'}
+                    <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-500/20 text-orange-300 border border-orange-400/30">
+                      {draftHero.badge || 'Bummi - Hà Nội'}
                     </span>
                     <h2 className="text-2xl sm:text-3xl font-extrabold leading-tight text-white">
-                      {draftHero.title || 'Hoa Tươi Thiết Kế - Trao Cảm Xúc Yêu Thương'}
+                      {draftHero.title || 'Món Ngon Đậm Vị - Ăn Vặt Cực Mê'}
                     </h2>
                     <p className="text-sm text-emerald-100/90 leading-relaxed">
                       {draftHero.subtitle ||
-                        'Mỗi bó hoa là một tác phẩm nghệ thuật, chọn lọc từ nguồn hoa tươi loại 1 tuyển chọn mỗi sáng và hoa nhập khẩu cao cấp.'}
+                        'Mỗi món ăn là sự tâm huyết của đầu bếp, chế biến nóng hổi từ nguồn nguyên liệu tươi ngon chuẩn vị mỗi ngày.'}
                     </p>
                     <div className="pt-2 flex flex-wrap gap-2.5">
                       <button
                         type="button"
-                        className="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-emerald-500 text-white shadow-lg shadow-emerald-500/30"
+                        className="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-orange-500 text-white shadow-lg shadow-orange-500/30"
                       >
-                        {draftHero.ctaText || 'Khám Phá Mẫu Hoa Ngay'}
+                        {draftHero.ctaText || 'Khám Phá Món Ngon Ngay'}
                       </button>
                     </div>
                   </div>
@@ -472,16 +472,16 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
               <CmsPreviewTarget
                 editor={previewEditor}
                 target="categories"
-                label="6 Dịp Tặng Hoa Phổ Biến (Bấm để sửa)"
+                label="Danh Mục Món Ăn (Bấm để sửa)"
               >
                 <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-100 shadow-xs space-y-3">
                   <div className="flex items-center justify-between">
                     <div>
                       <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
-                        DANH MỤC HOA THEO DỊP
+                        DANH MỤC MÓN NGON THEO SỞ THÍCH
                       </span>
                       <h3 className="text-base font-bold text-slate-800">
-                        Chọn Hoa Phù Hợp Với Khoảnh Khắc Của Bạn
+                        Chọn Món Phù Hợp Với Khẩu Vị Của Bạn
                       </h3>
                     </div>
                     <span className="text-xs text-slate-400">6 danh mục</span>
@@ -521,25 +521,33 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
                   <div className="flex items-center justify-between">
                     <div>
                       <span className="text-[11px] font-bold uppercase tracking-wider text-rose-600">
-                        HOA TƯƠI ĐƯỢC YÊU THÍCH NHẤT
+                        MÓN ĂN ĐƯỢC YÊU THÍCH NHẤT
                       </span>
-                      <h3 className="text-base font-bold text-slate-800">Mẫu Hoa Bestseller Tiệm</h3>
+                      <h3 className="text-base font-bold text-slate-800">Món Ăn Bestseller Của Quán</h3>
                     </div>
                     <span className="text-xs text-emerald-600 font-medium">Xem tất cả ›</span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                    {[1, 2, 3, 4].map((i) => (
+                    {(products && products.length > 0 ? products.slice(0, 4) : []).map((prod) => (
                       <div
-                        key={i}
+                        key={prod.id}
                         className="p-2 rounded-xl border border-slate-100 bg-slate-50/40 space-y-1.5"
                       >
-                        <div className="aspect-square rounded-lg bg-pink-100/50 flex items-center justify-center text-pink-400 font-bold text-xs">
-                          Mẫu Hoa #{i}
+                        <div className="aspect-square rounded-lg bg-orange-100/40 overflow-hidden">
+                          {prod.imageUrl ? (
+                            <img src={prod.imageUrl} alt={prod.name} className="w-full h-full object-cover" />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center text-orange-600 font-bold text-xs">
+                              {prod.name}
+                            </div>
+                          )}
                         </div>
                         <p className="text-xs font-bold text-slate-700 truncate">
-                          Bó Hoa Thiết Kế VIP #{i}
+                          {prod.name}
                         </p>
-                        <p className="text-xs font-extrabold text-emerald-700">850.000₫</p>
+                        <p className="text-xs font-extrabold text-emerald-700">
+                          {new Intl.NumberFormat('vi-VN').format(prod.price)}₫
+                        </p>
                       </div>
                     ))}
                   </div>
@@ -593,7 +601,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
               <CmsPreviewTarget
                 editor={previewEditor}
                 target="trustBadges"
-                label="Cam Kết Hoa Tươi 3 Giờ & Freeship (Bấm để sửa)"
+                label="Cam Kết Món Nóng Hổi & Giao Siêu Tốc (Bấm để sửa)"
               >
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3.5 rounded-2xl bg-emerald-50/50 border border-emerald-100">
                   <div className="text-center p-2">
@@ -602,9 +610,9 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
                     <p className="text-[10px] text-emerald-700">Nội thành Hà Nội</p>
                   </div>
                   <div className="text-center p-2">
-                    <p className="text-base">🌸</p>
-                    <p className="font-bold text-xs text-emerald-950 mt-1">Hoa Tươi Trong Ngày</p>
-                    <p className="text-[10px] text-emerald-700">Đổi trả 100% nếu héo</p>
+                    <p className="text-base">🍜</p>
+                    <p className="font-bold text-xs text-emerald-950 mt-1">Nóng Hổi Mỗi Ngày</p>
+                    <p className="text-[10px] text-emerald-700">Chế biến ngay khi nhận đơn</p>
                   </div>
                   <div className="text-center p-2">
                     <p className="text-base">📸</p>
@@ -628,29 +636,29 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
             <CmsPreviewTarget
               editor={previewEditor}
               target="productsHeader"
-              label="Tiêu Đề & Bảng Giá Mẫu Hoa (Bấm để sửa)"
+              label="Tiêu Đề & Bảng Giá Thực Đơn (Bấm để sửa)"
             >
               <div className="p-6 rounded-2xl bg-emerald-900 text-white space-y-2">
                 <span className="text-xs uppercase tracking-wider text-emerald-300 font-bold">
-                  BỘ SƯU TẬP HOA TƯƠI THIẾT KẾ
+                  THỰC ĐƠN MÓN NGON NÓNG HỔI
                 </span>
-                <h2 className="text-2xl font-bold">Khám Phá Các Mẫu Hoa Tươi Mới Nhất</h2>
+                <h2 className="text-2xl font-bold">Khám Phá Các Món Ăn Mới Nhất</h2>
                 <p className="text-xs text-emerald-100">
-                  Phân loại theo từng phong cách, gam màu pastel và mức giá minh bạch.
+                  Phân loại theo từng khẩu vị, độ cay tê và mức giá học sinh sinh viên minh bạch.
                 </p>
               </div>
             </CmsPreviewTarget>
             <CmsPreviewTarget
               editor={previewEditor}
               target="categoriesFilter"
-              label="Thanh Phân Loại Dịp Tặng Hoa (Bấm để sửa)"
+              label="Thanh Phân Loại Món Ăn (Bấm để sửa)"
             >
               <div className="flex gap-2 overflow-x-auto p-2 bg-white rounded-xl border border-slate-200">
                 <button
                   type="button"
                   className="px-3 py-1.5 rounded-lg bg-emerald-700 text-white font-bold text-xs shrink-0"
                 >
-                  Tất Cả Mẫu Hoa
+                  Tất Cả Món Ăn
                 </button>
                 {draftCategories.map((c) => (
                   <button
@@ -672,7 +680,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
             <CmsPreviewTarget
               editor={previewEditor}
               target="servicesIntro"
-              label="Giới Thiệu Dịch Vụ Thiết Kế Hoa (Bấm để sửa)"
+              label="Giới Thiệu Dịch Vụ Ẩm Thực (Bấm để sửa)"
             >
               <div className="p-6 rounded-2xl bg-white border border-slate-200 space-y-2 shadow-xs">
                 <span className="text-xs font-bold text-emerald-700 uppercase">
@@ -685,15 +693,15 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
             <CmsPreviewTarget
               editor={previewEditor}
               target="servicesWedding"
-              label="Gói Hoa Cưới & Tiệc Sang Trọng (Bấm để sửa)"
+              label="Combo Tiệc Sinh Nhật & Liên Hoan (Bấm để sửa)"
             >
-              <div className="p-6 rounded-2xl bg-pink-50/60 border border-pink-200 space-y-3">
-                <span className="text-xs font-bold text-pink-700 uppercase">GÓI HOA CƯỚI 2026</span>
+              <div className="p-6 rounded-2xl bg-orange-50/60 border border-orange-200 space-y-3">
+                <span className="text-xs font-bold text-orange-700 uppercase">COMBO TIỆC ĂN VẶT 2026</span>
                 <h3 className="text-lg font-bold text-slate-800">{draftServices.weddingTitle}</h3>
                 <p className="text-xs text-slate-600">{draftServices.weddingSubtitle}</p>
                 <button
                   type="button"
-                  className="px-4 py-2 rounded-xl bg-pink-600 text-white font-bold text-xs"
+                  className="px-4 py-2 rounded-xl bg-orange-600 text-white font-bold text-xs"
                 >
                   {draftServices.weddingCta}
                 </button>
@@ -708,17 +716,17 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
             <CmsPreviewTarget
               editor={previewEditor}
               target="articlesHeader"
-              label="Tiêu Đề Cẩm Nang Hoa Tươi (Bấm để sửa)"
+              label="Tiêu Đề Cẩm Nang Ăn Ngon (Bấm để sửa)"
             >
               <div className="p-6 rounded-2xl bg-white border border-slate-200 space-y-2">
-                <span className="text-xs font-bold text-purple-700 uppercase">
-                  CẨM NANG & MẸO CHĂM HOA
+                <span className="text-xs font-bold text-orange-700 uppercase">
+                  CẨM NANG &amp; CÂU CHUYỆN ẨM THỰC
                 </span>
                 <h3 className="text-xl font-bold text-slate-800">
-                  Bí Quyết Giữ Hoa Tươi Lâu & Ý Nghĩa Từng Loài Hoa
+                  Bí Quyết Thưởng Thức Món Ăn Chuẩn Vị &amp; Review Món Hot
                 </h3>
                 <p className="text-xs text-slate-600">
-                  Chia sẻ từ chuyên gia cắm hoa nghệ thuật V&V Florielle Hà Nội.
+                  Chia sẻ từ đầu bếp và đội ngũ Bummi Hà Nội.
                 </p>
               </div>
             </CmsPreviewTarget>
@@ -775,7 +783,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
             <CmsPreviewTarget
               editor={previewEditor}
               target="aboutFlorist"
-              label="Đội Ngũ Bếp Trưởng (Bấm để sửa)"
+              label="Tâm Huyết Bếp Nhỏ (Bấm để sửa)"
             >
               <div className="p-6 rounded-2xl bg-emerald-50/50 border border-emerald-200 space-y-2">
                 <span className="text-xs font-bold text-emerald-800 uppercase">
@@ -794,7 +802,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
             <CmsPreviewTarget
               editor={previewEditor}
               target="contactHotline"
-              label="Hotline Đặt Món & Quán Ăn (Bấm để sửa)"
+              label="Hotline & Thông Tin Bummi (Bấm để sửa)"
             >
               <div className="p-6 rounded-2xl bg-white border border-slate-200 space-y-3">
                 <span className="text-xs font-bold text-sky-700 uppercase">
@@ -817,7 +825,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
             <CmsPreviewTarget
               editor={previewEditor}
               target="contactMap"
-              label="Bản Đồ Showroom & Chỉ Đường (Bấm để sửa)"
+              label="Bản Đồ Khu Vực & Chỉ Đường (Bấm để sửa)"
             >
               <div className="p-6 rounded-2xl bg-slate-900 text-white space-y-2">
                 <h4 className="font-bold text-sm">Vị Trí Cửa Hàng Trên Bản Đồ</h4>
@@ -911,7 +919,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
                 value={draftHero.badge || ''}
                 onChange={(e) => setDraftHero({ ...draftHero, badge: e.target.value })}
                 className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-emerald-600"
-                placeholder="Quán Ăn Vặt VV..."
+                placeholder="Bummi..."
               />
             </div>
             <div>
@@ -955,20 +963,20 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Cụm 2 Vòng Hoa Góc Tiêu Đề Đầu Trang</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1">Họa Tiết / Linh Vật Góc Tiêu Đề Đầu Trang</label>
               <div className="space-y-1.5">
                 <select
                   value={settings.floralCornerTopImage || '/images/floral/floral-corner-rose-peony.webp'}
                   onChange={(e) => updateSettings({ floralCornerTopImage: e.target.value })}
                   className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-emerald-600 bg-white font-medium"
                 >
-                  <option value="/images/floral/floral-corner-rose-peony.webp">🌹 Mẫu Hoa Hồng &amp; Mẫu Đơn Pastel (Mặc định)</option>
-                  <option value="/images/floral/floral-corner-peach-lisianthus.webp">🌸 Mẫu Cát Tường &amp; Đào Mơ Dịu Dàng</option>
-                  <option value="">🚫 Không hiển thị vòng hoa (Phong cách tối giản)</option>
+                  <option value="/images/floral/floral-corner-rose-peony.webp">🌹 Họa Tiết Hoa Cổ Điển</option>
+                  <option value="/images/floral/floral-corner-peach-lisianthus.webp">🌸 Họa Tiết Cát Tường &amp; Đào Mơ</option>
+                  <option value="">🚫 Không hiển thị họa tiết (Phong cách tối giản)</option>
                 </select>
                 <div className="flex items-center gap-2">
                   <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-800 font-bold cursor-pointer transition-colors text-[11px]">
-                    <span>Tải ảnh cụm hoa riêng (.png, .webp)</span>
+                    <span>Tải ảnh linh vật / họa tiết riêng (.png, .webp)</span>
                     <input
                       type="file"
                       accept="image/*"
@@ -979,7 +987,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
                           reader.onload = (ev) => {
                             if (ev.target?.result) {
                               updateSettings({ floralCornerTopImage: ev.target.result as string });
-                              showToast?.('Đã cập nhật cụm hoa góc đầu trang mới!', 'success');
+                              showToast?.('Đã cập nhật họa tiết góc đầu trang mới!', 'success');
                             }
                           };
                           reader.readAsDataURL(file);
@@ -1142,7 +1150,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
               Khu vực 4 cam kết chất lượng món ăn (Giao nóng 15-35p, nguyên liệu tươi sạch, đóng gói hộp giữ nhiệt, đổi trả bù món 15p).
             </p>
             <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1">
-              <p className="font-bold">✅ Tiêu chuẩn cam kết Quán Ăn Vặt VV</p>
+              <p className="font-bold">✅ Tiêu chuẩn cam kết Bummi</p>
               <p className="text-[11px] text-emerald-800">
                 Hiển thị nổi bật giúp tăng 45% tỷ lệ chốt đơn và sự tin cậy của khách hàng đặt món online.
               </p>
@@ -1228,9 +1236,9 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
               />
             </div>
             <div className="pt-2 border-t border-slate-200 space-y-3">
-              <span className="text-[11px] font-bold uppercase text-emerald-800">Khối Đội Ngũ Bếp Trưởng</span>
+              <span className="text-[11px] font-bold uppercase text-emerald-800">Khối Tâm Huyết Bếp Nhỏ</span>
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Tiêu đề bếp trưởng</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Tiêu đề chế biến</label>
                 <input
                   type="text"
                   value={draftAbout.floristTitle}
@@ -1265,7 +1273,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Địa chỉ showroom</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1">Địa chỉ / Khu vực</label>
               <input
                 type="text"
                 value={draftContact.address}
@@ -1363,10 +1371,19 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
   };
 
   return (
-    <main className="portal cms-portal-container pb-6">
+    <div className="portal cms-portal-container pb-6">
       {/* 1. CMS Welcome Section (Chưa mở Workspace) */}
       {!desktopWorkspaceOpen && (
-        <section className="cms-editor-welcome" aria-label="Chọn khu vực muốn chỉnh sửa">
+        <section className="cms-editor-welcome relative" aria-label="Chọn khu vực muốn chỉnh sửa">
+          <button
+            type="button"
+            onClick={onBackToDashboard}
+            className="mb-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-orange-50 text-slate-700 hover:text-orange-700 text-xs font-bold border border-slate-200 transition-all cursor-pointer shadow-2xs"
+            title="Trở về Bàn làm việc"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Trở về Bàn làm việc</span>
+          </button>
           <div className="cms-editor-welcome-watermark" aria-hidden="true">
             🌸
           </div>
@@ -1568,6 +1585,6 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
         </div>,
         document.body
       )}
-    </main>
+    </div>
   );
 };

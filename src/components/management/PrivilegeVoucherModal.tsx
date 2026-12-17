@@ -28,7 +28,7 @@ export const PrivilegeVoucherModal: React.FC<PrivilegeVoucherModalProps> = ({ is
   const [dropMethod, setDropMethod] = useState<'DIRECT_DROP' | 'TOKEN_16'>('DIRECT_DROP');
   const [targetType, setTargetType] = useState<'SPECIFIC_CUSTOMER' | 'BIRTHDAY_MONTH' | 'VIP_RUBY' | 'ALL_MEMBERS'>('SPECIFIC_CUSTOMER');
   const [selectedCustomerId, setSelectedCustomerId] = useState<string>(initialCustomerId || customers[0]?.id || '');
-  const [voucherName, setVoucherName] = useState('Đặc quyền Tri Ân V&V Florielle');
+  const [voucherName, setVoucherName] = useState('Đặc quyền Tri Ân Bummi');
   const [voucherScope, setVoucherScope] = useState<'FLOWER' | 'SHIPPING'>('FLOWER');
   const [discountAmount, setDiscountAmount] = useState<number>(50000);
   const [minOrder, setMinOrder] = useState<number>(300000);
@@ -253,7 +253,7 @@ export const PrivilegeVoucherModal: React.FC<PrivilegeVoucherModalProps> = ({ is
                   onChange={(e) => setVoucherScope(e.target.value as any)}
                   className="glass-input w-full text-xs py-2 rounded-xl"
                 >
-                  <option value="FLOWER">🌸 Giảm Tiền Hoa (Trừ thẳng vào bó hoa)</option>
+                  <option value="FLOWER">🍜 Giảm Tiền Món (Trừ thẳng vào đơn món)</option>
                   <option value="SHIPPING">🚚 Giảm Cước Vận Chuyển (Freeship)</option>
                 </select>
               </div>

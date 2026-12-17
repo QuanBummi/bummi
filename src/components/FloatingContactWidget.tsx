@@ -15,7 +15,7 @@ import {
 import { getStoreStatus } from '../utils/storeStatus';
 
 export const FloatingContactWidget: React.FC = () => {
-  const { settings, contactChannels, showToast } = useStore();
+  const { settings, contactChannels, showToast, featureFlags } = useStore();
   const [storeStatus, setStoreStatus] = useState(() => getStoreStatus(settings));
 
   // Sync real-time store open/closed status every 30s
@@ -54,17 +54,17 @@ export const FloatingContactWidget: React.FC = () => {
   const [isDragging, setIsDragging] = useState(false);
   const isDraggingRef = useRef(false);
   const hasMovedRef = useRef(false);
+  const snappedEdgeRef = useRef<'left' | 'right'>('right');
   const dragStartRef = useRef({ mouseX: 0, mouseY: 0, initialX: 0, initialY: 0 });
   const lastToggleTimeRef = useRef(0);
 
-  // Keep widget inside viewport on window resize & snap to closest edge
+  // Keep widget inside viewport on window resize & preserve snapped edge
   useEffect(() => {
     const handleResize = () => {
       setPos((prev) => {
-        const isLeftHalf = prev.x < window.innerWidth / 2;
         const margin = window.innerWidth >= 640 ? 24 : 16;
         return {
-          x: isLeftHalf ? margin : Math.max(margin, window.innerWidth - buttonSize - margin),
+          x: snappedEdgeRef.current === 'left' ? margin : Math.max(margin, window.innerWidth - buttonSize - margin),
           y: Math.max(75, Math.min(prev.y, window.innerHeight - buttonSize - 90)),
         };
       });
@@ -111,6 +111,7 @@ export const FloatingContactWidget: React.FC = () => {
         lastToggleTimeRef.current = Date.now();
         setPos((currentPos) => {
           const isLeftHalf = currentPos.x < window.innerWidth / 2;
+          snappedEdgeRef.current = isLeftHalf ? 'left' : 'right';
           const margin = window.innerWidth >= 640 ? 24 : 16;
           return {
             x: isLeftHalf ? margin : Math.max(margin, window.innerWidth - buttonSize - margin),
@@ -163,7 +164,7 @@ export const FloatingContactWidget: React.FC = () => {
         className="floating-contact-widget fixed z-40 select-none cursor-grab active:cursor-grabbing opacity-100 scale-100"
         onPointerDown={handlePointerDown}
         onClick={handleWidgetClick}
-        title="Liên hệ Quán Ăn Vặt VV"
+        title="Liên hệ Bummi"
       >
         <div className="relative group">
           {/* Subtle pulse ring waves */}
@@ -235,11 +236,11 @@ export const FloatingContactWidget: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="text-[15px] font-extrabold text-slate-900 leading-tight">
-                    Liên Hệ Quán Ăn Vặt VV
+                    Liên Hệ Bummi
                   </h3>
                   <p className="text-[11px] font-semibold text-orange-700 flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-                    Trực Hotline & Zalo 24/7 • Ship nóng 20-35P
+                    {featureFlags.canUseCart ? 'Trực Hotline & Zalo 24/7 • Ship nóng 20-35P' : 'Trực Hotline & Zalo Tư Vấn'}
                   </p>
                 </div>
               </div>
@@ -263,7 +264,9 @@ export const FloatingContactWidget: React.FC = () => {
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[12px] font-bold text-slate-900">Hotline Đặt Món</span>
+                      <span className="text-[12px] font-bold text-slate-900">
+                        {featureFlags.canUseCart ? 'Hotline Đặt Món' : 'Hotline Tư Vấn'}
+                      </span>
                       <span className="text-[9px] font-black uppercase px-1.5 py-0.2 rounded-full bg-orange-200 text-orange-800">
                         24/7
                       </span>
@@ -305,7 +308,7 @@ export const FloatingContactWidget: React.FC = () => {
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-600 truncate">
-                      Giao hỏa tốc 20-35P nóng hổi tận tay
+                      {featureFlags.canUseCart ? 'Giao hỏa tốc 20-35P nóng hổi tận tay' : 'Tư vấn thực đơn & cấp độ cay Bummi'}
                     </p>
                   </div>
                 </div>
@@ -348,7 +351,7 @@ export const FloatingContactWidget: React.FC = () => {
                           </span>
                         </div>
                         <p className="text-[11px] text-slate-600 truncate">
-                          {ch.value || settings.name || 'Quán Ăn Vặt VV'}
+                          {ch.value || settings.name || 'Bummi'}
                         </p>
                       </div>
                     </div>
@@ -373,10 +376,12 @@ export const FloatingContactWidget: React.FC = () => {
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[12px] font-bold text-slate-900">Địa Chỉ Quán Ăn</span>
+                      <span className="text-[12px] font-bold text-slate-900">
+                        {featureFlags.canUseCart ? 'Bummi Hà Nội' : 'Khu Vực Hà Nội'}
+                      </span>
                     </div>
                     <p className="text-[11px] text-slate-700 font-semibold truncate">
-                      {settings.address || '105 Doãn Kế Thiện, Mai Dịch, Cầu Giấy, Hà Nội'}
+                      {featureFlags.canUseCart ? (settings.address || 'Quận Cầu Giấy, TP. Hà Nội') : 'Quận Cầu Giấy, TP. Hà Nội'}
                     </p>
                     <p className="text-[10px] text-slate-500 flex items-center gap-1 mt-0.5">
                       <Clock className="w-3 h-3 text-orange-600" />
@@ -385,19 +390,19 @@ export const FloatingContactWidget: React.FC = () => {
                   </div>
                 </div>
                 <a
-                  href={`https://maps.google.com/?q=${encodeURIComponent(settings.address || '105 Doãn Kế Thiện Cầu Giấy Hà Nội')}`}
+                  href={featureFlags.canUseCart ? `https://maps.google.com/?q=${encodeURIComponent(settings.address || 'Quận Cầu Giấy, TP. Hà Nội')}` : 'https://maps.google.com/?q=Cau+Giay,+Ha+Noi'}
                   target="_blank"
                   rel="noreferrer"
                   className="px-2.5 py-1.5 rounded-xl bg-white border border-orange-300 hover:bg-orange-50 text-orange-800 text-[11px] font-extrabold flex items-center gap-1 shadow-sm transition-all shrink-0"
                 >
-                  <span>Chỉ đường</span>
+                  <span>{featureFlags.canUseCart ? 'Chỉ đường' : 'Bản đồ'}</span>
                 </a>
               </div>
             </div>
 
             {/* Footer note */}
             <div className="mt-3.5 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-500">
-              <span>🍜 Quán Ăn Vặt VV hân hạnh phục vụ bạn</span>
+              <span>🍜 Bummi hân hạnh phục vụ bạn</span>
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
