@@ -1399,8 +1399,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         if (parsed.bankHolder === 'QUAN AN VAT VV') {
           parsed.bankHolder = 'BUMMI';
         }
-        // Force reset old Florielle template logos to Bummi SVG brand mark
-        const isLegacyFlowerLogo = (u?: string) => !u || u.includes('logo-vvflorielle') || /\/logo\.png$/i.test(u);
+        // Force reset old Florielle template logos and legacy SVG mark to official Bummi brand assets
+        const isLegacyFlowerLogo = (u?: string) =>
+          !u || u.includes('logo-vvflorielle') || /\/logo\.png$/i.test(u) || u === '/bummi-logo.svg' || u === '/bummi-icon.svg';
         // Force reset old flower corner images to modern snack mascots (mascot-2 on left, mascot-3-flipped on right)
         const isOldFlower = (url?: string) => !url || url.includes('/floral/') || url.includes('rose-peony') || url.includes('peach-lisianthus') || url.includes('mascot-1');
         const defaultLeftMascot = '/images/mascot/mascot-2.webp';
@@ -1416,9 +1417,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           freeShipRadiusKm: parsed.freeShipRadiusKm || 3,
           pointValueVnd: parsed.pointValueVnd && parsed.pointValueVnd > 0 ? parsed.pointValueVnd : (INITIAL_SHOP_SETTINGS.pointValueVnd || 1000),
           deliveryTimeEstimate: parsed.deliveryTimeEstimate || INITIAL_SHOP_SETTINGS.deliveryTimeEstimate,
-          logoHorizontalUrl: isLegacyFlowerLogo(parsed.logoHorizontalUrl) ? '/bummi-logo.svg' : parsed.logoHorizontalUrl,
-          logoVerticalUrl: isLegacyFlowerLogo(parsed.logoVerticalUrl) ? '/bummi-logo.svg' : parsed.logoVerticalUrl,
-          faviconUrl: isLegacyFlowerLogo(parsed.faviconUrl) ? '/bummi-icon.svg' : parsed.faviconUrl,
+          logoHorizontalUrl: isLegacyFlowerLogo(parsed.logoHorizontalUrl) ? '/bummi-logo.webp' : parsed.logoHorizontalUrl,
+          logoVerticalUrl: isLegacyFlowerLogo(parsed.logoVerticalUrl) ? '/bummi-badge.webp' : parsed.logoVerticalUrl,
+          faviconUrl: isLegacyFlowerLogo(parsed.faviconUrl) ? '/bummi-icon.png' : parsed.faviconUrl,
           mascotImageUrl: (parsed.mascotImageUrl || INITIAL_SHOP_SETTINGS.mascotImageUrl || '/images/mascot/mascot-1.webp').replace(/\.png$/i, '.webp'),
           floralCornerTopImage: defaultLeftMascot,
           floralCornerTopLeftImage: isOldFlower(parsed.floralCornerTopLeftImage) ? defaultLeftMascot : parsed.floralCornerTopLeftImage,

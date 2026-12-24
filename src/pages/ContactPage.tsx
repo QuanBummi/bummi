@@ -353,9 +353,9 @@ export const ContactPage: React.FC = () => {
                 <div className="lg:col-span-4 flex flex-col justify-between items-center text-center pt-2 lg:pt-0">
                   <div className="flex-1 flex flex-col items-center justify-center space-y-2 py-2">
                     <img
-                      src="/bummi-logo.svg"
+                      src={settings.logoHorizontalUrl || '/bummi-logo.webp'}
                       alt="Bummi"
-                      className="h-14 w-auto object-contain"
+                      className="h-16 w-auto object-contain"
                     />
                     <div className="space-y-1">
                       <p className="text-xs font-bold text-slate-800">
