@@ -105,7 +105,8 @@ export const MascotAssistant: React.FC = () => {
     setAuthModalMode,
     setIsAuthModalOpen,
     weatherState,
-    featureFlags
+    featureFlags,
+    isAdmin
   } = useStore();
   const isShowcaseMode = !featureFlags.canUseCart;
   const activeFaqs = isShowcaseMode ? SHOWCASE_FAQ_CHIPS : FAQ_CHIPS;
@@ -328,13 +329,16 @@ export const MascotAssistant: React.FC = () => {
 - Gợi ý combo tiết kiệm cho nhóm bạn, cặp đôi, liên hoan lớp/văn phòng.
 - Trả lời súc tích, ấm áp, dưới 100 từ, tự nhiên và mời gọi order nóng hổi.`;
 
-          const chatModels = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.8-flash'];
+          const chatModels = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.8-flash'];
           for (const model of chatModels) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 6000);
             try {
               const resp = await fetch(
                 `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${settings.geminiApiKey}`,
                 {
                   method: 'POST',
+                  signal: controller.signal,
                   headers: { 'Content-Type': 'application/json' },
                   body: JSON.stringify({
                     system_instruction: {
@@ -348,7 +352,7 @@ export const MascotAssistant: React.FC = () => {
                     ],
                     generationConfig: {
                       temperature: 0.7,
-                      maxOutputTokens: 250
+                      maxOutputTokens: 220
                     }
                   })
                 }
@@ -361,9 +365,13 @@ export const MascotAssistant: React.FC = () => {
                   replyText = aiText.trim();
                   break;
                 }
+              } else if (resp.status === 400 || resp.status === 401 || resp.status === 403) {
+                break;
               }
             } catch (err) {
               console.warn(`Gemini AI fallback on model ${model}:`, err);
+            } finally {
+              clearTimeout(timer);
             }
           }
         } catch (err) {
@@ -576,10 +584,12 @@ export const MascotAssistant: React.FC = () => {
                 <div>
                   <div className="flex items-center gap-1.5">
                     <h3 className="font-bold text-sm">Bummi AI</h3>
-                    <span className="text-[9px] font-black bg-white text-orange-800 px-1.5 py-0.2 rounded-full flex items-center gap-0.5">
-                      {settings.geminiApiKey ? <Sparkles className="w-2.5 h-2.5 text-purple-600" /> : null}
-                      <span>{settings.geminiApiKey ? 'Gemini AI' : 'AI 24/7'}</span>
-                    </span>
+                    {isAdmin && (
+                      <span className="text-[9px] font-black bg-white text-orange-800 px-1.5 py-0.2 rounded-full flex items-center gap-0.5">
+                        {settings.geminiApiKey ? <Sparkles className="w-2.5 h-2.5 text-purple-600" /> : null}
+                        <span>{settings.geminiApiKey ? 'Gemini AI' : 'AI 24/7'}</span>
+                      </span>
+                    )}
                   </div>
                   <p className="text-[10px] text-orange-100 flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse" />
