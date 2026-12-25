@@ -439,12 +439,12 @@ export const INITIAL_SHOP_SETTINGS: ShopSettings = {
 };
 
 export const AVAILABLE_MASCOTS = [
-  { id: 'mascot-1', name: 'Bé Bếp Bummi Vui Vẻ', url: '/images/mascot/mascot-1.webp' },
-  { id: 'mascot-2', name: 'Bé Bếp Bummi Rạng Rỡ', url: '/images/mascot/mascot-2.webp' },
-  { id: 'mascot-3', name: 'Bé Bếp Bummi Năng Động', url: '/images/mascot/mascot-3.webp' },
-  { id: 'mascot-4', name: 'Bé Bếp Bummi Dịu Dàng', url: '/images/mascot/mascot-4.webp' },
-  { id: 'mascot-5', name: 'Bé Bếp Bummi Tinh Nghịch', url: '/images/mascot/mascot-5.webp' },
-  { id: 'mascot-6', name: 'Bé Bếp Bummi Yêu Thương', url: '/images/mascot/mascot-6.webp' },
+  { id: 'mascot-1', name: 'Bummi AI - Vui Vẻ', url: '/images/mascot/mascot-1.webp' },
+  { id: 'mascot-2', name: 'Bummi AI - Rạng Rỡ', url: '/images/mascot/mascot-2.webp' },
+  { id: 'mascot-3', name: 'Bummi AI - Năng Động', url: '/images/mascot/mascot-3.webp' },
+  { id: 'mascot-4', name: 'Bummi AI - Dịu Dàng', url: '/images/mascot/mascot-4.webp' },
+  { id: 'mascot-5', name: 'Bummi AI - Tinh Nghịch', url: '/images/mascot/mascot-5.webp' },
+  { id: 'mascot-6', name: 'Bummi AI - Yêu Thương', url: '/images/mascot/mascot-6.webp' },
 ];
 
 export const AVAILABLE_FLORAL_CORNERS = [

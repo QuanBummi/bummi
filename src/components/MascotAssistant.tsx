@@ -138,8 +138,8 @@ export const MascotAssistant: React.FC = () => {
       id: 'msg-1',
       sender: 'mascot',
       text: !featureFlags.canUseCart
-        ? 'Chào bạn nha! Mình là Bé Bếp Bummi 🍜 - Trợ lý của Bummi. Bạn cần mình giới thiệu món ngon, tư vấn cấp độ mỳ cay hay liên hệ hỗ trợ nè?'
-        : 'Chào bạn nha! Mình là Bé Bếp Bummi 🍜 - Trợ lý của Bummi. Bạn cần mình gợi ý món ngon hot hit, chọn cấp độ mỳ cay hay thông tin ship nóng nè?',
+        ? 'Chào bạn nha! Mình là Bummi AI 🍜. Bạn cần mình giới thiệu món ngon, tư vấn cấp độ mỳ cay hay liên hệ hỗ trợ nè?'
+        : 'Chào bạn nha! Mình là Bummi AI 🍜. Bạn cần mình gợi ý món ngon hot hit, chọn cấp độ mỳ cay hay thông tin ship nóng nè?',
       time: 'Vừa xong'
     }
   ]);
@@ -320,9 +320,9 @@ export const MascotAssistant: React.FC = () => {
       if (!replyText && settings?.geminiApiKey) {
         setIsAiThinking(true);
         try {
-          const systemPrompt = `Bạn là Bé Vui Vẻ 🍜 - Trợ lý ẩm thực AI siêu sành ăn, thân thiện và am hiểu tường tận về các món ăn vặt giới trẻ của "Bummi" (Hà Nội, Hotline/Zalo: ${settings.hotline || '0906.721.442'}, Địa chỉ: ${settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội'}).
-Đặc điểm trả lời của Bé Vui Vẻ:
-- Xưng hô trẻ trung, nhiệt tình: "Bé Vui Vẻ chào bạn nè 🍜", "Bummi xin chào bạn nha!", dùng emoji đồ ăn hấp dẫn (🍜, 🥘, 🍢, 🧋, 🌶️).
+          const systemPrompt = `Bạn là Bummi AI 🍜 - Trợ lý ẩm thực AI thân thiện, trẻ trung và am hiểu tường tận về các món ăn vặt giới trẻ của "Bummi" (Hà Nội, Hotline/Zalo: ${settings.hotline || '0906.721.442'}, Địa chỉ: ${settings.address || '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội'}).
+Đặc điểm trả lời của Bummi AI:
+- Xưng hô trẻ trung, nhiệt tình: "Bummi AI chào bạn nè 🍜", "Bummi xin chào bạn nha!", dùng emoji đồ ăn hấp dẫn (🍜, 🥘, 🍢, 🧋, 🌶️).
 - Am hiểu món ăn: Mỳ cay 7 cấp độ (từ cấp 0 đến cấp 7), Mỳ trộn Indomie phô mai trứng lòng đào, Lẩu mini mang về (Lẩu Thái Tomyum, Lẩu Kim Chi), Chân gà sả tắc, Nem chua rán, Bánh tráng trộn sốt bơ, Trà đào cam sả, Trà sữa trân châu.
 - Tư vấn chọn cấp độ cay phù hợp khẩu vị khách (Cấp 1-2 cho bạn ăn cay vừa, Cấp 3-5 cho cao thủ ăn cay).
 - Gợi ý combo tiết kiệm cho nhóm bạn, cặp đôi, liên hoan lớp/văn phòng.
@@ -396,8 +396,8 @@ export const MascotAssistant: React.FC = () => {
             : `Hotline và Zalo đặt món hỏa tốc của quán là: ${settings.hotline}. Bạn có thể bấm gọi ngay hoặc nhắn tin để quán chuẩn bị món nóng hổi giao ngay nha!`;
         } else {
           replyText = isShowcaseMode
-            ? `Cảm ơn bạn đã hỏi nè! Bé Bếp Bummi ghi nhận câu hỏi "${questionText}". Bạn có thể xem thực đơn hoặc liên hệ quán qua Hotline: ${settings.hotline} nha! 🍜`
-            : `Cảm ơn bạn đã hỏi nè! Bé Vui Vẻ ghi nhận câu hỏi "${questionText}". Bummi luôn sẵn sàng phục vụ món ngon nóng hổi và ship nhanh qua Hotline: ${settings.hotline} nha! 🍜`;
+            ? `Cảm ơn bạn đã hỏi nè! Bummi AI ghi nhận câu hỏi "${questionText}". Bạn có thể xem thực đơn hoặc liên hệ quán qua Hotline: ${settings.hotline} nha! 🍜`
+            : `Cảm ơn bạn đã hỏi nè! Bummi AI ghi nhận câu hỏi "${questionText}". Bummi luôn sẵn sàng phục vụ món ngon nóng hổi và ship nhanh qua Hotline: ${settings.hotline} nha! 🍜`;
         }
       }
 
@@ -484,7 +484,7 @@ export const MascotAssistant: React.FC = () => {
             </button>
             <div className="flex items-center gap-1 text-[11px] font-bold text-orange-800 mb-0.5">
               <Sparkles className="w-3.5 h-3.5 text-amber-500 animate-spin-slow" />
-              <span>Bé Bếp Bummi</span>
+              <span>Bummi AI</span>
             </div>
             <p className="text-[11px] text-slate-700 leading-snug">
               {activeTips[tipIndex % activeTips.length]}
@@ -505,7 +505,7 @@ export const MascotAssistant: React.FC = () => {
         <div
           onClick={handleMascotClick}
           className="relative group cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
-          title="Trợ lý ảo Bummi (Bấm để trò chuyện)"
+          title="Bummi AI (Bấm để trò chuyện)"
         >
           {/* Always display the transparent mascot logo with dynamic buoyant floating & swaying animation */}
           <div className="relative w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center select-none animate-mascot-float">
@@ -514,7 +514,7 @@ export const MascotAssistant: React.FC = () => {
               onError={(e) => {
                 (e.currentTarget as HTMLImageElement).src = '/images/mascot/mascot-1.webp';
               }}
-              alt="Linh vật AI Bummi"
+              alt="Bummi AI"
               className={`w-full h-full object-contain pointer-events-none filter drop-shadow-[0_6px_16px_rgba(234,88,12,0.28)] transition-all duration-300 ${
                 isOpen ? 'scale-105 drop-shadow-[0_8px_20px_rgba(234,88,12,0.45)]' : ''
               }`}
@@ -569,13 +569,13 @@ export const MascotAssistant: React.FC = () => {
                     onError={(e) => {
                       (e.currentTarget as HTMLImageElement).src = '/images/mascot/mascot-1.webp';
                     }}
-                    alt="Bé Bếp Bummi"
+                    alt="Bummi AI"
                     className="w-7 h-7 object-contain"
                   />
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <h3 className="font-bold text-sm">Bé Bếp Bummi Trợ Lý Ảo</h3>
+                    <h3 className="font-bold text-sm">Bummi AI</h3>
                     <span className="text-[9px] font-black bg-white text-orange-800 px-1.5 py-0.2 rounded-full flex items-center gap-0.5">
                       {settings.geminiApiKey ? <Sparkles className="w-2.5 h-2.5 text-purple-600" /> : null}
                       <span>{settings.geminiApiKey ? 'Gemini AI' : 'AI 24/7'}</span>
@@ -590,7 +590,7 @@ export const MascotAssistant: React.FC = () => {
 
                 <div className="flex items-center gap-1">
                   <button
-                    onClick={() => testCuteVoice('Chào bạn nha! Mình là trợ lý AI của Bummi đây nè!')}
+                    onClick={() => testCuteVoice('Chào bạn nha! Mình là Bummi AI đây nè!')}
                     className="p-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/20 transition-colors"
                     title="Nghe thử giọng đọc AI"
                   >
@@ -634,7 +634,7 @@ export const MascotAssistant: React.FC = () => {
                 >
                   {msg.sender === 'mascot' && (
                     <div className="w-7 h-7 rounded-full bg-orange-50 text-orange-800 flex items-center justify-center shrink-0 shadow-xs border border-orange-200 overflow-hidden">
-                      <img src={settings.mascotImageUrl || '/images/mascot/mascot-1.webp'} alt="Bé Bếp Bummi" className="w-5 h-5 object-contain" />
+                      <img src={settings.mascotImageUrl || '/images/mascot/mascot-1.webp'} alt="Bummi AI" className="w-5 h-5 object-contain" />
                     </div>
                   )}
 
@@ -669,11 +669,11 @@ export const MascotAssistant: React.FC = () => {
               {isAiThinking && (
                 <div className="flex gap-2 items-start justify-start animate-in fade-in duration-200">
                   <div className="w-7 h-7 rounded-full bg-orange-50 text-orange-800 flex items-center justify-center shrink-0 shadow-xs border border-orange-200 overflow-hidden">
-                    <img src={settings.mascotImageUrl || '/images/mascot/mascot-1.webp'} alt="Bé Bếp Bummi" className="w-5 h-5 object-contain" />
+                    <img src={settings.mascotImageUrl || '/images/mascot/mascot-1.webp'} alt="Bummi AI" className="w-5 h-5 object-contain" />
                   </div>
                   <div className="p-2.5 px-3.5 rounded-2xl bg-white/95 text-orange-950 rounded-tl-none border border-orange-200 shadow-2xs flex items-center gap-2 text-xs">
                     <Sparkles className="w-3.5 h-3.5 text-orange-600 animate-spin" />
-                    <span className="font-medium text-[11px]">Bé Bếp Bummi đang suy nghĩ câu trả lời cho bạn nè...</span>
+                    <span className="font-medium text-[11px]">Bummi AI đang suy nghĩ câu trả lời cho bạn nè...</span>
                   </div>
                 </div>
               )}
@@ -690,7 +690,7 @@ export const MascotAssistant: React.FC = () => {
             >
               <input
                 type="text"
-                placeholder="Hỏi Bé Bếp Bummi về mỳ cay, lẩu mini, ship hàng..."
+                placeholder="Hỏi Bummi AI về mỳ cay, lẩu mini, ship hàng..."
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
                 className="glass-input flex-1 text-xs py-2 px-3 rounded-xl"
