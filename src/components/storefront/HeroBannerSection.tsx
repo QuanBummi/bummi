@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, ChevronRight, PhoneCall, CheckCircle, Truck, Heart } from 'lucide-react';
+import { ChevronRight, PhoneCall, CheckCircle, Truck, Heart } from 'lucide-react';
 import {
   FloralCornerTopLeft,
   FloralCornerTopRight,
@@ -34,27 +34,32 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
       : heroConfig.ctaSecondaryText;
   return (
     <section className="container pt-4 sm:pt-6">
-      <div className="glass-panel p-6 sm:p-12 relative overflow-hidden bg-gradient-to-br from-white/95 via-sky-50/40 to-lime-50/30 backdrop-blur-2xl rounded-[32px] sm:rounded-[40px] border border-sky-100/80 shadow-[0_20px_50px_-15px_rgba(14,165,233,0.12),inset_0_1.5px_2px_rgba(255,255,255,1),inset_0_0_24px_rgba(163,230,53,0.06)] text-center transition-all duration-300">
+      <div className="glass-panel px-4 pt-3.5 pb-6 sm:px-10 sm:pt-4 sm:pb-10 relative overflow-hidden bg-gradient-to-br from-white/95 via-sky-50/40 to-lime-50/30 backdrop-blur-2xl rounded-[32px] sm:rounded-[40px] border border-sky-100/80 shadow-[0_20px_50px_-15px_rgba(14,165,233,0.12),inset_0_1.5px_2px_rgba(255,255,255,1),inset_0_0_24px_rgba(163,230,53,0.06)] text-center transition-all duration-300">
         {/* 1. ARTISTIC CORNER GRAPHICS - 2 LINH VẬT ĐẦU TRANG */}
-        <FloralCornerTopLeft className="absolute top-1 left-1 sm:top-2 sm:left-2 w-20 h-20 sm:w-28 sm:h-28 lg:w-36 lg:h-36 z-0 opacity-95 transition-transform duration-500 hover:scale-110 pointer-events-none" />
-        <FloralCornerTopRight className="absolute top-1 right-1 sm:top-2 sm:right-2 w-20 h-20 sm:w-28 sm:h-28 lg:w-36 lg:h-36 z-0 opacity-95 transition-transform duration-500 hover:scale-110 pointer-events-none" />
+        <FloralCornerTopLeft className="absolute top-1 left-1 sm:top-2 sm:left-2 w-16 h-16 sm:w-24 sm:h-24 lg:w-32 lg:h-32 z-0 opacity-95 transition-transform duration-500 hover:scale-110 pointer-events-none" />
+        <FloralCornerTopRight className="absolute top-1 right-1 sm:top-2 sm:right-2 w-16 h-16 sm:w-24 sm:h-24 lg:w-32 lg:h-32 z-0 opacity-95 transition-transform duration-500 hover:scale-110 pointer-events-none" />
 
         {/* 2. GENTLE FLOATING ACCENTS */}
         <FloatingPetals />
 
         {/* 3. HERO CONTENT CONTAINER */}
-        <div className="relative z-10 max-w-4xl lg:max-w-5xl mx-auto space-y-3 sm:space-y-4 pt-4 sm:pt-6">
-          {/* Welcome Title Centered */}
-          <div className="space-y-1.5 sm:space-y-2.5">
-            <div className="text-sm sm:text-lg md:text-xl font-bold text-slate-700 tracking-tight flex items-center justify-center gap-2">
+        <div className="relative z-10 max-w-4xl lg:max-w-5xl mx-auto space-y-2.5 sm:space-y-3.5 pt-0">
+          {/* Welcome Title Centered near Top Edge + Large Horizontal Logo */}
+          <div className="space-y-1 sm:space-y-1.5">
+            <div className="text-xs sm:text-base md:text-lg font-bold text-slate-700 tracking-tight flex items-center justify-center gap-2">
               <span className="text-amber-500/80 text-xs sm:text-sm">✦</span>
               <span>Chào Mừng Đến Với</span>
               <span className="text-amber-500/80 text-xs sm:text-sm">✦</span>
             </div>
 
-            <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-normal leading-normal sm:leading-tight text-transparent bg-clip-text bg-gradient-to-r from-orange-600 via-amber-600 to-yellow-600 inline-block drop-shadow-xs px-2 py-1">
-              Bummi
-            </h1>
+            <h1 className="sr-only">{settings.name || 'Bummi'}</h1>
+            <div className="w-full px-10 min-[420px]:px-14 sm:px-24 lg:px-28 flex items-center justify-center py-0.5 sm:py-1">
+              <img
+                src={settings.logoHorizontalUrl || '/bummi-logo.webp'}
+                alt={settings.name || 'Bummi'}
+                className="h-24 min-[420px]:h-28 sm:h-36 md:h-40 lg:h-44 w-auto max-w-full object-contain drop-shadow-[0_6px_18px_rgba(234,88,12,0.18)] select-none"
+              />
+            </div>
 
             {/* Subtitle / Slogan */}
             <div className="flex items-center justify-center gap-2 sm:gap-3 text-slate-700 font-semibold text-xs sm:text-base md:text-lg tracking-wide pt-0.5">
@@ -64,14 +69,8 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
             </div>
           </div>
 
-          {/* Badge Centered - Nhỏ gọn, đặt bên dưới tiêu đề hạ thấp tránh đè vào 2 góc trang */}
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100/90 text-amber-900 text-[11px] sm:text-xs font-bold border border-amber-300/70 shadow-2xs mx-auto">
-            <Sparkles className="w-3 h-3 text-orange-600 animate-pulse shrink-0" />
-            <span className="truncate max-w-[280px] sm:max-w-md">{heroConfig.badge || 'Bummi • Món Ngon Giới Trẻ'}</span>
-          </div>
-
           {/* Subtitle Centered */}
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl mx-auto px-2">
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl mx-auto px-2 pt-0.5">
             {displaySubtitle}
           </p>
 
