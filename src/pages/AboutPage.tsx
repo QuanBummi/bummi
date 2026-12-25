@@ -16,9 +16,7 @@ import {
 
 export const AboutPage: React.FC = () => {
   const { settings, setCurrentView, featureFlags } = useStore();
-  const displayAddress = featureFlags.canUseCart
-    ? settings.address || 'Quận Cầu Giấy, TP. Hà Nội'
-    : 'Quận Cầu Giấy, TP. Hà Nội';
+  const displayAddress = settings.address || '105 Doãn Kế Thiện, Phú Diễn, Hà Nội';
 
   return (
     <div className="container pt-2 sm:pt-3 pb-3 space-y-6 sm:space-y-8 animate-in fade-in duration-300">
@@ -197,11 +195,11 @@ export const AboutPage: React.FC = () => {
           <p className="text-xs text-slate-600 leading-relaxed">
             {featureFlags.canUseCart ? (
               <>
-                Thời gian nhận chuẩn bị món từ <strong className="text-orange-900">09:30 đến 23:30</strong> hàng ngày (kể cả cuối tuần &amp; ngày lễ) tại khu vực Hà Nội. Bummi làm từng phần nóng hổi khi nhận yêu cầu!
+                Thời gian nhận chuẩn bị món từ <strong className="text-orange-900">{settings.openingHours || '08:00 - 23:00'}</strong> hàng ngày (kể cả cuối tuần &amp; ngày lễ) tại khu vực Hà Nội. Bummi làm từng phần nóng hổi khi nhận yêu cầu!
               </>
             ) : (
               <>
-                Thời gian hỗ trợ từ <strong className="text-orange-900">09:00 đến 23:00</strong> hằng ngày tại khu vực Hà Nội. Bạn có thể lưu món yêu thích vào Bộ sưu tập hoặc liên hệ qua Hotline/Zalo!
+                Thời gian hỗ trợ từ <strong className="text-orange-900">{settings.openingHours || '08:00 - 23:00'}</strong> hằng ngày tại khu vực Hà Nội. Bạn có thể lưu món yêu thích vào Bộ sưu tập hoặc liên hệ qua Hotline/Zalo!
               </>
             )}
           </p>

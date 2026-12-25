@@ -55,7 +55,7 @@ const FAQ_CHIPS = [
   },
   {
     q: 'Địa chỉ quán ở đâu?',
-    a: 'Bummi tọa lạc tại 105 Doãn Kế Thiện, Cầu Giấy, Hà Nội. Quán mở cửa đón khách và nhận ship từ 09:00 đến 23:00 tất cả các ngày trong tuần nhé!'
+    a: 'Bummi tọa lạc tại 105 Doãn Kế Thiện, Phú Diễn, Hà Nội. Quán mở cửa đón khách và nhận ship từ 08:00 đến 23:00 tất cả các ngày trong tuần nhé!'
   }
 ];
 
@@ -74,7 +74,7 @@ const SHOWCASE_FAQ_CHIPS = [
   },
   {
     q: 'Khu vực hỗ trợ ở đâu?',
-    a: 'Bummi hoạt động tại khu vực Quận Cầu Giấy, Hà Nội từ 09:00 đến 23:00 tất cả các ngày trong tuần. Bạn có thể bấm mục Liên Hệ để xem thông tin chi tiết nhé!'
+    a: 'Bummi hoạt động tại 105 Doãn Kế Thiện, Phú Diễn, Hà Nội từ 08:00 đến 23:00 tất cả các ngày trong tuần. Bạn có thể bấm mục Liên Hệ để xem thông tin chi tiết nhé!'
   }
 ];
 

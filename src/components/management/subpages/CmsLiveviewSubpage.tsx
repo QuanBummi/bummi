@@ -173,16 +173,16 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
   const [draftContact, setDraftContact] = useState({
     badge: 'KẾT NỐI VỚI BUMMI',
     title: 'Bummi - Lẩu, Mỳ Cay & Ăn Vặt Hà Nội',
-    hotline: '0906.721.442',
-    address: '105 Doãn Kế Thiện, Mai Dịch, Cầu Giấy, Hà Nội',
-    openingHours: '09:00 - 23:00 (Mở cửa tất cả các ngày)',
+    hotline: '0973.973.161',
+    address: '105 Doãn Kế Thiện, Phú Diễn, Hà Nội',
+    openingHours: '08:00 - 23:00 (Mở cửa tất cả các ngày)',
     mapCta: 'Xem Chỉ Đường Google Maps'
   });
 
   const [draftFooter, setDraftFooter] = useState({
     brandName: 'Bummi - Món Ngon Nóng Hổi',
     slogan: 'Mỳ cay, mỳ trộn, lẩu mini, trà trái cây - Giao hỏa tốc 15 - 35 phút',
-    hotlineText: 'Hotline CSKH: 0906.721.442',
+    hotlineText: 'Hotline CSKH: 0973.973.161',
     copyright: '© 2026 Bummi. Bản quyền thuộc về Bummi.'
   });
 
@@ -830,7 +830,7 @@ export const CmsLiveviewSubpage: React.FC<CmsLiveviewSubpageProps> = ({
               <div className="p-6 rounded-2xl bg-slate-900 text-white space-y-2">
                 <h4 className="font-bold text-sm">Vị Trí Cửa Hàng Trên Bản Đồ</h4>
                 <p className="text-xs text-slate-300">
-                  105 Doãn Kế Thiện, Mai Dịch, Cầu Giấy, Hà Nội
+                  105 Doãn Kế Thiện, Phú Diễn, Hà Nội
                 </p>
                 <button
                   type="button"

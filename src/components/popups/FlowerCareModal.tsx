@@ -161,7 +161,7 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
         onClick={onClose}
         className="w-full py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs shadow-md transition-all cursor-pointer"
       >
-        Đã Hiểu &amp; Đóng Cửa Sổ
+        Đã Hiểu &amp; Đóng
       </button>
     </div>
   );

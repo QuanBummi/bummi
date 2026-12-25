@@ -627,7 +627,7 @@ export const CustomerReviewsSection: React.FC = () => {
           className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-2xl bg-white border border-emerald-200 text-orange-800 text-xs font-bold hover:bg-orange-50 shadow-2xs hover:shadow-xs transition-all cursor-pointer"
         >
           <MessageCircle className="w-4 h-4 text-orange-600" />
-          <span>Xem tất cả {allApprovedReviews.length} đánh giá có phản hồi từ shop</span>
+          <span>Xem Tất Cả Đánh Giá ({allApprovedReviews.length})</span>
           <ChevronRight className="w-4 h-4 text-orange-600" />
         </button>
       </div>

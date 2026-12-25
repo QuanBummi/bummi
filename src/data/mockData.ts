@@ -374,11 +374,11 @@ export const INITIAL_PRODUCTS: FlowerProduct[] = [
 export const INITIAL_SHOP_SETTINGS: ShopSettings = {
   name: 'Bummi',
   slogan: 'Thiên Đường Ăn Vặt Giới Trẻ (Mỳ Cay 7 Cấp Độ • Mỳ Trộn • Lẩu Mini Takeaway)',
-  hotline: '0906.721.442',
-  zalo: '0906.721.442',
-  address: '105 Doãn Kế Thiện, Mai Dịch, Cầu Giấy, Hà Nội',
+  hotline: '0973.973.161',
+  zalo: '0973.973.161',
+  address: '105 Doãn Kế Thiện, Phú Diễn, Hà Nội',
   email: 'vvanvat@gmail.com',
-  openingHours: '09:00 - 23:00',
+  openingHours: '08:00 - 23:00',
   logoHorizontalUrl: '/bummi-logo.webp',
   logoVerticalUrl: '/bummi-badge.webp',
   faviconUrl: '/bummi-icon.png',
@@ -626,13 +626,13 @@ export const INITIAL_HERO_CONFIG: HeroBannerConfig = {
 };
 
 export const INITIAL_CONTACT_CHANNELS: ContactChannel[] = [
-  { id: 'hotline', type: 'hotline', label: 'Hotline Đặt Món', value: '0906.721.442', link: 'tel:0906721442', isEnabled: true, order: 1 },
-  { id: 'zalo', type: 'zalo', label: 'Zalo Đặt Món Nhanh', value: '0906.721.442', link: 'https://zalo.me/0906721442', isEnabled: true, order: 2 },
-  { id: 'maps', type: 'maps', label: 'Địa Chỉ Quán', value: '105 Doãn Kế Thiện, Cầu Giấy, Hà Nội', link: 'https://maps.google.com', isEnabled: true, order: 3 }
+  { id: 'hotline', type: 'hotline', label: 'Hotline Đặt Món', value: '0973.973.161', link: 'tel:0973973161', isEnabled: true, order: 1 },
+  { id: 'zalo', type: 'zalo', label: 'Zalo Đặt Món Nhanh', value: '0973.973.161', link: 'https://zalo.me/0973973161', isEnabled: true, order: 2 },
+  { id: 'maps', type: 'maps', label: 'Địa Chỉ Quán', value: '105 Doãn Kế Thiện, Phú Diễn, Hà Nội', link: 'https://maps.google.com/?q=105+Doan+Ke+Thien+Phu+Dien+Ha+Noi', isEnabled: true, order: 3 }
 ];
 
 export const INITIAL_MARQUEE_ANNOUNCEMENTS: MarqueeItem[] = [
-  { id: 'marq-01', text: '🔥 Bummi - Mở cửa phục vụ từ 09:00 đến 23:00 tất cả các ngày trong tuần', tag: 'QUÁN ĂN', isEnabled: true, order: 1 },
+  { id: 'marq-01', text: '🔥 Bummi - Mở cửa phục vụ từ 08:00 đến 23:00 tất cả các ngày trong tuần', tag: 'QUÁN ĂN', isEnabled: true, order: 1 },
   { id: 'marq-02', text: '⚡ Mỳ Cay 7 Cấp Độ & Mỳ Trộn Phô Mai: Nước dùng hải sản hầm 6 tiếng, topping ngập tràn', tag: 'HOT DEAL', isEnabled: true, order: 2 },
   { id: 'marq-03', text: '🍲 Lẩu Mini Mang Về: Tặng kèm bếp cồn mini, nước dùng đóng chai và kim chi giòn ngọt', tag: 'TAKEAWAY', isEnabled: true, order: 3 },
   { id: 'marq-04', text: '🚚 Giao hỏa tốc 20 - 35 phút nội thành Hà Nội, đóng hộp giữ nhiệt cẩn thận trao tận tay', tag: 'GIAO NHANH', isEnabled: true, order: 4 }

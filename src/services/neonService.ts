@@ -83,8 +83,8 @@ export function isOrderForCurrentStore(item: any): boolean {
 /**
  * Kiểm tra xem hiện tại có nằm trong Khung Giờ Mở Cửa của Quán Ăn Vặt hay không
  * (Theo giờ Hà Nội / Việt Nam UTC+7):
- * - Giờ mở cửa hoạt động: 09:00 - 23:00 hàng ngày.
- * - Giờ đóng cửa ban đêm: 23:00 - 09:00 sáng hôm sau.
+ * - Giờ mở cửa hoạt động: 08:00 - 23:00 hàng ngày.
+ * - Giờ đóng cửa ban đêm: 23:00 - 08:00 sáng hôm sau.
  */
 export function isStoreOperatingHours(): boolean {
   try {
@@ -93,7 +93,7 @@ export function isStoreOperatingHours(): boolean {
     const [h, m] = vnTimeStr.split(':').map((v) => parseInt(v, 10));
     const currentMinutes = h * 60 + (m || 0);
 
-    const openMinutes = 9 * 60;          // 09:00 sáng
+    const openMinutes = 8 * 60;          // 08:00 sáng
     const closeMinutes = 23 * 60;        // 23:00 tối
 
     return currentMinutes >= openMinutes && currentMinutes <= closeMinutes;

@@ -284,7 +284,7 @@ export const StorePolicyModal: React.FC<StorePolicyModalProps> = ({ onClose }) =
           <PhoneCall className="w-4 h-4 text-orange-600 shrink-0" />
           <span className="text-slate-600">
             {featureFlags.canUseCart ? 'Hotline hỗ trợ & đặt món:' : 'Hotline hỗ trợ & tư vấn:'}{' '}
-            <strong className="text-orange-700">{settings.hotline || '0906.721.442'}</strong> (09:00 - 23:00)
+            <strong className="text-orange-700">{settings.hotline || '0973.973.161'}</strong> ({settings.openingHours || '08:00 - 23:00'})
           </span>
         </div>
         <button

@@ -307,7 +307,7 @@ export const CustomDesignModal: React.FC<CustomDesignModalProps> = ({ onClose })
           className="w-full py-3 rounded-2xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-extrabold text-xs shadow-lg shadow-orange-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
         >
           <Send className="w-4 h-4" />
-          <span>Gửi Yêu Cầu Cho Quán Xác Nhận Ngay</span>
+          <span>Gửi Yêu Cầu Ngay</span>
         </button>
       </div>
     </form>

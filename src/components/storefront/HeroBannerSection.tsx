@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronRight, PhoneCall, CheckCircle, Truck, Heart } from 'lucide-react';
+import { ChevronRight, Heart } from 'lucide-react';
 import {
   FloralCornerTopLeft,
   FloralCornerTopRight,
@@ -46,10 +46,10 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
         <div className="relative z-10 max-w-4xl lg:max-w-5xl mx-auto space-y-2.5 sm:space-y-3.5 pt-0">
           {/* Welcome Title Centered near Top Edge + Large Horizontal Logo */}
           <div className="space-y-1 sm:space-y-1.5">
-            <div className="text-xs sm:text-base md:text-lg font-bold text-slate-700 tracking-tight flex items-center justify-center gap-2">
-              <span className="text-amber-500/80 text-xs sm:text-sm">✦</span>
+            <div className="text-xs sm:text-base md:text-lg font-bold text-slate-700 tracking-tight flex items-center justify-center gap-2.5">
+              <span className="h-px w-6 sm:w-8 bg-gradient-to-r from-transparent to-amber-400/80 rounded-full" />
               <span>Chào Mừng Đến Với</span>
-              <span className="text-amber-500/80 text-xs sm:text-sm">✦</span>
+              <span className="h-px w-6 sm:w-8 bg-gradient-to-l from-transparent to-amber-400/80 rounded-full" />
             </div>
 
             <h1 className="sr-only">{settings.name || 'Bummi'}</h1>
@@ -62,10 +62,10 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
             </div>
 
             {/* Subtitle / Slogan */}
-            <div className="flex items-center justify-center gap-2 sm:gap-3 text-slate-700 font-semibold text-xs sm:text-base md:text-lg tracking-wide pt-0.5">
-              <span className="text-amber-500/80 text-xs sm:text-sm">❖ ❖ ❖</span>
+            <div className="flex items-center justify-center gap-2.5 sm:gap-3 text-slate-700 font-semibold text-xs sm:text-base md:text-lg tracking-wide pt-0.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-orange-400/85" />
               <span className="italic font-serif">Đậm Đà Chuẩn Vị • Ăn Vặt Cực Mê</span>
-              <span className="text-amber-500/80 text-xs sm:text-sm">❖ ❖ ❖</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-orange-400/85" />
             </div>
           </div>
 
@@ -84,22 +84,26 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
               <ChevronRight className="w-4 h-4" />
             </button>
             <a
-              href={`tel:${settings.hotline}`}
+              href={`tel:${(settings.hotline || '0973.973.161').replace(/[^0-9]/g, '')}`}
               className="btn-secondary text-xs py-3 px-6 rounded-2xl border border-slate-300/80 hover:bg-white flex items-center gap-2 transition-transform hover:scale-105"
             >
-              <PhoneCall className="w-3.5 h-3.5 text-orange-600" />
-              <span>{displayCtaSecondary}: {settings.hotline}</span>
+              <img src="/icons/2d/icon-phone-2d.webp" alt="Hotline" className="w-4 h-4 object-contain shrink-0" />
+              <span>{displayCtaSecondary}: {settings.hotline || '0973.973.161'}</span>
             </a>
           </div>
 
           {/* 3 Key Trust Markers Centered */}
           <div className="pt-3 border-t border-amber-100/80 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-[11px] sm:text-xs text-slate-600 font-medium">
-            <div className="flex items-center gap-1.5">
-              <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
+            <div className="flex items-center gap-2">
+              <span className="w-6 h-6 rounded-lg bg-gradient-to-br from-amber-100/80 via-white/80 to-orange-50/70 border border-white flex items-center justify-center shrink-0 shadow-2xs">
+                <img src="/icons/2d/icon-quality-dish-2d.webp" alt="Món ngon chuẩn vị" className="w-4 h-4 object-contain" />
+              </span>
               <span>{isCatalogue ? 'Chế biến tươi ngon chuẩn vị mỗi ngày' : 'Chế biến nóng hổi 100% khi có đơn'}</span>
             </div>
-            <div className="flex items-center gap-1.5">
-              <Truck className="w-4 h-4 text-orange-600 shrink-0" />
+            <div className="flex items-center gap-2">
+              <span className="w-6 h-6 rounded-lg bg-gradient-to-br from-orange-100/80 via-white/80 to-amber-50/70 border border-white flex items-center justify-center shrink-0 shadow-2xs">
+                <img src="/icons/2d/icon-truck-bummi-2d.webp" alt="Giao hỏa tốc" className="w-4 h-4 object-contain" />
+              </span>
               <span>{isCatalogue ? 'Thực đơn Lẩu, Mỳ Cay & Ăn Vặt đa dạng' : 'Giao hỏa tốc 20P - 35P giữ trọn độ nóng giòn'}</span>
             </div>
             <div className="flex items-center gap-1.5">

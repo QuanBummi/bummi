@@ -1677,8 +1677,8 @@ export const OrdersSubpage: React.FC<OrdersSubpageProps> = ({
                       {settings.name || 'BUMMI'}
                     </h3>
                     <p className="text-[10.5px] text-slate-600 font-medium">Mỳ Cay 7 Cấp Độ • Mỳ Trộn • Lẩu Mini Mang Về</p>
-                    <p className="text-[10px] text-slate-500">{settings.address || '105 Doãn Kế Thiện, Mai Dịch, Cầu Giấy, Hà Nội'}</p>
-                    <p className="text-[10px] text-slate-500">Hotline: {settings.hotline || '0906.721.442'} • Đặt món ship nóng</p>
+                    <p className="text-[10px] text-slate-500">{settings.address || '105 Doãn Kế Thiện, Phú Diễn, Hà Nội'}</p>
+                    <p className="text-[10px] text-slate-500">Hotline: {settings.hotline || '0973.973.161'} • Đặt món ship nóng</p>
                   </div>
                 </div>
                 <div className="pt-2 font-mono font-bold text-base text-purple-900 border-t border-slate-100">
