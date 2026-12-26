@@ -86,8 +86,8 @@ export const CustomDesignModal: React.FC<CustomDesignModalProps> = ({ onClose })
   if (cdSubmittedOrder) {
     return (
       <div className="text-center py-6 px-3 sm:px-6 space-y-4 animate-in zoom-in-95">
-        <div className="w-16 h-16 rounded-3xl bg-orange-100 text-orange-600 mx-auto flex items-center justify-center shadow-md border border-orange-200 shrink-0">
-          <CheckCircle2 className="w-9 h-9" />
+        <div className="w-16 h-16 mx-auto flex items-center justify-center shrink-0">
+          <img src="/icons/clay/icon-check-3d.webp" alt="Thành công" className="w-14 h-14 object-contain drop-shadow-sm" />
         </div>
 
         <div className="space-y-1.5">
@@ -246,7 +246,7 @@ export const CustomDesignModal: React.FC<CustomDesignModalProps> = ({ onClose })
           </div>
         ) : (
           <label className="border-2 border-dashed border-slate-300 hover:border-orange-500 rounded-2xl p-4 flex flex-col items-center justify-center gap-1.5 cursor-pointer bg-slate-50/60 hover:bg-orange-50/40 transition-colors">
-            <ImagePlus className="w-6 h-6 text-orange-600" />
+            <img src="/icons/clay/icon-upload-image-3d.webp" alt="Tải ảnh" className="w-10 h-10 object-contain drop-shadow-xs" />
             <span className="text-xs font-semibold text-slate-700">
               Bấm để chọn ảnh món từ điện thoại hoặc máy tính
             </span>

@@ -945,7 +945,7 @@ export const CartDrawer: React.FC = () => {
         {/* Drawer Header */}
         <div className="relative flex items-center justify-center pb-3 border-b border-slate-200 text-center">
           <div className="flex items-center justify-center gap-2 mx-auto">
-            <ShoppingBag className="w-5 h-5 text-orange-600" />
+            <img src="/icons/clay/icon-cart-3d.webp" alt="Giỏ hàng" className="w-6 h-6 object-contain" />
             <h3 className="font-extrabold text-slate-900 text-base text-center">
               {step === 'cart' && `Giỏ hàng của bạn (${cart.length})`}
               {step === 'checkout' && 'Thông tin nhận món & Đặt hàng'}
@@ -1020,9 +1020,7 @@ export const CartDrawer: React.FC = () => {
 
               {cart.length === 0 ? (
                 <div className="py-16 text-center text-slate-400 space-y-3">
-                  <div className="w-16 h-16 rounded-full bg-slate-100 mx-auto flex items-center justify-center text-slate-400">
-                    <ShoppingBag className="w-8 h-8" />
-                  </div>
+                  <img src="/icons/clay/icon-cart-3d.webp" alt="Giỏ trống" className="w-14 h-14 mx-auto object-contain drop-shadow-sm" />
                   <p className="text-sm font-medium">Giỏ hàng hiện đang trống</p>
                   <button onClick={handleClose} className="btn-secondary text-xs py-2 px-4 rounded-xl cursor-pointer">
                     Xem Thực Đơn
@@ -1738,8 +1736,8 @@ export const CartDrawer: React.FC = () => {
           {/* STEP 3: SUCCESS & BOUTIQUE PROCESS */}
           {step === 'success' && createdOrder && (
             <div className="space-y-3.5 text-center">
-              <div className="w-12 h-12 rounded-full bg-orange-100 mx-auto flex items-center justify-center text-orange-600">
-                <CheckCircle2 className="w-6 h-6" />
+              <div className="w-12 h-12 mx-auto flex items-center justify-center">
+                <img src="/icons/clay/icon-check-3d.webp" alt="Thành công" className="w-11 h-11 object-contain drop-shadow-sm" />
               </div>
               <div>
                 <h4 className="font-extrabold text-slate-900 text-sm">
@@ -2041,9 +2039,7 @@ export const CartDrawer: React.FC = () => {
               {/* Header */}
               <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/80">
                 <div className="flex items-center gap-2">
-                  <div className="p-2 rounded-xl bg-amber-100 text-amber-800">
-                    <Ticket className="w-5 h-5" />
-                  </div>
+                  <img src="/icons/clay/icon-ticket-3d.webp" alt="Voucher" className="w-7 h-7 object-contain shrink-0" />
                   <div>
                     <h3 className="font-extrabold text-slate-900 text-sm">Kho Voucher Bummi</h3>
                     <p className="text-[11px] text-slate-500">Áp dụng song song 1 mã món + 1 mã vận chuyển</p>

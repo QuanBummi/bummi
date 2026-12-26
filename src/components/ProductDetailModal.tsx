@@ -145,9 +145,7 @@ export const ProductDetailModal: React.FC = () => {
                 />
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-amber-50/90 via-orange-50/50 to-yellow-50/70 text-orange-900 p-4 text-center select-none">
-                  <div className="w-14 h-14 rounded-full bg-orange-100/80 border border-orange-200/70 flex items-center justify-center text-orange-700 shadow-inner mb-2">
-                    <Sparkles className="w-6 h-6 text-orange-600 animate-pulse" />
-                  </div>
+                  <img src="/icons/clay/icon-catalog-bummi-3d.webp" alt="Bummi" className="w-14 h-14 object-contain mb-2 drop-shadow-sm" />
                   <span className="text-sm font-bold text-slate-800">Bummi</span>
                   <span className="text-xs text-orange-700 font-medium mt-0.5">Món Ăn Vặt Chế Biến Nóng Hổi</span>
                 </div>

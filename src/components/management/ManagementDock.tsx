@@ -49,8 +49,8 @@ export const ManagementDock: React.FC<ManagementDockProps> = ({ role }) => {
             className="flex items-center gap-2 cursor-pointer group py-1"
             title="Bấm để xem giao diện khách đặt món"
           >
-            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-orange-600 to-amber-500 flex items-center justify-center text-white shadow-md shadow-orange-700/15 group-hover:scale-105 transition-transform shrink-0">
-              {isOwner ? <UtensilsCrossed className="w-4.5 h-4.5 sm:w-5 sm:h-5" /> : <Layers className="w-4.5 h-4.5 sm:w-5 sm:h-5" />}
+            <div className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
+              <img src={isOwner ? '/icons/clay/icon-catalog-bummi-3d.webp' : '/icons/clay/icon-services-grid-3d.webp'} alt="Quản trị" className="w-8 h-8 sm:w-9 sm:h-9 object-contain drop-shadow-xs" />
             </div>
             <div>
               <div className="flex items-center gap-1.5 sm:gap-2">
