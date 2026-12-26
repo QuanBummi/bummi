@@ -64,10 +64,6 @@ export const ContactPage: React.FC = () => {
 
         {/* Tiêu đề to căn giữa */}
         <div className="relative z-10 max-w-3xl mx-auto space-y-2.5 text-center flex flex-col items-center">
-          <span className="inline-flex items-center justify-center gap-1.5 px-3 py-0.5 rounded-full bg-orange-100 text-orange-800 text-[10.5px] font-black tracking-wider uppercase mx-auto border border-orange-200">
-            <Flame className="w-3 h-3 text-orange-600" />
-            {settings.address || '105 Doãn Kế Thiện, Phú Diễn, Hà Nội'}
-          </span>
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight text-center">
             Liên Hệ Bummi
           </h1>
@@ -87,9 +83,7 @@ export const ContactPage: React.FC = () => {
           <div className="glass-panel p-5 sm:p-6 rounded-[28px] border border-orange-200/70 shadow-sm flex flex-col justify-between space-y-4">
             <div>
               <div className="flex items-center gap-2 mb-3 pb-2.5 border-b border-slate-100">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-100/85 via-white to-amber-50/75 border border-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_10px_rgba(234,88,12,0.12)]">
-                  <img src="/icons/2d/icon-map-pin-2d.webp" alt="Thông tin" className="w-6 h-6 object-contain" />
-                </div>
+                <img src="/icons/clay/icon-contact-3d.webp" alt="Thông tin" className="w-7 h-7 object-contain shrink-0" />
                 <div>
                   <h3 className="font-extrabold text-sm sm:text-base text-slate-900">
                     Thông Tin Bummi
@@ -102,7 +96,7 @@ export const ContactPage: React.FC = () => {
 
               <div className="space-y-3 text-xs text-slate-600">
                 <div className="flex items-start gap-2.5">
-                  <MapPin className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
+                  <img src="/icons/2d-clean/icon-map-pin-2d.webp" alt="Địa chỉ" className="w-5 h-5 object-contain shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-slate-800 block">
                       {featureFlags.canUseCart ? 'Khu vực giao món:' : 'Khu vực:'}
@@ -114,7 +108,7 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <PhoneCall className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                  <img src="/icons/2d-clean/icon-phone-2d.webp" alt="Hotline" className="w-5 h-5 object-contain shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-slate-800 block">
                       {featureFlags.canUseCart ? 'Hotline & Zalo đặt món:' : 'Hotline & Zalo tư vấn:'}
@@ -126,7 +120,7 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <Clock className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                  <img src="/icons/2d-clean/icon-clock-2d.webp" alt="Giờ hỗ trợ" className="w-5 h-5 object-contain shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-slate-800 block">Giờ hỗ trợ:</strong>
                     <span className="text-slate-600">
@@ -138,7 +132,7 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <Mail className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                  <img src="/icons/2d-clean/icon-mail-2d.webp" alt="Email" className="w-5 h-5 object-contain shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-slate-800 block">Email hỗ trợ &amp; góp ý:</strong>
                     <span className="text-slate-600">anvatvv@gmail.com</span>
@@ -149,7 +143,7 @@ export const ContactPage: React.FC = () => {
 
             <div className="space-y-2.5 pt-2 border-t border-slate-100">
               <div className="p-3 rounded-2xl bg-orange-50/80 border border-orange-200/60 text-[11px] text-orange-900 flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-orange-600 shrink-0" />
+                <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="Cam kết" className="w-4 h-4 object-contain shrink-0" />
                 <span>
                   {featureFlags.canUseCart
                     ? 'Giao nóng hỏa tốc 20 - 35 phút. Hộp giữ nhiệt chuyên dụng, tặng kèm kim chi & sốt bơ tỏi.'
@@ -162,7 +156,7 @@ export const ContactPage: React.FC = () => {
                   href={`tel:${settings.hotline}`}
                   className="py-2.5 px-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all"
                 >
-                  <PhoneCall className="w-3.5 h-3.5" />
+                  <img src="/icons/2d-clean/icon-phone-2d.webp" alt="Hotline" className="w-4 h-4 object-contain brightness-200" />
                   <span>Gọi Hotline</span>
                 </a>
                 <a
@@ -171,7 +165,7 @@ export const ContactPage: React.FC = () => {
                   rel="noopener noreferrer"
                   className="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all"
                 >
-                  <MessageCircle className="w-3.5 h-3.5" />
+                  <img src="/icons/social/zalo.svg" alt="Zalo" className="w-4 h-4 object-contain" />
                   <span>Chat Zalo</span>
                 </a>
               </div>
@@ -183,9 +177,7 @@ export const ContactPage: React.FC = () => {
             <div>
               <div className="flex items-center justify-between mb-3 pb-2.5 border-b border-slate-100">
                 <div className="flex items-center gap-2">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-100/85 via-white to-teal-50/75 border border-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_10px_rgba(14,165,233,0.12)]">
-                    <img src="/icons/2d/icon-navigation-2d.webp" alt="Khu vực" className="w-6 h-6 object-contain" />
-                  </div>
+                  <img src="/icons/social/google-maps.svg" alt="Google Maps" className="w-6 h-6 object-contain shrink-0" />
                   <div>
                     <h3 className="font-extrabold text-sm sm:text-base text-slate-900">
                       {featureFlags.canUseCart ? 'Bản Đồ Chỉ Đường' : 'Khu Vực Hà Nội'}
@@ -231,9 +223,7 @@ export const ContactPage: React.FC = () => {
         {/* HÀNG 2: GỬI LỜI NHẮN TƯ VẤN */}
         <div className="glass-panel p-5 sm:p-7 rounded-[28px] border border-orange-200/70 shadow-sm">
           <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-slate-100">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-100/85 via-white to-rose-50/75 border border-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_10px_rgba(234,88,12,0.12)]">
-              <img src="/icons/2d/icon-contact-2d.webp" alt="Gửi lời nhắn" className="w-6 h-6 object-contain" />
-            </div>
+            <img src="/icons/clay/icon-contact-3d.webp" alt="Gửi lời nhắn" className="w-7 h-7 object-contain shrink-0" />
             <div>
               <h3 className="font-extrabold text-sm sm:text-base text-slate-900">
                 {featureFlags.canUseCart ? 'Gửi Lời Nhắn & Đặt Món Theo Yêu Cầu' : 'Gửi Lời Nhắn Tư Vấn Thực Đơn'}

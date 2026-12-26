@@ -79,20 +79,19 @@ const SHOWCASE_FAQ_CHIPS = [
 ];
 
 const MASCOT_TIPS = [
-  '🍜 Bummi chào bạn nha! Món ngon đang sẵn sàng nè! 😋',
-  '⚡ Giao hỏa tốc 20 - 35 phút nóng hổi nội thành Hà Nội!',
-  '🌶️ Thử thách Mỳ cay 7 cấp độ và Mỳ trộn phô mai kéo sợi cực đỉnh!',
-  '🍲 Lẩu mini mang về: Đầy đặn thịt tôm, tặng kèm bếp cồn tiện lợi!',
-  '🎁 Nhập mã ANVATNEW giảm ngay 20.000đ cho đơn đầu tiên!',
-  '🧋 Cậu cần gợi ý món ngon hay cấp độ cay? Chạm vào tớ nhé! 💬'
+  'Bummi rất vui được đón tiếp bạn hôm nay!',
+  'Giao hỏa tốc 20 - 35 phút nóng hổi tận tay nội thành Hà Nội.',
+  'Thử thách Mỳ cay 7 cấp độ và Mỳ trộn phô mai kéo sợi cực cuốn.',
+  'Lẩu mini mang về đầy đặn thịt bò Mỹ, hải sản và bếp cồn tiện lợi.',
+  'Nhập mã ANVATNEW giảm ngay 20.000đ cho đơn đầu tiên.',
+  'Cần gợi ý món ngon hay chọn cấp độ cay? Chạm vào mình nhé!'
 ];
 
 const SHOWCASE_MASCOT_TIPS = [
-  '🍜 Bummi chào bạn nha! Thực đơn đa dạng đang chờ bạn khám phá! 😋',
-  '🌶️ Khám phá Mỳ cay 7 cấp độ và Mỳ trộn phô mai kéo sợi cực đỉnh!',
-  '🍲 Set Lẩu mini Tomyum & Kim chi đầy đặn thịt tôm tươi ngon!',
-  '❤️ Bấm "Bộ sưu tập" để lưu món ngon yêu thích vào tài khoản của bạn!',
-  '🧋 Cậu cần gợi ý món ngon hay cấp độ cay? Chạm vào tớ nhé! 💬'
+  'Bummi chào bạn! Thực đơn đa dạng đang chờ bạn khám phá.',
+  'Mỳ cay 7 cấp độ và Mỳ trộn phô mai kéo sợi đậm đà chuẩn vị.',
+  'Set Lẩu mini Tomyum & Kim chi đầy đặn bò Mỹ, hải sản tươi ngon.',
+  'Nhấn "Bộ sưu tập" để lưu các món yêu thích vào tài khoản của bạn.'
 ];
 
 export const MascotAssistant: React.FC = () => {
@@ -123,11 +122,11 @@ export const MascotAssistant: React.FC = () => {
     const list = isShowcaseMode ? [...SHOWCASE_MASCOT_TIPS] : [...MASCOT_TIPS];
     if (!isShowcaseMode) {
       if (weatherState?.condition === 'rain') {
-        list.unshift('🌧️ Hà Nội đang mưa gió, bạn nhớ giữ ấm nha! Quán bọc hộp giữ nhiệt kỹ lưỡng ship nóng tận tay nhé! 🍜');
+        list.unshift('Hà Nội đang mưa gió, đơn hàng luôn được đóng hộp giữ nhiệt bọc kỹ giao tận tay bạn.');
       } else if (weatherState?.condition === 'cold') {
-        list.unshift('❄️ Trời Hà Nội đang lạnh, làm tô mỳ cay xì xụp hay nồi lẩu mini nghi ngút khói là ấm bụng ngay nè! 🍲');
+        list.unshift('Trời Hà Nội đang trở lạnh, gọi ngay một phần Mỳ cay hoặc Lẩu mini nóng hổi cho ấm bụng nhé.');
       } else if (weatherState?.condition === 'storm') {
-        list.unshift('⛈️ Ngoài trời đang mưa bão, bạn chỉ cần ở nhà đặt món, shipper quán bọc kín giao an toàn nhé! ⚡');
+        list.unshift('Ngoài trời đang có mưa giông, shipper luôn bọc kín cẩn thận để giao món an toàn.');
       }
     }
     return list;
@@ -139,8 +138,8 @@ export const MascotAssistant: React.FC = () => {
       id: 'msg-1',
       sender: 'mascot',
       text: !featureFlags.canUseCart
-        ? 'Chào bạn nha! Mình là Bummi AI 🍜. Bạn cần mình giới thiệu món ngon, tư vấn cấp độ mỳ cay hay liên hệ hỗ trợ nè?'
-        : 'Chào bạn nha! Mình là Bummi AI 🍜. Bạn cần mình gợi ý món ngon hot hit, chọn cấp độ mỳ cay hay thông tin ship nóng nè?',
+        ? 'Chào bạn! Mình là Bummi AI. Bạn cần mình giới thiệu món ngon, tư vấn cấp độ mỳ cay hay liên hệ hỗ trợ ạ?'
+        : 'Chào bạn! Mình là Bummi AI. Bạn cần mình gợi ý món ngon, chọn cấp độ mỳ cay hay thông tin ship nóng ạ?',
       time: 'Vừa xong'
     }
   ]);
@@ -490,8 +489,8 @@ export const MascotAssistant: React.FC = () => {
             >
               ×
             </button>
-            <div className="flex items-center gap-1 text-[11px] font-bold text-orange-800 mb-0.5">
-              <Sparkles className="w-3.5 h-3.5 text-amber-500 animate-spin-slow" />
+            <div className="flex items-center gap-1.5 text-[11px] font-bold text-orange-800 mb-0.5">
+              <span className="w-2 h-2 rounded-full bg-orange-500 shrink-0" />
               <span>Bummi AI</span>
             </div>
             <p className="text-[11px] text-slate-700 leading-snug">

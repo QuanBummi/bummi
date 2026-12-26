@@ -233,24 +233,24 @@ export const CustomerReviewsSection: React.FC = () => {
           {/* Middle: 3 Core Commitments - Exactly 1 Row of 3 Columns on Mobile & Desktop */}
           <div className="lg:col-span-5 grid grid-cols-3 gap-1.5 sm:gap-3">
             <div className="p-2 sm:p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex flex-col items-center text-center">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-orange-100/85 via-white to-amber-50/75 flex items-center justify-center mb-1.5 border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_10px_rgba(234,88,12,0.12)]">
-                <img src="/icons/2d/icon-flame-2d.webp" alt="100% Nóng Hổi" className="w-5 h-5 sm:w-6 sm:h-6 object-contain" />
+              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-orange-50/75 flex items-center justify-center mb-1.5">
+                <img src="/icons/2d-clean/icon-flame-2d.webp" alt="100% Nóng Hổi" className="w-6 h-6 sm:w-7 sm:h-7 object-contain" />
               </div>
               <div className="font-bold text-slate-800 text-[10px] sm:text-xs leading-tight">100% Nóng Hổi</div>
               <div className="text-[8px] sm:text-[10.5px] text-slate-500 mt-0.5 leading-tight">Nguyên liệu chuẩn ngon</div>
             </div>
 
             <div className="p-2 sm:p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex flex-col items-center text-center">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-100/85 via-white to-emerald-50/75 flex items-center justify-center mb-1.5 border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_10px_rgba(245,158,11,0.12)]">
-                <img src="/icons/2d/icon-quality-dish-2d.webp" alt="Đóng Gói Kỹ" className="w-5 h-5 sm:w-6 sm:h-6 object-contain" />
+              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-amber-50/75 flex items-center justify-center mb-1.5">
+                <img src="/icons/clay/icon-award-3d.webp" alt="Đóng Gói Kỹ" className="w-6 h-6 sm:w-7 sm:h-7 object-contain" />
               </div>
               <div className="font-bold text-slate-800 text-[10px] sm:text-xs leading-tight">Đóng Gói Kỹ</div>
               <div className="text-[8px] sm:text-[10.5px] text-slate-500 mt-0.5 leading-tight">Hộp giữ nhiệt sạch sẽ</div>
             </div>
 
             <div className="p-2 sm:p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex flex-col items-center text-center">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-orange-100/85 via-white to-amber-50/75 flex items-center justify-center mb-1.5 border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_10px_rgba(245,158,11,0.12)]">
-                <img src="/icons/2d/icon-truck-bummi-2d.webp" alt="Giao Siêu Tốc" className="w-5 h-5 sm:w-6 sm:h-6 object-contain" />
+              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-sky-50/75 flex items-center justify-center mb-1.5">
+                <img src="/icons/clay/icon-delivery-moto-3d.webp" alt="Giao Siêu Tốc" className="w-6 h-6 sm:w-7 sm:h-7 object-contain" />
               </div>
               <div className="font-bold text-slate-800 text-[10px] sm:text-xs leading-tight">
                 {featureFlags.canUseCart ? 'Giao Siêu Tốc' : 'Chuẩn Vị Bummi'}
@@ -272,7 +272,7 @@ export const CustomerReviewsSection: React.FC = () => {
               <span>Gửi Đánh Giá Của Bạn</span>
             </button>
             <p className="text-[11px] text-slate-500 mt-1.5 text-center lg:text-right whitespace-nowrap">
-              {featureFlags.canUseCart ? '🍜 Xác thực từ thực khách đặt món' : '🍜 Đánh giá thực tế từ thực khách'}
+              {featureFlags.canUseCart ? 'Xác thực từ thực khách đặt món' : 'Đánh giá thực tế từ thực khách'}
             </p>
           </div>
         </div>

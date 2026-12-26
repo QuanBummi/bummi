@@ -31,25 +31,25 @@ export const CarePage: React.FC = () => {
   // 1. CẨM NANG MỲ CAY & MỲ TRỘN
   const MY_CAY_TIPS: CareTipItem[] = [
     {
-      iconSrc: '/icons/2d/icon-flame-2d.webp',
+      iconSrc: '/icons/2d-clean/icon-flame-2d.webp',
       tag: 'Bí Quyết',
       title: '1. Chọn cấp độ cay phù hợp & Bảo vệ dạ dày',
       desc: 'Nên bắt đầu từ Cấp 1 hoặc Cấp 2 nếu mới làm quen. Nhâm nhi một ngụm trà đào hoặc sữa chua trước khi ăn để tạo lớp màng bảo vệ niêm mạc dạ dày.'
     },
     {
-      iconSrc: '/icons/2d/icon-catalog-bummi-2d.webp',
+      iconSrc: '/icons/clay/icon-catalog-bummi-3d.webp',
       tag: 'Ăn Ngay',
       title: '2. Thưởng thức trong 15 - 20 phút khi giao tới',
       desc: 'Sợi mỳ Koreno chuẩn Hàn Quốc giữ độ dai ngon nhất khi nước dùng còn sôi nóng. Mỳ trộn nên đảo đều sốt ngay khi mở hộp để phô mai và sốt bơ bám đều từng sợi.'
     },
     {
-      iconSrc: '/icons/2d/icon-sun-2d.webp',
+      iconSrc: '/icons/2d-clean/icon-sun-2d.webp',
       tag: 'Hâm Nóng',
       title: '3. Cách hâm nóng mỳ giữ trọn độ dai',
       desc: 'Nếu để nguội, cho nước dùng vào nồi nhỏ đun sôi bùng lên rồi trút mỳ vào tắt bếp ngay. Với mỳ trộn, quay lò vi sóng ở công suất trung bình trong 45 giây.'
     },
     {
-      iconSrc: '/icons/2d/icon-toast-info-2d.webp',
+      iconSrc: '/icons/2d-clean/icon-check-circle-2d.webp',
       tag: 'Topping',
       title: '4. Kết hợp kim chi giòn & phô mai kéo sợi',
       desc: 'Vị béo ngậy của phô mai mozzarella kết hợp cùng kim chi chua cay giòn sần sật giúp cân bằng vị giác, giảm cảm giác cay rát nơi đầu lưỡi.'
@@ -59,25 +59,25 @@ export const CarePage: React.FC = () => {
   // 2. CẨM NANG LẨU MINI MANG VỀ
   const LAU_MINI_TIPS: CareTipItem[] = [
     {
-      iconSrc: '/icons/2d/icon-flame-2d.webp',
+      iconSrc: '/icons/2d-clean/icon-flame-2d.webp',
       tag: 'Chuẩn Bị',
       title: '1. Đun sôi nước dùng tomyum / hầm xương',
       desc: 'Đổ túi nước dùng đặc biệt của quán vào nồi đun sôi lăn tăn. Có thể thêm 100ml nước lọc nếu bạn thích vị thanh nhạt hơn.'
     },
     {
-      iconSrc: '/icons/2d/icon-quality-dish-2d.webp',
+      iconSrc: '/icons/clay/icon-award-3d.webp',
       tag: 'Thứ Tự',
       title: '2. Thứ tự nhúng topping chuẩn quán',
       desc: 'Cho nấm kim châm, ngô ngọt và các viên thả lẩu vào trước để ngọt nước. Thịt bò ba chỉ Mỹ chỉ cần nhúng tái 30 - 45 giây là mềm tan ngọt thịt.'
     },
     {
-      iconSrc: '/icons/2d/icon-shield-2d.webp',
+      iconSrc: '/icons/clay/icon-shield-3d.webp',
       tag: 'Tiện Lợi',
       title: '3. Thưởng thức trọn vẹn tại nhà hoặc văn phòng',
       desc: 'Quán tặng kèm đầy đủ bát đũa dùng một lần, túi nước chấm muối tiêu chanh hoặc sốt bơ tỏi đặc trưng tiện lợi cho nhóm bạn.'
     },
     {
-      iconSrc: '/icons/2d/icon-catalog-bummi-2d.webp',
+      iconSrc: '/icons/clay/icon-catalog-bummi-3d.webp',
       tag: 'Nước Chấm',
       title: '4. Pha chế nước chấm lẩu bùng vị',
       desc: 'Chấm thịt bò và hải sản cùng nước sốt ớt xanh hoặc muối ớt đỏ có sẵn trong combo để cảm nhận trọn vẹn vị chua cay ngọt hài hòa.'
@@ -87,25 +87,25 @@ export const CarePage: React.FC = () => {
   // 3. CẨM NANG ĐỒ ĂN VẶT & ĐỒ CHIÊN
   const AN_VAT_TIPS: CareTipItem[] = [
     {
-      iconSrc: '/icons/2d/icon-sun-2d.webp',
+      iconSrc: '/icons/2d-clean/icon-sun-2d.webp',
       tag: 'Chiên Giòn',
       title: '1. Hâm nóng nem chua rán & khoai lắc bằng nồi chiên',
       desc: 'Cho nem chua rán hoặc gà chiên vào nồi chiên không dầu ở nhiệt độ 160°C trong 3 - 4 phút. Món ăn sẽ nóng giòn rụm như vừa mới vớt khỏi chảo dầu!'
     },
     {
-      iconSrc: '/icons/2d/icon-shield-2d.webp',
+      iconSrc: '/icons/clay/icon-shield-3d.webp',
       tag: 'Bảo Quản',
       title: '2. Giữ chân gà sả tắc giòn sần sật trong tủ mát',
       desc: 'Chân gà sả tắc rút xương đậy kín hộp có thể để ngăn mát tủ lạnh 3 - 5 ngày. Càng ngấm vị nước sốt sả quất càng thơm cay đậm đà.'
     },
     {
-      iconSrc: '/icons/2d/icon-toast-info-2d.webp',
+      iconSrc: '/icons/2d-clean/icon-check-circle-2d.webp',
       tag: 'Bánh Tráng',
       title: '3. Cách thưởng thức bánh tráng trộn / cuộn',
       desc: 'Nên ăn bánh tráng trộn trong vòng 1 - 2 tiếng sau khi nhận để bánh không bị ỉu mềm hoặc khô cứng. Rưới nước sốt me bơ tỏi ngay trước khi ăn.'
     },
     {
-      iconSrc: '/icons/2d/icon-quality-dish-2d.webp',
+      iconSrc: '/icons/clay/icon-award-3d.webp',
       tag: 'Chấm Sốt',
       title: '4. Kết hợp cùng tương ớt rim & sốt phô mai trứng muối',
       desc: 'Chấm ngập nem chua rán vào sốt ớt cay ngọt để kích thích vị giác tối đa trong những buổi tối xem phim hay trò chuyện cùng bạn bè.'

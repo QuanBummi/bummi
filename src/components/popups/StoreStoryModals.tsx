@@ -22,8 +22,8 @@ export const GuaranteeModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
   const { featureFlags } = useStore();
   return (
     <div className="space-y-4">
-      <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-orange-100/85 via-white to-amber-50/75 flex items-center justify-center mx-auto border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_6px_16px_rgba(234,88,12,0.12)] shrink-0">
-        <img src="/icons/2d/icon-shield-2d.webp" alt="Cam kết" className="w-8 h-8 object-contain" />
+      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-100/85 via-white to-amber-50/75 flex items-center justify-center mx-auto border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_6px_16px_rgba(234,88,12,0.12)] shrink-0">
+        <img src="/icons/clay/icon-shield-3d.webp" alt="Cam kết" className="w-8 h-8 object-contain" />
       </div>
       <div className="text-center">
         <h3 className="font-bold text-base text-slate-900 tracking-tight">Cam Kết Món Ngon Nóng Hổi 100%</h3>
@@ -57,7 +57,7 @@ export const GuaranteeModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
           </span>
         </div>
       </div>
-      <button onClick={onClose} className="btn-primary w-full text-xs py-2.5 rounded-xl shadow-md cursor-pointer">
+      <button onClick={onClose} className="btn-primary w-fit mx-auto px-7 text-xs py-2.5 rounded-xl shadow-md cursor-pointer flex items-center justify-center">
         {featureFlags.canUseCart ? 'Tiếp Tục Mua Sắm' : 'Tiếp Tục Xem'}
       </button>
     </div>
@@ -70,8 +70,8 @@ export const LocationsModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
 
   return (
     <div className="space-y-4">
-      <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-orange-100/85 via-white to-amber-50/75 flex items-center justify-center mx-auto border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_6px_16px_rgba(234,88,12,0.12)] shrink-0">
-        <img src="/icons/2d/icon-map-pin-2d.webp" alt="Khu vực" className="w-8 h-8 object-contain" />
+      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-100/85 via-white to-amber-50/75 flex items-center justify-center mx-auto border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_6px_16px_rgba(234,88,12,0.12)] shrink-0">
+        <img src="/icons/2d-clean/icon-map-pin-2d.webp" alt="Khu vực" className="w-8 h-8 object-contain" />
       </div>
       <div className="text-center">
         <h3 className="font-bold text-base text-slate-900 tracking-tight">
@@ -106,10 +106,10 @@ export const LocationsModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
       </div>
       <a
         href={`tel:${settings.hotline}`}
-        className="btn-primary w-full text-xs py-2.5 flex items-center justify-center gap-2 rounded-xl shadow-md cursor-pointer"
+        className="btn-primary w-fit mx-auto px-6 text-xs py-2.5 flex items-center justify-center gap-2 rounded-xl shadow-md cursor-pointer"
       >
-        <PhoneCall className="w-4 h-4" />
-        <span>{featureFlags.canUseCart ? `Gọi đặt món ngay: ${settings.hotline}` : `Gọi tư vấn ngay: ${settings.hotline}`}</span>
+        <img src="/icons/2d-clean/icon-phone-2d.webp" alt="Hotline" className="w-4 h-4 object-contain brightness-200" />
+        <span>{featureFlags.canUseCart ? `Gọi đặt món: ${settings.hotline}` : `Gọi tư vấn: ${settings.hotline}`}</span>
       </a>
     </div>
   );
@@ -122,9 +122,6 @@ export const ServicesModalContent: React.FC<StoryModalProps> = ({ onClose }) => 
   return (
     <div className="space-y-5">
       <div className="text-center space-y-1">
-        <span className="text-[10px] font-black uppercase tracking-widest text-orange-700 bg-orange-100 px-3 py-0.5 rounded-full">
-          Bummi Hà Nội
-        </span>
         <h3 className="font-extrabold text-xl sm:text-2xl text-slate-900 tracking-tight">
           Món Ngon Giới Trẻ &amp; Ẩm Thực Bummi
         </h3>
@@ -138,7 +135,7 @@ export const ServicesModalContent: React.FC<StoryModalProps> = ({ onClose }) => 
         <div className="p-4 rounded-2xl bg-white/95 border border-orange-200/80 shadow-xs flex flex-col justify-between space-y-3 hover:shadow-md transition-shadow">
           <div className="space-y-1.5">
             <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-orange-100/85 via-white to-amber-50/75 border border-white/95 flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_10px_rgba(234,88,12,0.12)]">
-              <img src="/icons/2d/icon-flame-2d.webp" alt="Món ăn hot" className="w-7 h-7 object-contain" />
+              <img src="/icons/2d-clean/icon-flame-2d.webp" alt="Món ăn hot" className="w-7 h-7 object-contain" />
             </div>
             <h4 className="font-bold text-sm text-slate-900">Món Ăn Hot Trend Chuẩn Vị</h4>
             <p className="text-[11px] text-slate-500 leading-relaxed">
@@ -155,7 +152,7 @@ export const ServicesModalContent: React.FC<StoryModalProps> = ({ onClose }) => 
             }}
             className="w-full py-2 px-3 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-800 text-xs font-bold transition-colors text-center cursor-pointer"
           >
-            Xem Toàn Bộ Thực Đơn →
+            Xem Thực Đơn →
           </button>
         </div>
 
@@ -163,7 +160,7 @@ export const ServicesModalContent: React.FC<StoryModalProps> = ({ onClose }) => 
         <div className="p-4 rounded-2xl bg-white/95 border border-amber-200/80 shadow-xs flex flex-col justify-between space-y-3 hover:shadow-md transition-shadow">
           <div className="space-y-1.5">
             <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-100/85 via-white to-orange-50/75 border border-white/95 flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_10px_rgba(245,158,11,0.12)]">
-              <img src="/icons/2d/icon-quality-dish-2d.webp" alt="Combo tiệc" className="w-7 h-7 object-contain" />
+              <img src="/icons/clay/icon-award-3d.webp" alt="Combo tiệc" className="w-7 h-7 object-contain" />
             </div>
             <h4 className="font-bold text-sm text-slate-900">
               {featureFlags.canUseCart ? 'Đặt Combo Theo Yêu Cầu' : 'Tư Vấn Thực Đơn & Khẩu Vị'}
@@ -195,8 +192,8 @@ export const ServicesModalContent: React.FC<StoryModalProps> = ({ onClose }) => 
         {featureFlags.canUseCart && (
         <div className="p-4 rounded-2xl bg-white/95 border border-sky-200/80 shadow-xs flex flex-col justify-between space-y-3 hover:shadow-md transition-shadow">
           <div className="space-y-1.5">
-            <div className="w-10 h-10 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center">
-              <Truck className="w-5 h-5" />
+            <div className="w-11 h-11 rounded-xl bg-sky-50 flex items-center justify-center">
+              <img src="/icons/clay/icon-delivery-moto-3d.webp" alt="Giao hàng" className="w-8 h-8 object-contain" />
             </div>
             <h4 className="font-bold text-sm text-slate-900">Giao Nóng Hỏa Tốc (20-35P)</h4>
             <p className="text-[11px] text-slate-500 leading-relaxed">
@@ -221,8 +218,8 @@ export const ServicesModalContent: React.FC<StoryModalProps> = ({ onClose }) => 
         {/* Card 4 */}
         <div className="p-4 rounded-2xl bg-white/95 border border-rose-200/80 shadow-xs flex flex-col justify-between space-y-3 hover:shadow-md transition-shadow">
           <div className="space-y-1.5">
-            <div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center">
-              <Users className="w-5 h-5" />
+            <div className="w-11 h-11 rounded-xl bg-rose-50 flex items-center justify-center">
+              <img src="/icons/clay/icon-gift-3d.webp" alt="Đặt tiệc" className="w-8 h-8 object-contain" />
             </div>
             <h4 className="font-bold text-sm text-slate-900">Đặt Tiệc Sinh Nhật &amp; Nhóm Bạn</h4>
             <p className="text-[11px] text-slate-500 leading-relaxed">
@@ -253,8 +250,8 @@ export const AboutUsModalContent: React.FC<StoryModalProps> = ({ onClose }) => {
 
   return (
     <div className="space-y-4">
-      <div className="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center mx-auto shadow-md border border-orange-200 shrink-0">
-        <Flame className="w-6 h-6" />
+      <div className="w-12 h-12 rounded-2xl bg-orange-50 flex items-center justify-center mx-auto shadow-md border border-orange-200/70 shrink-0">
+        <img src="/icons/clay/icon-store-3d.webp" alt="Về Bummi" className="w-8 h-8 object-contain" />
       </div>
       <div className="text-center">
         <h3 className="font-bold text-base text-slate-900 tracking-tight">Về Bummi</h3>
@@ -269,7 +266,7 @@ export const AboutUsModalContent: React.FC<StoryModalProps> = ({ onClose }) => {
           onClose();
           setCurrentView('about');
         }}
-        className="btn-primary w-full text-xs py-2.5 rounded-xl shadow-md cursor-pointer"
+        className="btn-primary w-fit mx-auto px-7 text-xs py-2.5 rounded-xl shadow-md cursor-pointer flex items-center justify-center"
       >
         Xem Giới Thiệu →
       </button>

@@ -87,7 +87,7 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
               href={`tel:${(settings.hotline || '0973.973.161').replace(/[^0-9]/g, '')}`}
               className="btn-secondary text-xs py-3 px-6 rounded-2xl border border-slate-300/80 hover:bg-white flex items-center gap-2 transition-transform hover:scale-105"
             >
-              <img src="/icons/2d/icon-phone-2d.webp" alt="Hotline" className="w-4 h-4 object-contain shrink-0" />
+              <img src="/icons/2d-clean/icon-phone-2d.webp" alt="Hotline" className="w-4 h-4 object-contain shrink-0" />
               <span>{displayCtaSecondary}: {settings.hotline || '0973.973.161'}</span>
             </a>
           </div>
@@ -95,19 +95,15 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
           {/* 3 Key Trust Markers Centered */}
           <div className="pt-3 border-t border-amber-100/80 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-[11px] sm:text-xs text-slate-600 font-medium">
             <div className="flex items-center gap-2">
-              <span className="w-6 h-6 rounded-lg bg-gradient-to-br from-amber-100/80 via-white/80 to-orange-50/70 border border-white flex items-center justify-center shrink-0 shadow-2xs">
-                <img src="/icons/2d/icon-quality-dish-2d.webp" alt="Món ngon chuẩn vị" className="w-4 h-4 object-contain" />
-              </span>
+              <img src="/icons/clay/icon-award-3d.webp" alt="Món ngon chuẩn vị" className="w-5 h-5 object-contain shrink-0" />
               <span>{isCatalogue ? 'Chế biến tươi ngon chuẩn vị mỗi ngày' : 'Chế biến nóng hổi 100% khi có đơn'}</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="w-6 h-6 rounded-lg bg-gradient-to-br from-orange-100/80 via-white/80 to-amber-50/70 border border-white flex items-center justify-center shrink-0 shadow-2xs">
-                <img src="/icons/2d/icon-truck-bummi-2d.webp" alt="Giao hỏa tốc" className="w-4 h-4 object-contain" />
-              </span>
+              <img src="/icons/clay/icon-delivery-moto-3d.webp" alt="Giao hỏa tốc" className="w-5 h-5 object-contain shrink-0" />
               <span>{isCatalogue ? 'Thực đơn Lẩu, Mỳ Cay & Ăn Vặt đa dạng' : 'Giao hỏa tốc 20P - 35P giữ trọn độ nóng giòn'}</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <Heart className="w-4 h-4 text-rose-500 shrink-0" />
+              <img src="/icons/icon-heart-3d.png" alt="Yêu thích" className="w-4 h-4 object-contain shrink-0" />
               <span>{isCatalogue ? 'Sốt bơ tỏi & kim chi công thức độc quyền' : 'Tặng kèm sốt bơ tỏi & kim chi giòn ngon'}</span>
             </div>
           </div>

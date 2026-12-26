@@ -63,8 +63,8 @@ export const VouchersModalContent: React.FC<PromoModalProps> = ({ onClose }) => 
 
   return (
     <div className="space-y-4 select-none">
-      <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-rose-100/85 via-white to-amber-50/75 flex items-center justify-center mx-auto border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_6px_16px_rgba(225,29,72,0.12)] shrink-0">
-        <img src="/icons/2d/icon-gift-2d.webp" alt="Ưu đãi" className="w-8 h-8 object-contain" />
+      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-100/85 via-white to-amber-50/75 flex items-center justify-center mx-auto border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_6px_16px_rgba(225,29,72,0.12)] shrink-0">
+        <img src="/icons/clay/icon-gift-3d.webp" alt="Ưu đãi" className="w-8 h-8 object-contain" />
       </div>
       <div className="text-center">
         <h3 className="font-extrabold text-base text-slate-900 tracking-tight">Ưu Đãi Chào Bạn Mới</h3>
@@ -82,7 +82,7 @@ export const VouchersModalContent: React.FC<PromoModalProps> = ({ onClose }) => 
       <button
         type="button"
         onClick={handleAction}
-        className={`w-full text-xs py-3 rounded-xl shadow-md font-bold transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95 ${
+        className={`w-fit mx-auto px-7 text-xs py-3 rounded-xl shadow-md font-bold transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95 ${
           isSaved
             ? 'bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white'
             : 'bg-emerald-600 hover:bg-emerald-700 text-white'
@@ -201,8 +201,8 @@ export const PromotionsModalContent: React.FC<PromoModalProps> = ({ onClose }) =
 
   return (
     <div className="space-y-4 select-none">
-      <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-rose-100/85 via-white to-amber-50/75 flex items-center justify-center mx-auto border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_6px_16px_rgba(225,29,72,0.12)] shrink-0">
-        <img src="/icons/2d/icon-gift-2d.webp" alt="Ưu đãi" className="w-8 h-8 object-contain" />
+      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-100/85 via-white to-amber-50/75 flex items-center justify-center mx-auto border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_6px_16px_rgba(225,29,72,0.12)] shrink-0">
+        <img src="/icons/clay/icon-gift-3d.webp" alt="Ưu đãi" className="w-8 h-8 object-contain" />
       </div>
       <div className="text-center">
         <h3 className="font-extrabold text-base sm:text-lg text-slate-900 tracking-tight">
@@ -235,9 +235,9 @@ export const PromotionsModalContent: React.FC<PromoModalProps> = ({ onClose }) =
       <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs justify-center scrollbar-none">
         {[
           { id: 'ALL', label: `Tất cả (${activePromotions.length})` },
-          { id: 'FREESHIP', label: '🚚 Mã Vận Chuyển' },
-          { id: 'DOUBLE_DAY', label: '🔥 Ngày Đôi & Flash' },
-          { id: 'FLOWER', label: '🎁 Giảm Tiền Món' }
+          { id: 'FREESHIP', label: 'Mã Vận Chuyển' },
+          { id: 'DOUBLE_DAY', label: 'Ngày Đôi & Flash' },
+          { id: 'FLOWER', label: 'Giảm Tiền Món' }
         ].map((tab) => (
           <button
             key={tab.id}
@@ -408,13 +408,8 @@ export const AppDownloadModalContent: React.FC<PromoModalProps> = () => {
   return (
     <div className="space-y-4">
       <div className="text-center space-y-1">
-        <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-orange-100/85 via-white to-amber-50/75 flex items-center justify-center mx-auto mb-2 border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_6px_16px_rgba(234,88,12,0.12)] shrink-0">
-          <img src="/icons/2d/icon-smartphone-2d.webp" alt="App Bummi" className="w-8 h-8 object-contain" />
-        </div>
-        <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-orange-100 text-orange-800 text-[10.5px] font-bold">
-          <span>Phiên bản v1.0.0</span>
-          <span className="w-1 h-1 rounded-full bg-orange-500" />
-          <span>Android APK &amp; iOS PWA</span>
+        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-100/85 via-white to-amber-50/75 flex items-center justify-center mx-auto mb-2 border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_6px_16px_rgba(234,88,12,0.12)] shrink-0">
+          <img src="/icons/2d-clean/icon-smartphone-2d.webp" alt="App Bummi" className="w-8 h-8 object-contain" />
         </div>
         <h3 className="font-extrabold text-lg text-slate-900 tracking-tight">
           Cài Đặt App Bummi
@@ -435,7 +430,7 @@ export const AppDownloadModalContent: React.FC<PromoModalProps> = () => {
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          <span>🤖 Android (File APK)</span>
+          <span>Android (File APK)</span>
         </button>
 
         <button
@@ -447,7 +442,7 @@ export const AppDownloadModalContent: React.FC<PromoModalProps> = () => {
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          <span>🍏 iPhone (iOS WebClip)</span>
+          <span>iPhone (iOS WebClip)</span>
         </button>
       </div>
 
@@ -476,14 +471,14 @@ export const AppDownloadModalContent: React.FC<PromoModalProps> = () => {
             <a
               href={withAppBase('/VVAnVat.apk')}
               download="VVAnVat.apk"
-              className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg shadow-orange-700/25 transition-all cursor-pointer active:scale-95"
+              className="w-fit mx-auto px-8 py-3 rounded-2xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg shadow-orange-700/25 transition-all cursor-pointer active:scale-95"
             >
-              <Download className="w-4 h-4" />
+              <img src="/icons/2d-clean/icon-download-2d.webp" alt="Tải app" className="w-4 h-4 object-contain brightness-200" />
               <span>Tải App apk</span>
             </a>
             <div className="p-3 rounded-xl bg-amber-50/80 border border-amber-200/70 text-[11px] text-amber-900 space-y-1">
               <div className="font-bold flex items-center gap-1">
-                <span>💡 3 Bước Cài Đặt Trên Điện Thoại Android:</span>
+                <span>3 Bước Cài Đặt Trên Điện Thoại Android:</span>
               </div>
               <ol className="list-decimal list-inside space-y-0.5 text-amber-800">
                 <li>Bấm nút cam ở trên để tải file <code>VVAnVat.apk</code> về máy.</li>
@@ -498,7 +493,7 @@ export const AppDownloadModalContent: React.FC<PromoModalProps> = () => {
         <div className="space-y-3">
           <div className="p-3.5 rounded-2xl bg-orange-50/70 border border-orange-200/80 text-xs text-orange-950 space-y-2">
             <div className="font-extrabold text-sm text-orange-900 flex items-center gap-1.5">
-              <span>📱 Hướng Dẫn Cài Đặt Trên iPhone (Không Cần App Store)</span>
+              <span>Hướng Dẫn Cài Đặt Trên iPhone (Không Cần App Store)</span>
             </div>
             <p className="text-[11.5px] text-orange-800 leading-relaxed">
               Apple không cho cài file APK trực tiếp. Tuy nhiên, bạn có thể thêm Bummi làm ứng dụng chính thức lên màn hình chính iPhone chỉ trong 10 giây bằng công nghệ Apple WebClip:
@@ -545,7 +540,7 @@ export const AppDownloadModalContent: React.FC<PromoModalProps> = () => {
           </div>
 
           <p className="text-[10px] text-center text-slate-400">
-            ✨ Biểu tượng Bummi sẽ xuất hiện trên màn hình iPhone, mở ứng dụng tràn viền toàn màn hình không thanh địa chỉ như app App Store!
+            Biểu tượng Bummi sẽ xuất hiện trên màn hình iPhone, mở ứng dụng tràn viền toàn màn hình như app cài đặt riêng.
           </p>
         </div>
       )}
