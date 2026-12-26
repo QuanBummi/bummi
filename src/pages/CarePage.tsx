@@ -18,7 +18,7 @@ import {
 type FoodTipCategory = 'all' | 'my-cay' | 'lau-mini' | 'an-vat' | 'tra-sua';
 
 interface CareTipItem {
-  icon: React.ComponentType<{ className?: string }>;
+  iconSrc: string;
   title: string;
   desc: string;
   tag?: string;
@@ -31,25 +31,25 @@ export const CarePage: React.FC = () => {
   // 1. CẨM NANG MỲ CAY & MỲ TRỘN
   const MY_CAY_TIPS: CareTipItem[] = [
     {
-      icon: Flame,
+      iconSrc: '/icons/2d/icon-flame-2d.webp',
       tag: 'Bí Quyết',
       title: '1. Chọn cấp độ cay phù hợp & Bảo vệ dạ dày',
       desc: 'Nên bắt đầu từ Cấp 1 hoặc Cấp 2 nếu mới làm quen. Nhâm nhi một ngụm trà đào hoặc sữa chua trước khi ăn để tạo lớp màng bảo vệ niêm mạc dạ dày.'
     },
     {
-      icon: Clock,
+      iconSrc: '/icons/2d/icon-catalog-bummi-2d.webp',
       tag: 'Ăn Ngay',
       title: '2. Thưởng thức trong 15 - 20 phút khi giao tới',
       desc: 'Sợi mỳ Koreno chuẩn Hàn Quốc giữ độ dai ngon nhất khi nước dùng còn sôi nóng. Mỳ trộn nên đảo đều sốt ngay khi mở hộp để phô mai và sốt bơ bám đều từng sợi.'
     },
     {
-      icon: Thermometer,
+      iconSrc: '/icons/2d/icon-sun-2d.webp',
       tag: 'Hâm Nóng',
       title: '3. Cách hâm nóng mỳ giữ trọn độ dai',
       desc: 'Nếu để nguội, cho nước dùng vào nồi nhỏ đun sôi bùng lên rồi trút mỳ vào tắt bếp ngay. Với mỳ trộn, quay lò vi sóng ở công suất trung bình trong 45 giây.'
     },
     {
-      icon: Sparkles,
+      iconSrc: '/icons/2d/icon-toast-info-2d.webp',
       tag: 'Topping',
       title: '4. Kết hợp kim chi giòn & phô mai kéo sợi',
       desc: 'Vị béo ngậy của phô mai mozzarella kết hợp cùng kim chi chua cay giòn sần sật giúp cân bằng vị giác, giảm cảm giác cay rát nơi đầu lưỡi.'
@@ -59,25 +59,25 @@ export const CarePage: React.FC = () => {
   // 2. CẨM NANG LẨU MINI MANG VỀ
   const LAU_MINI_TIPS: CareTipItem[] = [
     {
-      icon: Soup,
+      iconSrc: '/icons/2d/icon-flame-2d.webp',
       tag: 'Chuẩn Bị',
       title: '1. Đun sôi nước dùng tomyum / hầm xương',
       desc: 'Đổ túi nước dùng đặc biệt của quán vào nồi đun sôi lăn tăn. Có thể thêm 100ml nước lọc nếu bạn thích vị thanh nhạt hơn.'
     },
     {
-      icon: Layers,
+      iconSrc: '/icons/2d/icon-quality-dish-2d.webp',
       tag: 'Thứ Tự',
       title: '2. Thứ tự nhúng topping chuẩn quán',
       desc: 'Cho nấm kim châm, ngô ngọt và các viên thả lẩu vào trước để ngọt nước. Thịt bò ba chỉ Mỹ chỉ cần nhúng tái 30 - 45 giây là mềm tan ngọt thịt.'
     },
     {
-      icon: ShieldCheck,
+      iconSrc: '/icons/2d/icon-shield-2d.webp',
       tag: 'Tiện Lợi',
       title: '3. Thưởng thức trọn vẹn tại nhà hoặc văn phòng',
       desc: 'Quán tặng kèm đầy đủ bát đũa dùng một lần, túi nước chấm muối tiêu chanh hoặc sốt bơ tỏi đặc trưng tiện lợi cho nhóm bạn.'
     },
     {
-      icon: UtensilsCrossed,
+      iconSrc: '/icons/2d/icon-catalog-bummi-2d.webp',
       tag: 'Nước Chấm',
       title: '4. Pha chế nước chấm lẩu bùng vị',
       desc: 'Chấm thịt bò và hải sản cùng nước sốt ớt xanh hoặc muối ớt đỏ có sẵn trong combo để cảm nhận trọn vẹn vị chua cay ngọt hài hòa.'
@@ -87,25 +87,25 @@ export const CarePage: React.FC = () => {
   // 3. CẨM NANG ĐỒ ĂN VẶT & ĐỒ CHIÊN
   const AN_VAT_TIPS: CareTipItem[] = [
     {
-      icon: Thermometer,
+      iconSrc: '/icons/2d/icon-sun-2d.webp',
       tag: 'Chiên Giòn',
       title: '1. Hâm nóng nem chua rán & khoai lắc bằng nồi chiên',
       desc: 'Cho nem chua rán hoặc gà chiên vào nồi chiên không dầu ở nhiệt độ 160°C trong 3 - 4 phút. Món ăn sẽ nóng giòn rụm như vừa mới vớt khỏi chảo dầu!'
     },
     {
-      icon: ShieldCheck,
+      iconSrc: '/icons/2d/icon-shield-2d.webp',
       tag: 'Bảo Quản',
       title: '2. Giữ chân gà sả tắc giòn sần sật trong tủ mát',
       desc: 'Chân gà sả tắc rút xương đậy kín hộp có thể để ngăn mát tủ lạnh 3 - 5 ngày. Càng ngấm vị nước sốt sả quất càng thơm cay đậm đà.'
     },
     {
-      icon: Sparkles,
+      iconSrc: '/icons/2d/icon-toast-info-2d.webp',
       tag: 'Bánh Tráng',
       title: '3. Cách thưởng thức bánh tráng trộn / cuộn',
       desc: 'Nên ăn bánh tráng trộn trong vòng 1 - 2 tiếng sau khi nhận để bánh không bị ỉu mềm hoặc khô cứng. Rưới nước sốt me bơ tỏi ngay trước khi ăn.'
     },
     {
-      icon: UtensilsCrossed,
+      iconSrc: '/icons/2d/icon-quality-dish-2d.webp',
       tag: 'Chấm Sốt',
       title: '4. Kết hợp cùng tương ớt rim & sốt phô mai trứng muối',
       desc: 'Chấm ngập nem chua rán vào sốt ớt cay ngọt để kích thích vị giác tối đa trong những buổi tối xem phim hay trò chuyện cùng bạn bè.'
@@ -227,28 +227,25 @@ export const CarePage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {MY_CAY_TIPS.map((tip, idx) => {
-              const Icon = tip.icon;
-              return (
-                <div
-                  key={idx}
-                  className="glass-panel p-5 sm:p-6 rounded-3xl border border-orange-200/80 shadow-xs hover:shadow-md transition-all space-y-2.5 bg-gradient-to-br from-white/95 to-orange-50/40"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-2xl bg-orange-100 text-orange-800 flex items-center justify-center shadow-xs">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    {tip.tag && (
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-orange-800 border border-orange-200">
-                        {tip.tag}
-                      </span>
-                    )}
+            {MY_CAY_TIPS.map((tip, idx) => (
+              <div
+                key={idx}
+                className="glass-panel p-5 sm:p-6 rounded-3xl border border-orange-200/80 shadow-xs hover:shadow-md transition-all space-y-2.5 bg-gradient-to-br from-white/95 to-orange-50/40"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-orange-100/85 via-white to-amber-50/75 border border-white/95 flex items-center justify-center shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(234,88,12,0.12)]">
+                    <img src={tip.iconSrc} alt={tip.title} className="w-7 h-7 object-contain" />
                   </div>
-                  <h3 className="font-bold text-sm text-slate-900">{tip.title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{tip.desc}</p>
+                  {tip.tag && (
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-orange-800 border border-orange-200">
+                      {tip.tag}
+                    </span>
+                  )}
                 </div>
-              );
-            })}
+                <h3 className="font-bold text-sm text-slate-900">{tip.title}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">{tip.desc}</p>
+              </div>
+            ))}
           </div>
         </section>
       )}
@@ -272,28 +269,25 @@ export const CarePage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {LAU_MINI_TIPS.map((tip, idx) => {
-              const Icon = tip.icon;
-              return (
-                <div
-                  key={idx}
-                  className="glass-panel p-5 sm:p-6 rounded-3xl border border-amber-200/80 shadow-xs hover:shadow-md transition-all space-y-2.5 bg-gradient-to-br from-white/95 to-amber-50/40"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center shadow-xs">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    {tip.tag && (
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">
-                        {tip.tag}
-                      </span>
-                    )}
+            {LAU_MINI_TIPS.map((tip, idx) => (
+              <div
+                key={idx}
+                className="glass-panel p-5 sm:p-6 rounded-3xl border border-amber-200/80 shadow-xs hover:shadow-md transition-all space-y-2.5 bg-gradient-to-br from-white/95 to-amber-50/40"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-100/85 via-white to-orange-50/75 border border-white/95 flex items-center justify-center shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(245,158,11,0.12)]">
+                    <img src={tip.iconSrc} alt={tip.title} className="w-7 h-7 object-contain" />
                   </div>
-                  <h3 className="font-bold text-sm text-slate-900">{tip.title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{tip.desc}</p>
+                  {tip.tag && (
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                      {tip.tag}
+                    </span>
+                  )}
                 </div>
-              );
-            })}
+                <h3 className="font-bold text-sm text-slate-900">{tip.title}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">{tip.desc}</p>
+              </div>
+            ))}
           </div>
         </section>
       )}
@@ -317,28 +311,25 @@ export const CarePage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {AN_VAT_TIPS.map((tip, idx) => {
-              const Icon = tip.icon;
-              return (
-                <div
-                  key={idx}
-                  className="glass-panel p-5 sm:p-6 rounded-3xl border border-rose-200/80 shadow-xs hover:shadow-md transition-all space-y-2.5 bg-gradient-to-br from-white/95 to-rose-50/40"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-2xl bg-rose-100 text-rose-800 flex items-center justify-center shadow-xs">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    {tip.tag && (
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200">
-                        {tip.tag}
-                      </span>
-                    )}
+            {AN_VAT_TIPS.map((tip, idx) => (
+              <div
+                key={idx}
+                className="glass-panel p-5 sm:p-6 rounded-3xl border border-rose-200/80 shadow-xs hover:shadow-md transition-all space-y-2.5 bg-gradient-to-br from-white/95 to-rose-50/40"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-100/85 via-white to-orange-50/75 border border-white/95 flex items-center justify-center shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(225,29,72,0.12)]">
+                    <img src={tip.iconSrc} alt={tip.title} className="w-7 h-7 object-contain" />
                   </div>
-                  <h3 className="font-bold text-sm text-slate-900">{tip.title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{tip.desc}</p>
+                  {tip.tag && (
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200">
+                      {tip.tag}
+                    </span>
+                  )}
                 </div>
-              );
-            })}
+                <h3 className="font-bold text-sm text-slate-900">{tip.title}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">{tip.desc}</p>
+              </div>
+            ))}
           </div>
         </section>
       )}

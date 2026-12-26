@@ -13,8 +13,8 @@ export const ShippingPolicyModal: React.FC<ShippingPolicyModalProps> = ({ onClos
     <div className="space-y-4">
       {/* Header Banner */}
       <div className="text-center space-y-1">
-        <div className="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center mx-auto mb-1.5 shadow-sm border border-orange-200 shrink-0">
-          <Truck className="w-6 h-6" />
+        <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-orange-100/85 via-white to-amber-50/75 flex items-center justify-center mx-auto mb-1.5 border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_6px_16px_rgba(234,88,12,0.12)] shrink-0">
+          <img src="/icons/2d/icon-truck-bummi-2d.webp" alt="Ship nóng" className="w-8 h-8 object-contain" />
         </div>
         <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-orange-100 text-orange-900 text-[10.5px] font-bold">
           <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />

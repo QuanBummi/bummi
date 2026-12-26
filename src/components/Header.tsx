@@ -493,7 +493,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                     className="w-8 h-8 rounded-full hover:bg-white/70 active:scale-95 flex items-center justify-center transition-all shrink-0 cursor-pointer"
                     title={`Khách hàng: ${customer.fullName}`}
                   >
-                    <img src="/icons/icon-user-3d.png" alt="Khách hàng" className="w-4 h-4 object-contain shrink-0" />
+                    <img src="/icons/2d/icon-user-2d.webp" alt="Khách hàng" className="w-4 h-4 object-contain shrink-0" />
                   </button>
                   <button
                     type="button"
@@ -581,7 +581,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                   className={`h-10 min-[375px]:h-11 px-2.5 min-[375px]:px-3.5 rounded-full shrink-0 flex items-center gap-1 text-[11px] font-bold text-emerald-800 hover:text-emerald-950 active:scale-95 transition-all cursor-pointer ${clusterGlassClass}`}
                   title="Đăng nhập tài khoản"
                 >
-                  <img src="/icons/icon-user-3d.png" alt="Đăng nhập" className="w-3.5 h-3.5 object-contain shrink-0" />
+                  <img src="/icons/2d/icon-user-2d.webp" alt="Đăng nhập" className="w-4 h-4 object-contain shrink-0" />
                   <span className="hidden min-[360px]:inline">Đăng nhập</span>
                 </button>
               )}
@@ -761,7 +761,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                   className="px-2 lg:px-2.5 py-1.5 flex items-center gap-1.5 cursor-pointer whitespace-nowrap font-bold"
                   title="Xem toàn bộ thực đơn món ăn & đồ uống"
                 >
-                  <img src="/icons/icon-catalog-3d.png" alt="Thực đơn" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />
+                  <img src="/icons/2d/icon-catalog-bummi-2d.webp" alt="Thực đơn" className="w-[18px] h-[18px] object-contain shrink-0 drop-shadow-xs" />
                   <span>Thực Đơn</span>
                 </button>
                 {/* Bấm mũi tên mở menu chọn các danh mục món khác */}
@@ -817,7 +817,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                                 className="header-dropdown-icon w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
                                 style={{ backgroundColor: 'var(--primary-light, #ecfdf5)', color: 'var(--primary-color, #059669)' }}
                               >
-                                <img src="/icons/icon-catalog-3d.png" alt={cat.name} className="w-5 h-5 object-contain" />
+                                <img src="/icons/2d/icon-catalog-bummi-2d.webp" alt={cat.name} className="w-5 h-5 object-contain" />
                               </div>
                             )}
                             <div className="flex-1 min-w-0">
@@ -859,7 +859,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                 }`}
                 style={isServiceMenuOpen ? { color: 'var(--primary-color, #059669)' } : undefined}
               >
-                <img src="/icons/icon-services-3d.png" alt="Dịch vụ" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />
+                <img src="/icons/2d/icon-services-2d.webp" alt="Dịch vụ" className="w-[18px] h-[18px] object-contain shrink-0 drop-shadow-xs" />
                 <span className="hidden lg:inline">Dịch Vụ</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isServiceMenuOpen ? 'rotate-180' : ''}`} />
               </button>
@@ -887,7 +887,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                       }}
                       className="header-dropdown-item p-2 rounded-xl cursor-pointer flex items-center gap-2.5 group"
                     >
-                      <img src="/icons/icon-catalog-3d.png" alt="Thực đơn" className="w-5 h-5 object-contain shrink-0" />
+                      <img src="/icons/2d/icon-catalog-bummi-2d.webp" alt="Thực đơn" className="w-5 h-5 object-contain shrink-0" />
                       <div>
                         <div className="item-title font-bold text-xs text-slate-800 transition-colors">
                           {featureFlags.canUseCart ? 'Thực Đơn Đặt Món Nhanh' : 'Thực Đơn Món Ngon Bummi'}
@@ -903,7 +903,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                       }}
                       className="header-dropdown-item p-2 rounded-xl cursor-pointer flex items-center gap-2.5 group"
                     >
-                      <img src="/icons/icon-truck-3d.png" alt="Giao hỏa tốc" className="w-5 h-5 object-contain shrink-0" />
+                      <img src="/icons/2d/icon-truck-bummi-2d.webp" alt="Giao hỏa tốc" className="w-5 h-5 object-contain shrink-0" />
                       <div>
                         <div className="item-title font-bold text-xs text-slate-800 transition-colors">Ship Nóng Hỏa Tốc (20-35P)</div>
                         <div className="text-[10px] text-slate-400">Giao nhanh nội thành Hà Nội, đóng hộp giữ nhiệt</div>
@@ -918,7 +918,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                       }}
                       className="header-dropdown-item p-2 rounded-xl cursor-pointer flex items-center gap-2.5 group"
                     >
-                      <img src="/icons/icon-gift-3d.png" alt="Ưu đãi" className="w-5 h-5 object-contain shrink-0" />
+                      <img src="/icons/2d/icon-gift-2d.webp" alt="Ưu đãi" className="w-5 h-5 object-contain shrink-0" />
                       <div>
                         <div className="item-title font-bold text-xs text-slate-800 transition-colors">Voucher &amp; Tích Điểm Hội Viên</div>
                         <div className="text-[10px] text-slate-400">Tích 1 điểm mỗi 10k, đổi mã Freeship 100%</div>
@@ -932,7 +932,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                       }}
                       className="header-dropdown-item p-2 rounded-xl cursor-pointer flex items-center gap-2.5 border-t border-slate-100 group"
                     >
-                      <img src="/icons/icon-settings-3d.png" alt="Tải App APK" className="w-5 h-5 object-contain shrink-0" />
+                      <img src="/icons/2d/icon-smartphone-2d.webp" alt="Tải App APK" className="w-5 h-5 object-contain shrink-0" />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-1.5">
                           <span className="item-title font-bold text-xs text-slate-800 transition-colors">Cài Đặt &amp; Tải App APK</span>
@@ -971,7 +971,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
               className="px-2 lg:px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 text-slate-700 hover:text-orange-700 hover:bg-white/40 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               title="Cẩm nang món ngon & bí quyết ẩm thực"
             >
-              <img src="/icons/icon-care-3d.png" alt="Cẩm nang" className="w-4 h-4 object-contain shrink-0 drop-shadow-xs" />
+              <img src="/icons/2d/icon-book-open-2d.webp" alt="Cẩm nang" className="w-[18px] h-[18px] object-contain shrink-0 drop-shadow-xs" />
               <span className="hidden xl:inline">Cẩm Nang</span>
             </button>
 
@@ -1195,7 +1195,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                         : 'glass-btn-emerald-pill'
                     }`}
                   >
-                    <img src="/icons/icon-user-3d.png" alt="Khách hàng" className="w-3.5 h-3.5 object-contain shrink-0" />
+                    <img src="/icons/2d/icon-user-2d.webp" alt="Khách hàng" className="w-4 h-4 object-contain shrink-0" />
                     <span className="font-bold">{formatCustomerShortName(customer.fullName)}</span>
                     <span className="text-[10px] bg-emerald-600 text-white font-bold px-1.5 py-0.2 rounded-full shadow-sm">
                       {customer.points} điểm
@@ -1221,7 +1221,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                   className="px-3.5 py-1.5 rounded-xl text-xs font-bold glass-btn-base flex items-center gap-1.5 text-emerald-800 hover:border-emerald-300 shrink-0 cursor-pointer"
                   title="Đăng nhập tài khoản"
                 >
-                  <img src="/icons/icon-user-3d.png" alt="Đăng nhập" className="w-3.5 h-3.5 object-contain shrink-0" />
+                  <img src="/icons/2d/icon-user-2d.webp" alt="Đăng nhập" className="w-4 h-4 object-contain shrink-0" />
                   <span>Đăng nhập</span>
                 </button>
               )}

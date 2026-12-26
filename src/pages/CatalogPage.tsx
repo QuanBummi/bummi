@@ -108,19 +108,16 @@ export const CatalogPage: React.FC = () => {
               : 'Tuyển chọn mỳ cay 7 cấp độ, mỳ trộn phô mai béo ngậy, lẩu mini Tomyum & Kim chi và đồ ăn vặt giòn ngon chuẩn vị Bummi.'}
           </p>
 
-          <div className="pt-1 flex flex-wrap items-center justify-center gap-3">
-            <span className="text-xs font-bold px-3 py-1 rounded-full bg-orange-100/90 text-orange-900 border border-orange-300/80 shadow-xs">
-              {filteredProducts.length} món ngon sẵn sàng phục vụ
-            </span>
-            {selectedCategory !== 'all' && (
+          {selectedCategory !== 'all' && (
+            <div className="pt-1 flex flex-wrap items-center justify-center gap-3">
               <button
                 onClick={() => setSelectedCategory('all')}
                 className="text-xs text-orange-700 hover:text-orange-900 font-bold underline cursor-pointer"
               >
                 Xem tất cả danh mục
               </button>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </div>
 

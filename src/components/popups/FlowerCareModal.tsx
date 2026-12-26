@@ -21,8 +21,8 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
   return (
     <div className="space-y-4">
       <div className="text-center space-y-1">
-        <div className="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 mx-auto flex items-center justify-center mb-1 shadow-sm border border-orange-200 shrink-0">
-          <BookOpen className="w-6 h-6" />
+        <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-orange-100/85 via-white to-amber-50/75 mx-auto flex items-center justify-center mb-1 border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_6px_16px_rgba(234,88,12,0.12)] shrink-0">
+          <img src="/icons/2d/icon-book-open-2d.webp" alt="Cẩm nang Bummi" className="w-8 h-8 object-contain" />
         </div>
         <h3 className="font-extrabold text-lg sm:text-xl text-slate-900">
           Cẩm Nang Thưởng Thức Món Ngon Bummi
@@ -41,7 +41,7 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
             careTab === 'noodles' ? 'bg-white text-orange-600 shadow-sm' : 'text-slate-500 hover:text-slate-800'
           }`}
         >
-          🍜 Mỳ Cay &amp; Mỳ Trộn
+          Mỳ Cay &amp; Mỳ Trộn
         </button>
         <button
           type="button"
@@ -50,7 +50,7 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
             careTab === 'hotpot' ? 'bg-white text-orange-600 shadow-sm' : 'text-slate-500 hover:text-slate-800'
           }`}
         >
-          🍲 Lẩu Mini Mang Về
+          Lẩu Mini Mang Về
         </button>
         <button
           type="button"
@@ -59,7 +59,7 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
             careTab === 'snacks' ? 'bg-white text-orange-600 shadow-sm' : 'text-slate-500 hover:text-slate-800'
           }`}
         >
-          🍗 Đồ Chiên &amp; Ăn Vặt
+          Đồ Chiên &amp; Ăn Vặt
         </button>
       </div>
 
@@ -67,8 +67,8 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
       {careTab === 'noodles' && (
         <div className="space-y-2.5">
           <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
-            <div className="w-8 h-8 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center shrink-0">
-              <Flame className="w-4 h-4" />
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-100/85 via-white to-amber-50/75 border border-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_10px_rgba(234,88,12,0.12)]">
+              <img src="/icons/2d/icon-flame-2d.webp" alt="Cấp độ cay" className="w-6 h-6 object-contain" />
             </div>
             <div className="text-xs text-slate-700 space-y-0.5">
               <strong className="text-slate-900 block">1. Chọn cấp độ cay phù hợp:</strong>
@@ -79,8 +79,8 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
           </div>
 
           <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
-            <div className="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-              <Clock className="w-4 h-4" />
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-100/85 via-white to-yellow-50/75 border border-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_10px_rgba(245,158,11,0.12)]">
+              <img src="/icons/2d/icon-quality-dish-2d.webp" alt="Ăn nóng" className="w-6 h-6 object-contain" />
             </div>
             <div className="text-xs text-slate-700 space-y-0.5">
               <strong className="text-slate-900 block">2. Ăn nóng trong 15 - 20 phút:</strong>
@@ -91,8 +91,8 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
           </div>
 
           <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
-            <div className="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
-              <Thermometer className="w-4 h-4" />
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-100/85 via-white to-orange-50/75 border border-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_10px_rgba(225,29,72,0.12)]">
+              <img src="/icons/2d/icon-sun-2d.webp" alt="Hâm nóng" className="w-6 h-6 object-contain" />
             </div>
             <div className="text-xs text-slate-700 space-y-0.5">
               <strong className="text-slate-900 block">3. Cách hâm nóng tại nhà:</strong>
@@ -108,8 +108,8 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
       {careTab === 'hotpot' && (
         <div className="space-y-2.5">
           <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
-            <div className="w-8 h-8 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center shrink-0">
-              <Soup className="w-4 h-4" />
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-100/85 via-white to-amber-50/75 border border-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_10px_rgba(234,88,12,0.12)]">
+              <img src="/icons/2d/icon-catalog-bummi-2d.webp" alt="Nước dùng lẩu" className="w-6 h-6 object-contain" />
             </div>
             <div className="text-xs text-slate-700 space-y-0.5">
               <strong className="text-slate-900 block">1. Đun sôi nước dùng tomyum / ninh xương:</strong>
@@ -120,8 +120,8 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
           </div>
 
           <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
-            <div className="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-              <UtensilsCrossed className="w-4 h-4" />
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-100/85 via-white to-orange-50/75 border border-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_10px_rgba(245,158,11,0.12)]">
+              <img src="/icons/2d/icon-quality-dish-2d.webp" alt="Thứ tự nhúng" className="w-6 h-6 object-contain" />
             </div>
             <div className="text-xs text-slate-700 space-y-0.5">
               <strong className="text-slate-900 block">2. Thứ tự nhúng topping chuẩn vị:</strong>

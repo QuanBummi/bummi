@@ -22,8 +22,8 @@ export const GuaranteeModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
   const { featureFlags } = useStore();
   return (
     <div className="space-y-4">
-      <div className="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center mx-auto shadow-md shadow-orange-600/10 border border-orange-200/50 shrink-0">
-        <ShieldCheck className="w-6 h-6" />
+      <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-orange-100/85 via-white to-amber-50/75 flex items-center justify-center mx-auto border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_6px_16px_rgba(234,88,12,0.12)] shrink-0">
+        <img src="/icons/2d/icon-shield-2d.webp" alt="Cam kết" className="w-8 h-8 object-contain" />
       </div>
       <div className="text-center">
         <h3 className="font-bold text-base text-slate-900 tracking-tight">Cam Kết Món Ngon Nóng Hổi 100%</h3>
@@ -70,8 +70,8 @@ export const LocationsModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
 
   return (
     <div className="space-y-4">
-      <div className="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center mx-auto shadow-md shadow-orange-600/10 border border-orange-200/50 shrink-0">
-        <MapPin className="w-6 h-6" />
+      <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-orange-100/85 via-white to-amber-50/75 flex items-center justify-center mx-auto border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_6px_16px_rgba(234,88,12,0.12)] shrink-0">
+        <img src="/icons/2d/icon-map-pin-2d.webp" alt="Khu vực" className="w-8 h-8 object-contain" />
       </div>
       <div className="text-center">
         <h3 className="font-bold text-base text-slate-900 tracking-tight">
@@ -137,8 +137,8 @@ export const ServicesModalContent: React.FC<StoryModalProps> = ({ onClose }) => 
         {/* Card 1 */}
         <div className="p-4 rounded-2xl bg-white/95 border border-orange-200/80 shadow-xs flex flex-col justify-between space-y-3 hover:shadow-md transition-shadow">
           <div className="space-y-1.5">
-            <div className="w-10 h-10 rounded-xl bg-orange-100 text-orange-800 flex items-center justify-center">
-              <Flame className="w-5 h-5" />
+            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-orange-100/85 via-white to-amber-50/75 border border-white/95 flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_10px_rgba(234,88,12,0.12)]">
+              <img src="/icons/2d/icon-flame-2d.webp" alt="Món ăn hot" className="w-7 h-7 object-contain" />
             </div>
             <h4 className="font-bold text-sm text-slate-900">Món Ăn Hot Trend Chuẩn Vị</h4>
             <p className="text-[11px] text-slate-500 leading-relaxed">
@@ -162,8 +162,8 @@ export const ServicesModalContent: React.FC<StoryModalProps> = ({ onClose }) => 
         {/* Card 2 */}
         <div className="p-4 rounded-2xl bg-white/95 border border-amber-200/80 shadow-xs flex flex-col justify-between space-y-3 hover:shadow-md transition-shadow">
           <div className="space-y-1.5">
-            <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center">
-              <UtensilsCrossed className="w-5 h-5" />
+            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-100/85 via-white to-orange-50/75 border border-white/95 flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_10px_rgba(245,158,11,0.12)]">
+              <img src="/icons/2d/icon-quality-dish-2d.webp" alt="Combo tiệc" className="w-7 h-7 object-contain" />
             </div>
             <h4 className="font-bold text-sm text-slate-900">
               {featureFlags.canUseCart ? 'Đặt Combo Theo Yêu Cầu' : 'Tư Vấn Thực Đơn & Khẩu Vị'}

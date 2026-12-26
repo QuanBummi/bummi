@@ -281,8 +281,8 @@ export const CustomerOrderQrModal: React.FC<CustomerOrderQrModalProps> = ({
 
         {/* Modal Header */}
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center shadow-lg shadow-emerald-700/25 shrink-0">
-            <QrCode className="w-6 h-6 stroke-[2.2]" />
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-100/85 via-white to-amber-50/75 flex items-center justify-center border border-white/95 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(234,88,12,0.14)] shrink-0">
+            <img src="/icons/2d/icon-qr-code-2d.webp" alt="Mã QR" className="w-8 h-8 object-contain" />
           </div>
           <div>
             <div className="flex items-center gap-2">
