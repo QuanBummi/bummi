@@ -883,7 +883,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                 className="w-[52px] h-[52px] sm:w-14 sm:h-14 -mt-5 shrink-0 rounded-full bg-gradient-to-tr from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:to-amber-500 text-white shadow-[0_0_0_2.5px_rgba(255,255,255,0.95),0_8px_20px_rgba(234,88,12,0.45),inset_0_2px_3px_rgba(255,255,255,0.85)] flex items-center justify-center relative active:scale-90 transition-transform group p-3 cursor-pointer"
                 title="Tìm kiếm món ngon"
               >
-                <Search className="w-6 h-6 text-white stroke-[2.2] group-hover:scale-110 transition-transform" />
+                <img src="/icons/clay/icon-search-3d.webp" alt="Tìm kiếm" className="w-7 h-7 md:w-8 md:h-8 object-contain drop-shadow-sm group-hover:scale-110 transition-transform" />
               </button>
               )}
             </div>
