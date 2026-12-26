@@ -18,7 +18,7 @@ export const CategoryVisualGrid: React.FC<CategoryVisualGridProps> = ({
         <div>
           <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2.5">
             <img src="/icons/clay/icon-catalog-bummi-3d.webp" alt="Danh mục thực đơn" className="w-7 h-7 sm:w-8 sm:h-8 object-contain shrink-0" />
-            <span>Danh Mục Món Ngon Giới Trẻ</span>
+            <span>Menu</span>
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
             Mỳ cay 7 cấp độ, mỳ trộn sốt bơ phô mai, lẩu mini mang về &amp; đồ ăn vặt chiên giòn nóng hổi

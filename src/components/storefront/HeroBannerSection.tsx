@@ -92,19 +92,19 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
             </a>
           </div>
 
-          {/* 3 Key Trust Markers Centered */}
-          <div className="pt-3 border-t border-amber-100/80 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-[11px] sm:text-xs text-slate-600 font-medium">
-            <div className="flex items-center gap-2">
-              <img src="/icons/clay/icon-award-3d.webp" alt="Món ngon chuẩn vị" className="w-5 h-5 object-contain shrink-0" />
-              <span>{isCatalogue ? 'Chế biến tươi ngon chuẩn vị mỗi ngày' : 'Chế biến nóng hổi 100% khi có đơn'}</span>
+          {/* 3 Key Trust Markers Centered (Tam giác 2 trên 1 dưới ở Mobile/Tablet, 1 hàng ngang trên Desktop) */}
+          <div className="pt-3 border-t border-amber-100/80 grid grid-cols-2 lg:flex lg:flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:gap-x-6 lg:gap-8 text-[10.5px] sm:text-xs text-slate-600 font-medium">
+            <div className="flex items-center justify-center gap-1.5 sm:gap-2">
+              <img src="/icons/clay/icon-award-3d.webp" alt="Món ngon chuẩn vị" className="w-4 h-4 sm:w-5 sm:h-5 object-contain shrink-0" />
+              <span className="leading-snug">{isCatalogue ? 'Chế biến tươi ngon chuẩn vị mỗi ngày' : 'Chế biến nóng hổi 100% khi có đơn'}</span>
             </div>
-            <div className="flex items-center gap-2">
-              <img src="/icons/clay/icon-delivery-moto-3d.webp" alt="Giao hỏa tốc" className="w-5 h-5 object-contain shrink-0" />
-              <span>{isCatalogue ? 'Thực đơn Lẩu, Mỳ Cay & Ăn Vặt đa dạng' : 'Giao hỏa tốc 20P - 35P giữ trọn độ nóng giòn'}</span>
+            <div className="flex items-center justify-center gap-1.5 sm:gap-2">
+              <img src="/icons/clay/icon-delivery-moto-3d.webp" alt="Giao hỏa tốc" className="w-4 h-4 sm:w-5 sm:h-5 object-contain shrink-0" />
+              <span className="leading-snug">{isCatalogue ? 'Thực đơn Lẩu, Mỳ Cay & Ăn Vặt đa dạng' : 'Giao hỏa tốc 20P - 35P giữ trọn độ nóng giòn'}</span>
             </div>
-            <div className="flex items-center gap-1.5">
+            <div className="col-span-2 lg:col-span-1 flex items-center justify-center gap-1.5">
               <img src="/icons/icon-heart-3d.png" alt="Yêu thích" className="w-4 h-4 object-contain shrink-0" />
-              <span>{isCatalogue ? 'Sốt bơ tỏi & kim chi công thức độc quyền' : 'Tặng kèm sốt bơ tỏi & kim chi giòn ngon'}</span>
+              <span className="leading-snug">{isCatalogue ? 'Sốt bơ tỏi & kim chi công thức độc quyền' : 'Tặng kèm sốt bơ tỏi & kim chi giòn ngon'}</span>
             </div>
           </div>
         </div>
