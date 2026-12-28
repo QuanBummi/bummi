@@ -161,7 +161,7 @@ export const ProductDetailModal: React.FC = () => {
 
             <div className="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200/60 space-y-2 text-xs text-slate-600">
               <div className="flex items-center gap-2">
-                <Truck className="w-4 h-4 text-orange-600 shrink-0" />
+                <img src="/icons/clay/icon-delivery-moto-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                 <span>
                   {featureFlags.canUseCart
                     ? 'Giao hỏa tốc 20 - 35 phút nội thành Hà Nội'
@@ -169,11 +169,11 @@ export const ProductDetailModal: React.FC = () => {
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <Camera className="w-4 h-4 text-orange-600 shrink-0" />
+                <img src="/icons/2d-clean/icon-camera-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                 <span>Đóng gói sạch sẽ, tách nước dùng và topping riêng biệt</span>
               </div>
               <div className="flex items-center gap-2">
-                <HeartHandshake className="w-4 h-4 text-orange-600 shrink-0" />
+                <img src="/icons/clay/icon-award-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                 <span>Kèm sốt bơ tỏi, kim chi giòn ngọt chuẩn công thức</span>
               </div>
             </div>
@@ -185,7 +185,7 @@ export const ProductDetailModal: React.FC = () => {
               {/* Rating */}
               <div className="flex items-center gap-1.5 text-xs text-amber-500 mb-1.5">
                 <div className="flex items-center">
-                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                  <img src="/icons/clay/icon-star-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                   <span className="ml-1 font-semibold text-slate-700">{selectedProduct.rating.toFixed(1)}</span>
                 </div>
                 <span className="text-slate-400">({selectedProduct.reviewCount} đánh giá từ khách hàng)</span>
@@ -389,7 +389,7 @@ export const ProductDetailModal: React.FC = () => {
                 }}
                 className="text-xs py-2.5 px-4 flex-1 flex items-center justify-center gap-1.5 shadow-md rounded-xl font-bold cursor-pointer transition-all active:scale-95 whitespace-nowrap bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white"
               >
-                <MessageCircle className="w-4 h-4 shrink-0" />
+                <img src="/icons/clay/icon-chat-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                 <span>Liên Hệ Quán Bummi</span>
               </button>
             </div>
@@ -443,7 +443,7 @@ export const ProductDetailModal: React.FC = () => {
           <div className="mt-8 pt-6 border-t border-slate-200/80 space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-sm text-slate-900 flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-orange-600" />
+                <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                 <span>Món Ngon Cùng Danh Mục / Có Thể Bạn Thích</span>
               </h3>
               <span className="text-[11px] text-slate-400">Gợi ý từ Bummi</span>

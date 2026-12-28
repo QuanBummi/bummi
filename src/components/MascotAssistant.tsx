@@ -1,21 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useStore } from '../context/StoreContext';
-import {
-  Sparkles,
-  X,
-  Send,
-  Volume2,
-  PhoneCall,
-  ShoppingBag,
-  HelpCircle,
-  MessageCircle,
-  UtensilsCrossed,
-  ChevronRight,
-  ShieldCheck,
-  Truck,
-  Gift,
-  Move
-} from 'lucide-react';
+import { useThemeMode } from '../utils/themeMode';
+import { X, Send, Volume2, HelpCircle } from 'lucide-react';
 
 interface MascotMessage {
   id: string;
@@ -109,6 +95,7 @@ export const MascotAssistant: React.FC = () => {
   } = useStore();
   const isShowcaseMode = !featureFlags.canUseCart;
   const activeFaqs = isShowcaseMode ? SHOWCASE_FAQ_CHIPS : FAQ_CHIPS;
+  const { themeMode, setThemeMode, cycleThemeMode } = useThemeMode();
 
   const [isOpen, setIsOpen] = useState(false);
   // On mobile screens (< 768px), do not auto-show speech bubble to prevent covering hero content
@@ -313,9 +300,45 @@ export const MascotAssistant: React.FC = () => {
     setMessages((prev) => [...prev, userMsg]);
     setInputText('');
 
-    // Generate response (Supports Gemini 1.5 Flash when API key is configured)
+    // Generate response (Supports instant local theme control + Gemini Flash when API key is configured)
     const runResponse = async () => {
       let replyText = predefinedAnswer;
+
+      if (!replyText) {
+        const lower = questionText.toLowerCase();
+        const asksTheme =
+          lower.includes('chế độ') ||
+          lower.includes('giao diện') ||
+          lower.includes('nền ') ||
+          lower.includes('dark') ||
+          lower.includes('light') ||
+          lower.includes('ban đêm') ||
+          lower.includes('ban ngày') ||
+          lower.includes('màu tối') ||
+          lower.includes('màu sáng');
+
+        if (asksTheme && (lower.includes('tự động') || lower.includes('auto') || lower.includes('hệ thống') || lower.includes('thiết bị'))) {
+          setThemeMode('auto');
+          replyText = 'Bummi AI đã chuyển sang chế độ Tự động (đồng bộ Sáng/Tối theo thiết bị của bạn) rồi nha! 🌓';
+        } else if (
+          (asksTheme && (lower.includes('tối') || lower.includes('dark') || lower.includes('ban đêm')) && !lower.includes('tắt')) ||
+          lower.includes('bật tối') ||
+          lower.includes('bật dark') ||
+          lower.includes('dark mode')
+        ) {
+          setThemeMode('dark');
+          replyText = 'Bummi AI đã bật chế độ Tối (kính khói dịu mắt) cho bạn rồi nha! 🌙';
+        } else if (
+          (asksTheme && (lower.includes('sáng') || lower.includes('light') || lower.includes('ban ngày'))) ||
+          lower.includes('tắt tối') ||
+          lower.includes('tắt dark') ||
+          lower.includes('bật sáng') ||
+          lower.includes('light mode')
+        ) {
+          setThemeMode('light');
+          replyText = 'Bummi AI đã chuyển sang chế độ Sáng tươi mới cho bạn rồi nha! ☀️';
+        }
+      }
 
       if (!replyText && settings?.geminiApiKey) {
         setIsAiThinking(true);
@@ -476,7 +499,7 @@ export const MascotAssistant: React.FC = () => {
         {!isOpen && showBubble && (currentView as string) !== 'customer' && (
           <div
             onClick={handleMascotClick}
-            className={`absolute top-1/2 -translate-y-1/2 w-64 p-3 rounded-2xl bg-white/95 backdrop-blur-xl border border-emerald-300 shadow-xl text-xs text-slate-800 cursor-pointer animate-in fade-in zoom-in-95 duration-200 group hover:border-emerald-500 z-10 ${
+            className={`absolute top-1/2 -translate-y-1/2 w-64 p-3 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-orange-300 dark:border-orange-500/35 shadow-xl text-xs text-slate-800 dark:text-slate-100 cursor-pointer animate-in fade-in zoom-in-95 duration-200 group hover:border-orange-500 z-10 ${
               isRightSide ? 'right-full mr-3.5' : 'left-full ml-3.5'
             }`}
           >
@@ -485,21 +508,21 @@ export const MascotAssistant: React.FC = () => {
                 e.stopPropagation();
                 setShowBubble(false);
               }}
-              className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center text-[10px]"
+              className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white flex items-center justify-center text-[10px]"
             >
               ×
             </button>
-            <div className="flex items-center gap-1.5 text-[11px] font-bold text-orange-800 mb-0.5">
+            <div className="flex items-center gap-1.5 text-[11px] font-bold text-orange-800 dark:text-orange-300 mb-0.5">
               <span className="w-2 h-2 rounded-full bg-orange-500 shrink-0" />
               <span>Bummi AI</span>
             </div>
-            <p className="text-[11px] text-slate-700 leading-snug">
+            <p className="text-[11px] text-slate-700 dark:text-slate-300 leading-snug">
               {activeTips[tipIndex % activeTips.length]}
             </p>
 
             {/* Bubble arrow pointing towards mascot */}
             <div
-              className={`absolute top-1/2 -translate-y-1/2 w-3 h-3 bg-white/95 border-orange-300 rotate-45 ${
+              className={`absolute top-1/2 -translate-y-1/2 w-3 h-3 bg-white/95 dark:bg-slate-900/95 border-orange-300 dark:border-orange-500/35 rotate-45 ${
                 isRightSide
                   ? '-right-1.5 border-t border-r'
                   : '-left-1.5 border-b border-l'
@@ -549,7 +572,7 @@ export const MascotAssistant: React.FC = () => {
           />
 
           <div
-            className="mascot-modal-card fixed z-[90] flex flex-col bg-white/95 backdrop-blur-2xl rounded-3xl border border-white/90 shadow-[0_24px_60px_rgba(0,0,0,0.22),inset_0_1.5px_1px_rgba(255,255,255,1)] overflow-hidden animate-in fade-in zoom-in-95 duration-200"
+            className="mascot-modal-card fixed z-[90] flex flex-col bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl rounded-3xl border border-white/90 dark:border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.22),inset_0_1.5px_1px_rgba(255,255,255,1)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)] overflow-hidden animate-in fade-in zoom-in-95 duration-200"
             style={
               isMobile
                 ? {
@@ -585,7 +608,7 @@ export const MascotAssistant: React.FC = () => {
                     <h3 className="font-bold text-sm">Bummi AI</h3>
                     {isAdmin && (
                       <span className="text-[9px] font-black bg-white text-orange-800 px-1.5 py-0.2 rounded-full flex items-center gap-0.5">
-                        {settings.geminiApiKey ? <Sparkles className="w-2.5 h-2.5 text-purple-600" /> : null}
+                        {settings.geminiApiKey ? <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-2.5 h-2.5 object-contain" /> : null}
                         <span>{settings.geminiApiKey ? 'Gemini AI' : 'AI 24/7'}</span>
                       </span>
                     )}
@@ -598,6 +621,31 @@ export const MascotAssistant: React.FC = () => {
               </div>
 
                 <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => cycleThemeMode()}
+                    className={`px-2 py-1 rounded-xl flex items-center gap-1 text-[10px] font-bold border transition-all cursor-pointer ${
+                      themeMode === 'dark'
+                        ? 'bg-slate-900/90 border-indigo-400/50 text-sky-200 hover:bg-slate-800'
+                        : themeMode === 'auto'
+                        ? 'bg-indigo-700/80 border-sky-300/60 text-white hover:bg-indigo-700'
+                        : 'bg-sky-500/90 border-white/60 text-white hover:bg-sky-400'
+                    }`}
+                    title="Chuyển chế độ Sáng / Tối / Tự động"
+                  >
+                    <img
+                      src={
+                        themeMode === 'dark'
+                          ? '/icons/clay/icon-weather-moon-3d.webp'
+                          : themeMode === 'auto'
+                          ? '/icons/2d-clean/icon-theme-auto-2d.webp'
+                          : '/icons/clay/icon-weather-sun-3d.webp'
+                      }
+                      alt="Giao diện"
+                      className="w-3.5 h-3.5 object-contain shrink-0"
+                    />
+                    <span>{themeMode === 'dark' ? 'Tối' : themeMode === 'auto' ? 'Auto' : 'Sáng'}</span>
+                  </button>
                   <button
                     onClick={() => testCuteVoice('Chào bạn nha! Mình là Bummi AI đây nè!')}
                     className="p-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/20 transition-colors"
@@ -616,16 +664,16 @@ export const MascotAssistant: React.FC = () => {
               </div>
 
               {/* Quick FAQ Chips: Co giãn 2 hàng flex-wrap trên mobile, không bị khuất ngang */}
-              <div className="px-2.5 py-1.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center gap-1 text-xs">
+              <div className="px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200/80 dark:border-white/10 flex flex-wrap items-center gap-1 text-xs">
                 <span className="text-[9.5px] font-bold text-slate-400 uppercase tracking-wider shrink-0 flex items-center gap-1 mr-0.5">
-                  <HelpCircle className="w-3 h-3 text-orange-600" />
+                  <HelpCircle className="w-3 h-3 text-orange-600 dark:text-orange-400" />
                   <span>Hỏi nhanh:</span>
                 </span>
                 {activeFaqs.map((chip, idx) => (
                   <button
                     key={idx}
                     onClick={() => handleSendQuestion(chip.q, chip.a)}
-                    className="py-0.5 px-2 rounded-lg bg-white hover:bg-orange-50 text-[10px] font-semibold text-slate-700 hover:text-orange-800 border border-slate-200/80 hover:border-orange-300 whitespace-nowrap shadow-2xs transition-all cursor-pointer"
+                    className="py-0.5 px-2 rounded-lg bg-white dark:bg-slate-900/85 hover:bg-orange-50 dark:hover:bg-orange-950/60 text-[10px] font-semibold text-slate-700 dark:text-slate-200 hover:text-orange-800 dark:hover:text-orange-300 border border-slate-200/80 dark:border-white/10 hover:border-orange-300 whitespace-nowrap shadow-2xs transition-all cursor-pointer"
                   >
                     {chip.q}
                   </button>
@@ -642,7 +690,7 @@ export const MascotAssistant: React.FC = () => {
                   }`}
                 >
                   {msg.sender === 'mascot' && (
-                    <div className="w-7 h-7 rounded-full bg-orange-50 text-orange-800 flex items-center justify-center shrink-0 shadow-xs border border-orange-200 overflow-hidden">
+                    <div className="w-7 h-7 rounded-full bg-orange-50 dark:bg-orange-950/70 text-orange-800 flex items-center justify-center shrink-0 shadow-xs border border-orange-200 dark:border-orange-500/30 overflow-hidden">
                       <img src={settings.mascotImageUrl || '/images/mascot/mascot-1.webp'} alt="Bummi AI" className="w-5 h-5 object-contain" />
                     </div>
                   )}
@@ -651,7 +699,7 @@ export const MascotAssistant: React.FC = () => {
                     className={`max-w-[82%] p-3 rounded-2xl leading-relaxed shadow-xs ${
                       msg.sender === 'user'
                         ? 'bg-orange-600 text-white rounded-tr-none'
-                        : 'bg-slate-100/90 text-slate-800 rounded-tl-none border border-slate-200/60'
+                        : 'bg-slate-100/90 dark:bg-slate-800/90 text-slate-800 dark:text-slate-100 rounded-tl-none border border-slate-200/60 dark:border-white/10'
                     }`}
                   >
                     <p className="text-xs leading-relaxed">{msg.text}</p>
@@ -664,7 +712,7 @@ export const MascotAssistant: React.FC = () => {
                       {msg.sender === 'mascot' && (
                         <button
                           onClick={() => handleSpeakMessage(msg.text)}
-                          className="hover:text-orange-700 flex items-center gap-0.5 ml-2 font-semibold"
+                          className="hover:text-orange-700 dark:hover:text-orange-300 flex items-center gap-0.5 ml-2 font-semibold"
                           title="Đọc bằng giọng AI"
                         >
                           <Volume2 className="w-3 h-3" />
@@ -677,11 +725,11 @@ export const MascotAssistant: React.FC = () => {
               ))}
               {isAiThinking && (
                 <div className="flex gap-2 items-start justify-start animate-in fade-in duration-200">
-                  <div className="w-7 h-7 rounded-full bg-orange-50 text-orange-800 flex items-center justify-center shrink-0 shadow-xs border border-orange-200 overflow-hidden">
+                  <div className="w-7 h-7 rounded-full bg-orange-50 dark:bg-orange-950/70 text-orange-800 flex items-center justify-center shrink-0 shadow-xs border border-orange-200 dark:border-orange-500/30 overflow-hidden">
                     <img src={settings.mascotImageUrl || '/images/mascot/mascot-1.webp'} alt="Bummi AI" className="w-5 h-5 object-contain" />
                   </div>
-                  <div className="p-2.5 px-3.5 rounded-2xl bg-white/95 text-orange-950 rounded-tl-none border border-orange-200 shadow-2xs flex items-center gap-2 text-xs">
-                    <Sparkles className="w-3.5 h-3.5 text-orange-600 animate-spin" />
+                  <div className="p-2.5 px-3.5 rounded-2xl bg-white/95 dark:bg-slate-800/90 text-orange-950 dark:text-orange-100 rounded-tl-none border border-orange-200 dark:border-orange-500/30 shadow-2xs flex items-center gap-2 text-xs">
+                    <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-3.5 h-3.5 object-contain animate-pulse" />
                     <span className="font-medium text-[11px]">Bummi AI đang suy nghĩ câu trả lời cho bạn nè...</span>
                   </div>
                 </div>
@@ -695,7 +743,7 @@ export const MascotAssistant: React.FC = () => {
                 e.preventDefault();
                 handleSendQuestion(inputText);
               }}
-              className="p-2.5 bg-white border-t border-slate-100 flex items-center gap-2"
+              className="p-2.5 bg-white dark:bg-slate-900/95 border-t border-slate-100 dark:border-white/10 flex items-center gap-2"
             >
               <input
                 type="text"

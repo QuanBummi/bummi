@@ -343,7 +343,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                             className="text-slate-400 hover:text-rose-600 flex items-center gap-0.5 transition-colors cursor-pointer"
                             title="Xóa tất cả"
                           >
-                            <Trash2 className="w-3 h-3" />
+                            <img src="/icons/2d-clean/icon-trash-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                             <span>Xóa hết</span>
                           </button>
                         )}
@@ -403,7 +403,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                             {featureFlags.canUseVouchers && (
                             <div className="p-3 rounded-2xl bg-gradient-to-tr from-amber-50 via-orange-50 to-yellow-100/60 border border-amber-200/90 shadow-xs">
                               <div className="flex items-center gap-1.5 font-bold text-xs text-amber-950">
-                                <Gift className="w-4 h-4 text-orange-600 shrink-0" />
+                                <img src="/icons/clay/icon-gift-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                                 <span>Voucher Chào Mừng Khách Mới</span>
                               </div>
                               <p className="text-[11px] text-amber-900/90 mt-1 leading-snug">
@@ -412,7 +412,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                             </div>
                             )}
                             <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/60 text-slate-500 text-[10.5px] leading-snug flex items-center gap-2">
-                              <Sparkles className="w-4 h-4 text-orange-600 shrink-0" />
+                              <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                               <span>
                                 {featureFlags.canUseCart
                                   ? 'Tiến độ nấu món & giao hàng sẽ được cập nhật liên tục tại đây sau khi bạn đặt món.'
@@ -1019,7 +1019,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                 className="absolute right-1 text-slate-400 hover:text-emerald-600 p-0.5 rounded-lg transition-colors"
                 title="Tìm kiếm"
               >
-                <Search className="w-3.5 h-3.5" />
+                <img src="/icons/2d-clean/icon-search-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
               </button>
             </form>
           </div>
@@ -1075,7 +1075,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                               className="text-slate-400 hover:text-rose-600 flex items-center gap-0.5 transition-colors"
                               title="Xóa tất cả"
                             >
-                              <Trash2 className="w-3 h-3" />
+                              <img src="/icons/2d-clean/icon-trash-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                               <span>Xóa hết</span>
                             </button>
                           )}
@@ -1127,7 +1127,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                               {featureFlags.canUseVouchers && (
                               <div className="p-3 rounded-2xl bg-gradient-to-tr from-orange-50 via-amber-50 to-orange-100/60 border border-orange-200/90 shadow-xs">
                                 <div className="flex items-center gap-1.5 font-bold text-xs text-orange-950">
-                                  <Gift className="w-4 h-4 text-orange-600 shrink-0" />
+                                  <img src="/icons/clay/icon-gift-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                                   <span>Voucher Chào Mừng Khách Mới</span>
                                 </div>
                                 <p className="text-[11px] text-orange-800/90 mt-1 leading-snug">

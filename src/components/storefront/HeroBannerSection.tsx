@@ -26,7 +26,7 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
     : heroConfig.subtitle;
   const displayCtaText =
     isCatalogue && /đặt/i.test(heroConfig.ctaText || '')
-      ? 'Khám Phá Thực Đơn 🥢'
+      ? 'Khám Phá Thực Đơn'
       : heroConfig.ctaText;
   const displayCtaSecondary =
     isCatalogue && /đặt/i.test(heroConfig.ctaSecondaryText || '')
@@ -110,7 +110,7 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
         </div>
 
         {/* Subtle background ambient graphic decoration */}
-        <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-[550px] h-[320px] rounded-full bg-gradient-to-tr from-emerald-300/20 via-pink-200/15 to-transparent blur-3xl pointer-events-none" />
+        <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-[550px] h-[320px] rounded-full bg-gradient-to-tr from-sky-300/18 via-amber-200/15 to-transparent blur-3xl pointer-events-none" />
       </div>
     </section>
   );

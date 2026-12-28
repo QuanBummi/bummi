@@ -121,6 +121,13 @@ export const applyTheme = (config: ThemeConfig) => {
   const jewelRgb = hexToRgb(jewelSolid) || rgb;
   const jewelGlow = `rgba(${jewelRgb.r}, ${jewelRgb.g}, ${jewelRgb.b}, 0.38)`;
 
+  // Phiên bản màu nhấn sáng dịu đọc rõ trên nền Kính Khói Đen (Dark Mode)
+  const darkReadablePrimary = hslToHex(hsl.h, Math.min(92, Math.max(hsl.s, 75)), Math.max(62, Math.min(72, hsl.l + 18)));
+  const darkReadableRgb = hexToRgb(darkReadablePrimary) || { r: 251, g: 146, b: 60 };
+  const darkTintBg = `rgba(${darkReadableRgb.r}, ${darkReadableRgb.g}, ${darkReadableRgb.b}, 0.14)`;
+  const darkTintBorder = `rgba(${darkReadableRgb.r}, ${darkReadableRgb.g}, ${darkReadableRgb.b}, 0.36)`;
+  const darkGlow = `rgba(${darkReadableRgb.r}, ${darkReadableRgb.g}, ${darkReadableRgb.b}, 0.26)`;
+
   // 1. Ensure Google Font is loaded dynamically
   if (GOOGLE_FONTS_MAP[font]) {
     const fontLinkId = `google-font-${font.replace(/\s+/g, '-').toLowerCase()}`;
@@ -401,6 +408,134 @@ export const applyTheme = (config: ThemeConfig) => {
     input:focus, select:focus, textarea:focus {
       border-color: ${primary} !important;
       outline-color: ${primary} !important;
+    }
+
+    /* ========================================================
+       DARK MODE (html.dark) — Smoked Obsidian Glass Overrides
+       ======================================================== */
+    html.dark .btn-add-cart {
+      border: 1.5px solid ${darkTintBorder} !important;
+      background-color: rgba(24, 28, 26, 0.86) !important;
+      color: ${darkReadablePrimary} !important;
+    }
+    html.dark .btn-add-cart:hover {
+      background-color: ${darkTintBg} !important;
+      border-color: ${darkReadablePrimary} !important;
+      color: #ffffff !important;
+    }
+    html.dark .btn-add-cart svg {
+      color: ${darkReadablePrimary} !important;
+    }
+
+    html.dark .management-action-btn {
+      border: 1.5px solid ${darkTintBorder} !important;
+      background-color: rgba(22, 27, 25, 0.84) !important;
+      color: ${darkReadablePrimary} !important;
+    }
+    html.dark .management-action-btn:hover {
+      background-color: ${jewelSolid} !important;
+      border-color: ${darkReadablePrimary} !important;
+      color: #ffffff !important;
+    }
+
+    html.dark .header-dropdown-item:hover,
+    html.dark .header-dropdown-item.active {
+      background-color: ${darkTintBg} !important;
+    }
+    html.dark .header-dropdown-item:hover .item-title,
+    html.dark .header-dropdown-item.active .item-title,
+    html.dark .header-dropdown-badge,
+    html.dark .active-nav-pill {
+      color: ${darkReadablePrimary} !important;
+    }
+    html.dark .header-dropdown-icon {
+      background-color: ${darkTintBg} !important;
+      color: ${darkReadablePrimary} !important;
+    }
+    html.dark .active-nav-pill {
+      border-color: ${darkTintBorder} !important;
+    }
+
+    html.dark .product-price,
+    html.dark .fixed-price-red-orange {
+      color: #ff6b4a !important;
+    }
+
+    html.dark .btn-secondary:hover {
+      border-color: ${darkReadablePrimary} !important;
+      color: ${darkReadablePrimary} !important;
+    }
+
+    html.dark .theme-light-bg:not(.keep-light-surface),
+    html.dark .bg-emerald-50:not(.keep-light-surface),
+    html.dark .bg-emerald-100:not(.keep-light-surface),
+    html.dark [class~="bg-emerald-50"]:not(.keep-light-surface),
+    html.dark [class~="bg-emerald-100"]:not(.keep-light-surface) {
+      background-color: ${darkTintBg} !important;
+    }
+
+    html.dark .theme-text-primary,
+    html.dark .text-emerald-700:not(.fixed-semantic):not(.fixed-price-red-orange):not(.product-price),
+    html.dark .text-emerald-800:not(.fixed-semantic):not(.fixed-price-red-orange):not(.product-price),
+    html.dark .text-emerald-900:not(.fixed-semantic):not(.fixed-price-red-orange):not(.product-price),
+    html.dark [class~="text-emerald-700"]:not(.fixed-semantic):not(.fixed-price-red-orange):not(.product-price),
+    html.dark [class~="text-emerald-800"]:not(.fixed-semantic):not(.fixed-price-red-orange):not(.product-price),
+    html.dark [class~="text-emerald-900"]:not(.fixed-semantic):not(.fixed-price-red-orange):not(.product-price),
+    html.dark .hover\\:text-emerald-700:hover:not(.fixed-semantic),
+    html.dark .hover\\:text-emerald-800:hover:not(.fixed-semantic),
+    html.dark [class~="hover:text-emerald-700"]:hover:not(.fixed-semantic),
+    html.dark [class~="hover:text-emerald-800"]:hover:not(.fixed-semantic) {
+      color: ${darkReadablePrimary} !important;
+    }
+
+    html.dark .theme-border-primary,
+    html.dark .border-emerald-200:not(.fixed-semantic),
+    html.dark .border-emerald-300:not(.fixed-semantic),
+    html.dark .border-emerald-400:not(.fixed-semantic),
+    html.dark .border-emerald-500:not(.fixed-semantic),
+    html.dark [class~="border-emerald-200"]:not(.fixed-semantic),
+    html.dark [class~="border-emerald-300"]:not(.fixed-semantic),
+    html.dark [class~="border-emerald-400"]:not(.fixed-semantic),
+    html.dark [class~="border-emerald-500"]:not(.fixed-semantic) {
+      border-color: ${darkTintBorder} !important;
+    }
+
+    html.dark .btn-scroll-to-top {
+      border: 1.5px solid ${darkTintBorder} !important;
+      background-color: rgba(14, 26, 23, 0.90) !important;
+      color: ${darkReadablePrimary} !important;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 14px ${darkGlow} !important;
+    }
+    html.dark .btn-scroll-to-top:hover {
+      background-color: ${darkTintBg} !important;
+      border-color: ${darkReadablePrimary} !important;
+      color: #ffffff !important;
+    }
+    html.dark .btn-scroll-to-top svg {
+      color: ${darkReadablePrimary} !important;
+      stroke: ${darkReadablePrimary} !important;
+    }
+
+    html.dark .nav-menu-pill:hover {
+      color: ${darkReadablePrimary} !important;
+      background-color: ${darkTintBg} !important;
+    }
+    html.dark .nav-menu-pill:hover svg {
+      color: ${darkReadablePrimary} !important;
+    }
+
+    html.dark .ambient-blob-1 {
+      background: radial-gradient(circle, ${darkGlow} 0%, ${darkTintBg} 55%, transparent 75%) !important;
+    }
+
+    html.dark ::selection {
+      background-color: ${darkTintBg} !important;
+      color: #ffffff !important;
+    }
+
+    html.dark input:focus, html.dark select:focus, html.dark textarea:focus {
+      border-color: ${darkReadablePrimary} !important;
+      outline-color: ${darkReadablePrimary} !important;
     }
   `;
 };

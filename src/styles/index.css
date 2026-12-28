@@ -1064,3 +1064,69 @@ body {
   }
 }
 
+/* ========================================================
+   DARK MODE FOUNDATION (html.dark) — Deep Night Moss Obsidian
+   ======================================================== */
+html.dark body {
+  color: #f1f5f9;
+  background: linear-gradient(135deg, #061311 0%, #091d1a 38%, #071915 72%, #0a1f1c 100%);
+  background-attachment: fixed;
+}
+
+html.dark .ambient-blob-1 {
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.13) 0%, rgba(14, 165, 233, 0.04) 55%, transparent 75%);
+}
+html.dark .ambient-blob-2 {
+  background: radial-gradient(circle, rgba(163, 230, 53, 0.10) 0%, rgba(132, 204, 22, 0.03) 55%, transparent 75%);
+}
+html.dark .ambient-blob-3 {
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.11) 0%, rgba(251, 146, 60, 0.04) 55%, transparent 75%);
+}
+html.dark .ambient-blob-4 {
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.12) 0%, rgba(45, 212, 191, 0.04) 55%, transparent 75%);
+}
+html.dark .ambient-blob-5 {
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.12) 0%, rgba(245, 158, 11, 0.07) 40%, transparent 70%);
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: rgba(9, 22, 20, 0.65);
+}
+
+html.dark {
+  --cms-brand-text: #f1f5f9;
+  --cms-brand-text-muted: #94a3b8;
+  --cms-brand-primary: #fb923c;
+  --cms-brand-primary-dark: #ea580c;
+  --cms-brand-primary-light: rgba(249, 115, 22, 0.16);
+  --cms-brand-border: rgba(251, 146, 60, 0.36);
+  --cms-line: rgba(255, 255, 255, 0.12);
+}
+
+html.dark .status-badge.pending {
+  background: rgba(180, 83, 9, 0.28);
+  color: #fcd34d;
+  border-color: rgba(251, 191, 36, 0.45);
+}
+html.dark .status-badge.arranging {
+  background: rgba(107, 33, 168, 0.3);
+  color: #d8b4fe;
+  border-color: rgba(192, 132, 252, 0.45);
+}
+html.dark .status-badge.shipping {
+  background: rgba(3, 105, 161, 0.32);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.45);
+}
+html.dark .status-badge.completed {
+  background: rgba(4, 120, 87, 0.32);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.45);
+}
+html.dark .status-badge.cancelled {
+  background: rgba(159, 18, 57, 0.34);
+  color: #fda4af;
+  border-color: rgba(251, 113, 133, 0.45);
+}
+
+

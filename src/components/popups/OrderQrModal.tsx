@@ -42,7 +42,7 @@ export const OrderQrModal: React.FC<OrderQrModalProps> = ({
         {/* Header Tag */}
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-100 text-orange-900 text-[11px] font-bold border border-orange-200">
-            <QrCode className="w-3.5 h-3.5 text-orange-600" />
+            <img src="/icons/clay/icon-qr-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
             <span>Mã QR Nhận Món &amp; Tích Điểm</span>
           </div>
           <h3 className="font-sans font-bold text-lg text-slate-900">
@@ -54,7 +54,7 @@ export const OrderQrModal: React.FC<OrderQrModalProps> = ({
         </div>
 
         {/* QR Code Container with Frame */}
-        <div className="p-4 rounded-2xl bg-white border-2 border-dashed border-orange-300 shadow-inner flex flex-col items-center justify-center relative group">
+        <div className="p-4 rounded-2xl bg-white keep-light-surface border-2 border-dashed border-orange-300 shadow-inner flex flex-col items-center justify-center relative group">
           <img
             src={qrImageUrl}
             alt={`Mã QR Đơn Hàng #${order.id}`}
@@ -89,7 +89,7 @@ export const OrderQrModal: React.FC<OrderQrModalProps> = ({
           )}
           <div className="flex items-center justify-between text-purple-700 font-semibold pt-1 border-t border-slate-200/60">
             <span className="flex items-center gap-1">
-              <Sparkles className="w-3.5 h-3.5" />
+              <img src="/icons/clay/icon-sparkles-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
               <span>Điểm thưởng tích lũy:</span>
             </span>
             <span className="font-bold text-sm">+{pointsEarned} điểm</span>

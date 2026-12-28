@@ -104,7 +104,7 @@ export const CustomDesignModal: React.FC<CustomDesignModalProps> = ({ onClose })
 
         <div className="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 text-left space-y-2 text-xs text-slate-700">
           <div className="flex items-start gap-2.5">
-            <Flame className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
+            <img src="/icons/clay/icon-fire-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0 mt-0.5" />
             <div>
               <strong>Quy trình chuẩn bị món:</strong> Bếp của quán sẽ kiểm tra nguyên liệu tươi trong ngày và chuẩn bị combo theo đúng mức giá và dặn dò của bạn.
             </div>
@@ -241,7 +241,7 @@ export const CustomDesignModal: React.FC<CustomDesignModalProps> = ({ onClose })
               className="absolute top-1.5 right-1.5 p-1 bg-red-600 text-white rounded-full hover:bg-red-700 transition-colors shadow-md cursor-pointer"
               title="Xóa ảnh này"
             >
-              <Trash2 className="w-3.5 h-3.5" />
+              <img src="/icons/2d-clean/icon-trash-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
             </button>
           </div>
         ) : (

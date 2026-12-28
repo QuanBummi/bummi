@@ -98,7 +98,7 @@ export const ShippingPolicyModal: React.FC<ShippingPolicyModalProps> = ({ onClos
       {/* 4 Tiêu Chuẩn Giao Hàng Của Bếp VV */}
       <div className="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200 space-y-2.5 text-xs text-slate-700">
         <div className="font-bold text-xs text-slate-900 flex items-center gap-1.5 pb-1 border-b border-slate-200">
-          <ShieldCheck className="w-4 h-4 text-orange-600" />
+          <img src="/icons/clay/icon-shield-3d.webp" alt="" className="w-4 h-4 object-contain" />
           <span>Quy Trình &amp; Cam Kết Vận Chuyển Món Nóng Chuẩn Vị</span>
         </div>
 

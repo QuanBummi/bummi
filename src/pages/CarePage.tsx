@@ -338,7 +338,7 @@ export const CarePage: React.FC = () => {
       <div className="glass-panel p-6 sm:p-8 rounded-[32px] border border-orange-200/70 shadow-sm space-y-5">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
-            <Flame className="w-5 h-5 text-orange-600" />
+            <img src="/icons/clay/icon-fire-3d.webp" alt="" className="w-5 h-5 object-contain" />
             <span>Thang Đo Cấp Độ Cay Chuẩn Bummi</span>
           </h2>
           <p className="text-xs text-slate-500 mt-1">
@@ -350,7 +350,7 @@ export const CarePage: React.FC = () => {
           {SPICE_LEVEL_EXPLANATIONS.map((item, idx) => (
             <div key={idx} className="p-4 rounded-2xl bg-white/90 border border-slate-200/80 shadow-xs space-y-1">
               <h4 className="font-bold text-xs text-orange-900 flex items-center gap-1.5">
-                <Flame className="w-3.5 h-3.5 text-orange-600" />
+                <img src="/icons/clay/icon-fire-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                 <span>{item.level}</span>
               </h4>
               <p className="text-[11px] text-slate-600 leading-relaxed">{item.desc}</p>

@@ -71,7 +71,7 @@ export const WeddingEventModal: React.FC<WeddingEventModalProps> = ({ onClose })
         {/* Section 2: Đại Tiệc Lẩu Mini & Liên Hoan Lớp */}
         <div className="p-4 rounded-2xl bg-gradient-to-b from-amber-50/70 to-rose-50/40 border border-amber-200/80 shadow-xs space-y-3">
           <div className="flex items-center gap-2 pb-2 border-b border-amber-200/60">
-            <Flame className="w-4 h-4 text-orange-600" />
+            <img src="/icons/clay/icon-fire-3d.webp" alt="" className="w-4 h-4 object-contain" />
             <h4 className="font-extrabold text-xs sm:text-sm text-slate-900 uppercase tracking-wide">
               2. Đại Tiệc Lẩu Mini (6 - 15 người)
             </h4>
