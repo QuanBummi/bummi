@@ -9,8 +9,9 @@ import { useStore } from '../context/StoreContext';
 
 export const FloralCornerTopLeft: React.FC<{ className?: string; src?: string }> = ({ className = '', src }) => {
   const { settings } = useStore();
-  let leftImage = src || settings.floralCornerTopLeftImage || settings.floralCornerTopImage;
-  if (!leftImage || leftImage === 'none' || leftImage.includes('/floral/')) {
+  let leftImage = src ?? settings.floralCornerTopLeftImage ?? settings.floralCornerTopImage;
+  if (leftImage === 'none' || leftImage === '') return null;
+  if (!leftImage || leftImage.includes('/floral/')) {
     leftImage = '/images/mascot/mascot-2.webp';
   }
   return (
@@ -26,8 +27,9 @@ export const FloralCornerTopLeft: React.FC<{ className?: string; src?: string }>
 
 export const FloralCornerTopRight: React.FC<{ className?: string; src?: string }> = ({ className = '', src }) => {
   const { settings } = useStore();
-  let rightImage = src || settings.floralCornerTopRightImage || settings.floralCornerTopImage;
-  if (!rightImage || rightImage === 'none' || rightImage.includes('/floral/')) {
+  let rightImage = src ?? settings.floralCornerTopRightImage ?? settings.floralCornerTopImage;
+  if (rightImage === 'none' || rightImage === '') return null;
+  if (!rightImage || rightImage.includes('/floral/')) {
     rightImage = '/images/mascot/mascot-3-flipped.webp';
   }
   return (

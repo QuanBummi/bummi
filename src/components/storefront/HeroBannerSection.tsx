@@ -34,7 +34,7 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
       : heroConfig.ctaSecondaryText;
   return (
     <section className="container pt-4 sm:pt-6">
-      <div className="glass-panel px-4 pt-3.5 pb-6 sm:px-10 sm:pt-4 sm:pb-10 relative overflow-hidden bg-white/88 dark:bg-[#171614]/90 backdrop-blur-2xl rounded-[32px] sm:rounded-[40px] border border-white/95 dark:border-orange-400/18 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.08),inset_0_1.5px_2px_rgba(255,255,255,1)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.12)] text-center transition-all duration-300">
+      <div className="glass-panel px-4 pt-3.5 pb-6 sm:px-10 sm:pt-4 sm:pb-10 relative overflow-hidden bg-gradient-to-br from-amber-50/75 via-white/90 to-orange-50/65 dark:bg-[#171614]/90 backdrop-blur-2xl rounded-[32px] sm:rounded-[40px] border border-orange-100/90 dark:border-orange-400/18 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.08),inset_0_1.5px_2px_rgba(255,255,255,1)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.12)] text-center transition-all duration-300">
         {/* 1. ARTISTIC CORNER GRAPHICS - 2 LINH VẬT ĐẦU TRANG */}
         <FloralCornerTopLeft className="absolute top-1 left-1 sm:top-2 sm:left-2 w-16 h-16 sm:w-24 sm:h-24 lg:w-32 lg:h-32 z-0 opacity-95 transition-transform duration-500 hover:scale-110 pointer-events-none" />
         <FloralCornerTopRight className="absolute top-1 right-1 sm:top-2 sm:right-2 w-16 h-16 sm:w-24 sm:h-24 lg:w-32 lg:h-32 z-0 opacity-95 transition-transform duration-500 hover:scale-110 pointer-events-none" />

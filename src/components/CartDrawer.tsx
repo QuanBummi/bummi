@@ -196,22 +196,12 @@ export const CartDrawer: React.FC = () => {
         setDetailStreet(res.detailedAddress);
       }
 
-      const accInfo = res.accuracy ? ` (Độ chính xác: ±${Math.round(res.accuracy)}m)` : '';
       if (!res.isWithinHanoi) {
-        showToast(
-          `Vị trí hiện tại cách tiệm ${res.distanceKm}km (ngoài phạm vi giao hàng Hà Nội). Vui lòng chọn địa chỉ người nhận tại Hà Nội!`,
-          'error'
-        );
+        showToast(`Vị trí cách quán ${res.distanceKm}km (ngoài khu vực giao Hà Nội).`, 'error');
       } else if (res.warnOverDistance) {
-        showToast(
-          `Đã định vị & tự điền: ${res.detailedAddress || res.wardName}${accInfo} - ${res.distanceKm}km. Bạn có thể sửa thêm số phòng/ngõ nếu cần!`,
-          'info'
-        );
+        showToast(`Đã định vị: ${res.detailedAddress || res.wardName} (${res.distanceKm}km).`, 'info');
       } else {
-        showToast(
-          `Đã định vị & tự điền địa chỉ: ${res.detailedAddress || res.wardName}${accInfo} - ${res.distanceKm}km`,
-          'success'
-        );
+        showToast(`Đã điền địa chỉ: ${res.detailedAddress || res.wardName} (${res.distanceKm}km)`, 'success');
       }
     } catch (err: any) {
       showToast(err?.message || 'Không thể lấy vị trí hiện tại.', 'error');
@@ -592,7 +582,7 @@ export const CartDrawer: React.FC = () => {
 
     // Item 6: Require customer login to apply voucher, preventing unauthorized anonymous usage
     if (!customer && !isAdmin) {
-      showToast('🌸 Vui lòng đăng nhập số điện thoại để lưu mã và áp dụng ưu đãi này nha!', 'info');
+      showToast('Vui lòng đăng nhập SĐT để dùng mã ưu đãi!', 'info');
       setIsVoucherModalOpen(false);
       setIsCartOpen(false);
       setAuthModalMode('customer');
@@ -653,7 +643,7 @@ export const CartDrawer: React.FC = () => {
   // Auto-pick best 2 vouchers
   const handleAutoPickBest = () => {
     if (!customer && !isAdmin) {
-      showToast('🌸 Vui lòng đăng nhập số điện thoại để tự động chọn voucher hời nhất nha!', 'info');
+      showToast('Vui lòng đăng nhập SĐT để chọn voucher!', 'info');
       setIsVoucherModalOpen(false);
       setIsCartOpen(false);
       setAuthModalMode('customer');
@@ -683,7 +673,7 @@ export const CartDrawer: React.FC = () => {
       });
       appliedCount++;
     }
-    showToast(`⚡ Đã tự động áp dụng combo ${appliedCount} voucher hời nhất!`, 'success');
+    showToast(`Đã áp dụng ${appliedCount} voucher tốt nhất!`, 'success');
   };
 
   // Dynamic Voucher Re-validation
@@ -771,7 +761,7 @@ export const CartDrawer: React.FC = () => {
     }
 
     if (!isValidVietnamesePhone(senderPhone.trim())) {
-      showToast('Số điện thoại người gửi không hợp lệ! Vui lòng nhập đúng 10 số nhà mạng Việt Nam.', 'error');
+      showToast('Số điện thoại không hợp lệ! Vui lòng nhập lại', 'error');
       return;
     }
 
@@ -784,22 +774,22 @@ export const CartDrawer: React.FC = () => {
     }
 
     if (!isValidVietnamesePhone(finalRecipientPhone)) {
-      showToast('Số điện thoại người nhận món không hợp lệ! Vui lòng nhập đúng 10 số nhà mạng Việt Nam.', 'error');
+      showToast('Số điện thoại không hợp lệ! Vui lòng nhập lại', 'error');
       return;
     }
 
     if (!detailStreet.trim()) {
-      showToast('Vui lòng nhập số nhà, ngõ/ngách hoặc tên tòa nhà nhận món!', 'error');
+      showToast('Vui lòng nhập số nhà, ngõ hoặc tên tòa nhà!', 'error');
       return;
     }
 
     if (shippingKm > maxRadius) {
-      showToast(`Vượt quá bán kính giao hàng tối đa (${maxRadius}km)! Quán chỉ nhận đơn dưới ${maxRadius}km.`, 'error');
+      showToast(`Ngoài bán kính giao tối đa (${maxRadius}km).`, 'error');
       return;
     }
 
     if (shippingKm > warnRadius && !agreedOverDistance) {
-      showToast(`Vui lòng tích đồng ý nhận món khi vận chuyển xa trên ${warnRadius}km!`, 'error');
+      showToast(`Vui lòng xác nhận giao xa trên ${warnRadius}km!`, 'error');
       return;
     }
 

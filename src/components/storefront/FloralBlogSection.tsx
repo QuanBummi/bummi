@@ -31,7 +31,8 @@ export const FloralBlogSection: React.FC<FloralBlogSectionProps> = ({
   return (
     <>
       <section className="container">
-        <div className="flex items-center justify-between pb-3 sm:pb-4">
+        <div className="glass-panel p-4 sm:p-6 md:p-8 bg-gradient-to-br from-amber-50/70 via-white/85 to-orange-50/60 rounded-[28px] sm:rounded-[34px] border border-orange-100/85 space-y-4">
+        <div className="flex items-center justify-between">
           <div>
             <h3 className="text-base sm:text-xl font-bold text-slate-900 flex items-center gap-2.5">
               <img src="/icons/clay/icon-book-open-3d.webp" alt="Cẩm nang" className="w-7 h-7 sm:w-8 sm:h-8 object-contain shrink-0" />
@@ -52,7 +53,7 @@ export const FloralBlogSection: React.FC<FloralBlogSectionProps> = ({
           {heroArticle && (
             <div
               onClick={() => setSelectedArticle(heroArticle)}
-              className="glass-card rounded-[24px] overflow-hidden border border-emerald-200/90 shadow-sm active:scale-98 transition-all cursor-pointer bg-white/95"
+              className="glass-card rounded-[24px] overflow-hidden border border-orange-200/90 shadow-sm active:scale-98 transition-all cursor-pointer bg-white/95"
             >
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100">
                 <img
@@ -126,7 +127,7 @@ export const FloralBlogSection: React.FC<FloralBlogSectionProps> = ({
             <div
               key={art.id}
               onClick={() => setSelectedArticle(art)}
-              className="glass-card rounded-[24px] overflow-hidden border border-white/80 cursor-pointer group hover:shadow-xl transition-all flex flex-col justify-between"
+              className="glass-card rounded-[24px] overflow-hidden bg-white/95 border border-orange-100/80 cursor-pointer group hover:shadow-xl transition-all flex flex-col justify-between"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
                 <img
@@ -147,7 +148,7 @@ export const FloralBlogSection: React.FC<FloralBlogSectionProps> = ({
                     <span>{art.readTime}</span>
                     <span>• {art.publishedAt}</span>
                   </div>
-                  <h4 className="font-bold text-sm text-slate-900 group-hover:text-emerald-700 transition-colors leading-snug">
+                  <h4 className="font-bold text-sm text-slate-900 group-hover:text-orange-700 transition-colors leading-snug">
                     {art.title}
                   </h4>
                   <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
@@ -155,13 +156,14 @@ export const FloralBlogSection: React.FC<FloralBlogSectionProps> = ({
                   </p>
                 </div>
 
-                <div className="pt-2 border-t border-slate-100 flex items-center text-xs font-semibold text-emerald-700 gap-1 group-hover:translate-x-1 transition-transform">
+                <div className="pt-2 border-t border-slate-100 flex items-center text-xs font-semibold text-orange-700 gap-1 group-hover:translate-x-1 transition-transform">
                   <span>Đọc tiếp</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </div>
               </div>
             </div>
           ))}
+        </div>
         </div>
       </section>
 
