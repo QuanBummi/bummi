@@ -338,7 +338,7 @@ export const CarePage: React.FC = () => {
       <div className="glass-panel p-6 sm:p-8 rounded-[32px] border border-orange-200/70 shadow-sm space-y-5">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
-            <img src="/icons/clay/icon-fire-3d.webp" alt="" className="w-5 h-5 object-contain" />
+            <img src="/icons/2d-clean/icon-flame-2d.webp" alt="" className="w-5 h-5 object-contain" />
             <span>Thang Đo Cấp Độ Cay Chuẩn Bummi</span>
           </h2>
           <p className="text-xs text-slate-500 mt-1">
@@ -350,7 +350,7 @@ export const CarePage: React.FC = () => {
           {SPICE_LEVEL_EXPLANATIONS.map((item, idx) => (
             <div key={idx} className="p-4 rounded-2xl bg-white/90 border border-slate-200/80 shadow-xs space-y-1">
               <h4 className="font-bold text-xs text-orange-900 flex items-center gap-1.5">
-                <img src="/icons/clay/icon-fire-3d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
+                <img src="/icons/2d-clean/icon-flame-2d.webp" alt="" className="w-3.5 h-3.5 object-contain" />
                 <span>{item.level}</span>
               </h4>
               <p className="text-[11px] text-slate-600 leading-relaxed">{item.desc}</p>
@@ -360,12 +360,12 @@ export const CarePage: React.FC = () => {
       </div>
 
       {/* 5. FOOTER CTA */}
-      <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-orange-600 via-amber-600 to-orange-700 text-white text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+      <div className="glass-panel rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-amber-50/75 via-white/90 to-orange-50/65 border border-orange-100/90 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
         <div className="space-y-1">
-          <h3 className="text-lg font-bold">
+          <h3 className="text-lg font-bold text-slate-900">
             {featureFlags.canUseCart ? 'Thèm Món Ngon Nóng Hổi Ngay Bây Giờ?' : 'Khám Phá Thực Đơn Đa Dạng Tại Bummi?'}
           </h3>
-          <p className="text-xs text-orange-100">
+          <p className="text-xs text-slate-600">
             {featureFlags.canUseCart
               ? 'Bếp Bummi luôn sẵn sàng nhận đơn và ship hỏa tốc 20 - 35 phút!'
               : 'Xem chi tiết các món Lẩu Mini, Mỳ Cay 7 Cấp Độ & lưu món vào Bộ sưu tập!'}
@@ -373,7 +373,7 @@ export const CarePage: React.FC = () => {
         </div>
         <button
           onClick={() => setCurrentView('catalog')}
-          className="px-6 py-3 rounded-2xl bg-white text-orange-900 font-extrabold text-xs shadow-md hover:bg-orange-50 transition-all shrink-0 cursor-pointer"
+          className="px-6 py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-extrabold text-xs shadow-md shadow-orange-500/20 transition-all shrink-0 cursor-pointer"
         >
           {featureFlags.canUseCart ? 'Đặt Món Ngay →' : 'Xem Thực Đơn Ngay →'}
         </button>

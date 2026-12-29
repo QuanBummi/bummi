@@ -89,14 +89,14 @@ export const AboutPage: React.FC = () => {
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900">Sứ Mệnh Ẩm Thực &amp; Cam Kết</h2>
           <div className="space-y-3 pt-1">
             <div className="flex items-start gap-3">
-              <CheckCircle2 className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
+              <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0 mt-0.5" />
               <div>
                 <h4 className="font-bold text-xs text-slate-800">Nguyên Liệu Tươi Sạch Hàng Ngày</h4>
                 <p className="text-[11px] text-slate-500">Thịt bò Mỹ, hải sản tươi, rau nấm và topping nhập mới mỗi ngày, nói không với hàng đông lạnh tồn đọng.</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <CheckCircle2 className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
+              <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0 mt-0.5" />
               <div>
                 <h4 className="font-bold text-xs text-slate-800">
                   {featureFlags.canUseCart ? 'Nấu Nóng Khi Khách Đặt' : 'Chế Biến Chuẩn Vị'}
@@ -109,7 +109,7 @@ export const AboutPage: React.FC = () => {
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <CheckCircle2 className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
+              <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0 mt-0.5" />
               <div>
                 <h4 className="font-bold text-xs text-slate-800">Đóng Gói Sạch Sẽ &amp; Tiện Lợi</h4>
                 <p className="text-[11px] text-slate-500">Hộp giấy giữ nhiệt sạch sẽ, nước dùng lẩu tách riêng biệt, kèm đầy đủ sốt chấm đặc biệt của Bummi.</p>

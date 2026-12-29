@@ -104,13 +104,13 @@ export const CustomDesignModal: React.FC<CustomDesignModalProps> = ({ onClose })
 
         <div className="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 text-left space-y-2 text-xs text-slate-700">
           <div className="flex items-start gap-2.5">
-            <img src="/icons/clay/icon-fire-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0 mt-0.5" />
+            <img src="/icons/2d-clean/icon-flame-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0 mt-0.5" />
             <div>
               <strong>Quy trình chuẩn bị món:</strong> Bếp của quán sẽ kiểm tra nguyên liệu tươi trong ngày và chuẩn bị combo theo đúng mức giá và dặn dò của bạn.
             </div>
           </div>
           <div className="flex items-start gap-2.5">
-            <PhoneCall className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
+            <img src="/icons/2d-clean/icon-phone-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0 mt-0.5" />
             <div>
               Quán sẽ gọi điện hoặc nhắn tin Zalo tới số{' '}
               <strong className="font-bold text-orange-900">{cdPhone}</strong> trong vòng{' '}
@@ -118,7 +118,7 @@ export const CustomDesignModal: React.FC<CustomDesignModalProps> = ({ onClose })
             </div>
           </div>
           <div className="flex items-start gap-2.5">
-            <Info className="w-4 h-4 text-sky-600 shrink-0 mt-0.5" />
+            <img src="/icons/2d/icon-toast-info-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0 mt-0.5" />
             <div>
               Đóng hộp giữ nhiệt tráng bạc, kèm đầy đủ đồ chấm sốt bơ tỏi và kim chi giòn tan.
             </div>
@@ -130,7 +130,7 @@ export const CustomDesignModal: React.FC<CustomDesignModalProps> = ({ onClose })
             href={`tel:${settings.hotline}`}
             className="px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md cursor-pointer"
           >
-            <PhoneCall className="w-4 h-4" />
+            <img src="/icons/2d-clean/icon-phone-2d.webp" alt="" className="w-4 h-4 object-contain brightness-0 invert" />
             <span>Gọi Bếp Xác Nhận Gấp: {settings.hotline}</span>
           </a>
           <button

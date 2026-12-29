@@ -246,12 +246,12 @@ export const CatalogPage: React.FC = () => {
       </div>
 
       {/* Custom Snack Banner CTA */}
-      <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-orange-600 via-amber-600 to-orange-700 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+      <div className="glass-panel rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-amber-50/75 via-white/90 to-orange-50/65 border border-orange-100/90 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
         <div className="space-y-1 text-center sm:text-left">
-          <h3 className="text-lg sm:text-xl font-bold">
+          <h3 className="text-lg sm:text-xl font-bold text-slate-900">
             {featureFlags.canUseCart ? 'Đặt Combo Tiệc / Nhóm Bạn Thân?' : 'Thực Đơn Combo & Tiệc Nhóm Bummi'}
           </h3>
-          <p className="text-xs text-orange-100 max-w-md leading-relaxed">
+          <p className="text-xs text-slate-600 max-w-md leading-relaxed">
             {featureFlags.canUseCart
               ? 'Bếp Bummi nhận lên set món theo yêu cầu, giảm giá theo combo và ship nóng tận nơi cho các buổi liên hoan, sinh nhật hoặc xem bóng đá.'
               : 'Khám phá thực đơn phong phú tại Bummi hoặc liên hệ quán để được tư vấn set món phù hợp cho các buổi liên hoan, sinh nhật cùng bạn bè.'}
@@ -262,9 +262,9 @@ export const CatalogPage: React.FC = () => {
             href={`https://zalo.me/${settings.hotline.replace(/[^0-9]/g, '')}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 px-6 py-3 rounded-2xl bg-white text-orange-900 font-extrabold text-xs shadow-lg hover:bg-orange-50 transition-all flex items-center gap-2"
+            className="shrink-0 px-6 py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-extrabold text-xs shadow-md shadow-orange-500/20 transition-all flex items-center gap-2"
           >
-            <img src="/icons/2d-clean/icon-phone-2d.webp" alt="" className="w-4 h-4 object-contain" />
+            <img src="/icons/2d-clean/icon-phone-2d.webp" alt="" className="w-4 h-4 object-contain brightness-0 invert" />
             <span>Tư Vấn Zalo 24/7 ({settings.hotline})</span>
           </a>
         ) : (

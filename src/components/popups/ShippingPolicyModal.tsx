@@ -104,28 +104,28 @@ export const ShippingPolicyModal: React.FC<ShippingPolicyModalProps> = ({ onClos
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] leading-relaxed">
           <div className="flex items-start gap-2">
-            <CheckCircle2 className="w-3.5 h-3.5 text-orange-600 shrink-0 mt-0.5" />
+            <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0 mt-0.5" />
             <div>
               <strong>Nấu nóng khi có đơn:</strong> Bếp chỉ bắt đầu nấu khi đơn được duyệt để đảm bảo độ giòn của đồ chiên và độ dai của mỳ.
             </div>
           </div>
 
           <div className="flex items-start gap-2">
-            <CheckCircle2 className="w-3.5 h-3.5 text-orange-600 shrink-0 mt-0.5" />
+            <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0 mt-0.5" />
             <div>
               <strong>Hộp giữ nhiệt tráng bạc:</strong> Đóng gói hộp giấy giữ nhiệt chuyên dụng, kèm túi nước dùng riêng chống tràn đổ.
             </div>
           </div>
 
           <div className="flex items-start gap-2">
-            <CheckCircle2 className="w-3.5 h-3.5 text-orange-600 shrink-0 mt-0.5" />
+            <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0 mt-0.5" />
             <div>
               <strong>Tặng kèm sốt chấm &amp; kim chi:</strong> Mỗi phần ăn đều được tặng kèm đầy đủ thìa đũa dùng một lần và sốt đặc trưng của quán.
             </div>
           </div>
 
           <div className="flex items-start gap-2">
-            <CheckCircle2 className="w-3.5 h-3.5 text-orange-600 shrink-0 mt-0.5" />
+            <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-3.5 h-3.5 object-contain shrink-0 mt-0.5" />
             <div>
               <strong>Bảo hành đổi món 100%:</strong> Nếu món ăn bị nguội lạnh, đổ vỡ hoặc nhầm cấp độ cay, quán đổi mới hoặc hoàn tiền ngay.
             </div>
@@ -138,7 +138,7 @@ export const ShippingPolicyModal: React.FC<ShippingPolicyModalProps> = ({ onClos
           href={`tel:${settings.hotline}`}
           className="px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md cursor-pointer"
         >
-          <PhoneCall className="w-4 h-4" />
+          <img src="/icons/2d-clean/icon-phone-2d.webp" alt="" className="w-4 h-4 object-contain brightness-0 invert" />
           <span>Cần Giao Hỏa Tốc Ngay: {settings.hotline}</span>
         </a>
         <button

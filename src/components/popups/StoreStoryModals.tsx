@@ -31,19 +31,19 @@ export const GuaranteeModalContent: React.FC<StoryModalProps> = ({ onClose }) =>
       </div>
       <div className="space-y-3 text-xs text-slate-600 bg-slate-50/90 p-4 rounded-2xl border border-slate-200/60 leading-relaxed">
         <div className="flex items-start gap-2.5">
-          <CheckCircle2 className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
+          <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0 mt-0.5" />
           <span>
             <strong>Chế biến tươi ngon:</strong> Món ăn chế biến mới chuẩn vị để đảm bảo mỳ dai ngon, đồ chiên giòn rụm và lẩu thơm nóng.
           </span>
         </div>
         <div className="flex items-start gap-2.5">
-          <CheckCircle2 className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
+          <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0 mt-0.5" />
           <span>
             <strong>Nguyên liệu chuẩn sạch:</strong> Bò Mỹ, nấm kim châm, hải sản tươi và topping nhập mới mỗi ngày, nói không với hàng đông lạnh ôi thiu.
           </span>
         </div>
         <div className="flex items-start gap-2.5">
-          <CheckCircle2 className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
+          <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0 mt-0.5" />
           <span>
             {featureFlags.canUseCart ? (
               <>

@@ -1,15 +1,4 @@
 import React, { useState } from 'react';
-import {
-  BookOpen,
-  Flame,
-  Soup,
-  UtensilsCrossed,
-  Sparkles,
-  ShieldCheck,
-  Heart,
-  Clock,
-  Thermometer
-} from 'lucide-react';
 
 interface FlowerCareModalProps {
   onClose: () => void;
@@ -138,7 +127,8 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
         <div className="space-y-2.5 text-xs text-slate-700">
           <div className="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-1">
             <strong className="text-slate-900 font-bold flex items-center gap-1.5">
-              🍗 Giữ Giòn Nem Chua Rán &amp; Gà Chiên:
+              <img src="/icons/clay/icon-award-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
+              <span>Giữ Giòn Nem Chua Rán &amp; Gà Chiên:</span>
             </strong>
             <p className="text-slate-500">
               Bật nồi chiên không dầu ở 160°C trong 3 - 4 phút, nem chua và gà sẽ giòn rụm và ráo dầu như vừa mới chiên.
@@ -147,7 +137,8 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
 
           <div className="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-1">
             <strong className="text-slate-900 font-bold flex items-center gap-1.5">
-              🍋 Bảo Quản Chân Gà Sả Tắc:
+              <img src="/icons/2d-clean/icon-check-circle-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
+              <span>Bảo Quản Chân Gà Sả Tắc:</span>
             </strong>
             <p className="text-slate-500">
               Đậy kín hộp để trong ngăn mát tủ lạnh 3 - 5 ngày. Càng ngấm vị nước sốt quất sả ớt càng giòn ngon đậm đà.
