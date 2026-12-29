@@ -398,27 +398,26 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
               </button>
             </div>
 
-            {/* Mục 1: Tất Cả Món Ngon (Mở Trang Riêng) */}
+            {/* Mục 1: Tất Cả Món Ngon */}
             <div
               onClick={() => {
                 setIsCategorySheetOpen(false);
                 navigateToCatalog('all');
               }}
-              className="p-3.5 rounded-2xl bg-gradient-to-r from-orange-600 to-amber-600 text-white cursor-pointer shadow-md flex items-center justify-between hover:shadow-lg transition-all active:scale-[0.98]"
+              className="p-3.5 rounded-2xl bg-gradient-to-r from-amber-50/90 to-orange-50/80 border border-orange-200/80 text-slate-900 cursor-pointer shadow-xs flex items-center justify-between hover:shadow-md hover:border-orange-300 transition-all active:scale-[0.98]"
             >
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-white/90 border border-orange-100 flex items-center justify-center shrink-0 shadow-2xs">
                   <img src="/icons/clay/icon-catalog-bummi-3d.webp" alt="Tất cả món" className="w-6 h-6 object-contain" />
                 </div>
                 <div>
-                  <div className="font-black text-xs flex items-center gap-1.5">
-                    <span>Tất Cả Món Ngon</span>
-                    <span className="text-[9px] bg-amber-200 text-amber-950 font-black px-1.5 py-0.2 rounded-full">Trang riêng</span>
+                  <div className="font-extrabold text-xs text-slate-900">
+                    Tất Cả Món Ngon
                   </div>
-                  <div className="text-[10px] text-amber-100">Bộ lọc chi tiết, sắp xếp giá &amp; tìm kiếm món</div>
+                  <div className="text-[10px] text-slate-600">Bộ lọc chi tiết, sắp xếp giá &amp; tìm kiếm món</div>
                 </div>
               </div>
-              <ChevronRight className="w-4 h-4 text-white shrink-0" />
+              <ChevronRight className="w-4 h-4 text-orange-600 shrink-0" />
             </div>
 
             {/* Mục 2: Danh Mục Món Ăn */}
@@ -641,18 +640,15 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                 setIsUtilityMenuOpen(false);
                 if (onOpenPopup) onOpenPopup('app-download');
               }}
-              className="p-3 rounded-2xl bg-emerald-50/90 border border-emerald-300 flex items-center justify-between cursor-pointer active:scale-95 transition-all"
+              className="p-3 rounded-2xl bg-orange-50/90 border border-orange-200 flex items-center justify-between cursor-pointer active:scale-95 transition-all"
             >
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-emerald-50 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-orange-50 flex items-center justify-center shrink-0">
                   <img src="/icons/2d-clean/icon-smartphone-2d.webp" alt="Tải App APK" className="w-6 h-6 object-contain" />
                 </div>
                 <div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="font-bold text-xs text-emerald-950">Cài Đặt &amp; Tải App APK</span>
-                    <span className="text-[9px] bg-emerald-600 text-white font-bold px-1.5 py-0.2 rounded-full">0.85MB</span>
-                  </div>
-                  <div className="text-[10px] text-slate-600">File cài đặt Android chính thức cho điện thoại</div>
+                  <span className="font-bold text-xs text-orange-950 block">Tải App APK Android</span>
+                  <div className="text-[10px] text-slate-600">File cài đặt chính thức cho điện thoại</div>
                 </div>
               </div>
               <img src="/icons/2d-clean/icon-download-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />

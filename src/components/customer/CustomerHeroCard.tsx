@@ -50,7 +50,7 @@ export const CustomerHeroCard: React.FC<CustomerHeroCardProps> = ({
         {/* Column A: Customer Identity & Details (7 cols) */}
         <div className="lg:col-span-7 space-y-4">
           <div className="flex items-start gap-4">
-            <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-3xl bg-gradient-to-tr from-emerald-700 via-teal-600 to-emerald-500 text-white flex items-center justify-center font-black text-2xl shadow-lg shadow-emerald-700/20 shrink-0 border-2 border-white/80">
+            <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-3xl bg-gradient-to-tr from-orange-600 via-amber-500 to-orange-500 text-white flex items-center justify-center font-black text-2xl shadow-lg shadow-orange-600/20 shrink-0 border-2 border-white/80">
               {customer.fullName.charAt(0)}
             </div>
 
