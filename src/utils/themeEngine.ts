@@ -502,7 +502,7 @@ export const applyTheme = (config: ThemeConfig) => {
 
     html.dark .btn-scroll-to-top {
       border: 1.5px solid ${darkTintBorder} !important;
-      background-color: rgba(14, 26, 23, 0.90) !important;
+      background-color: rgba(24, 22, 20, 0.90) !important;
       color: ${darkReadablePrimary} !important;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 14px ${darkGlow} !important;
     }
