@@ -46,7 +46,7 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
         <div className="relative z-10 max-w-4xl lg:max-w-5xl mx-auto space-y-2.5 sm:space-y-3.5 pt-0">
           {/* Welcome Title Centered near Top Edge + Large Horizontal Logo */}
           <div className="space-y-1 sm:space-y-1.5">
-            <div className="text-xs sm:text-base md:text-lg font-bold text-slate-700 tracking-tight flex items-center justify-center gap-2.5">
+            <div className="text-xs sm:text-base md:text-lg font-bold text-slate-700 dark:text-slate-200 tracking-tight flex items-center justify-center gap-2.5">
               <span className="h-px w-6 sm:w-8 bg-gradient-to-r from-transparent to-amber-400/80 rounded-full" />
               <span>Chào Mừng Đến Với</span>
               <span className="h-px w-6 sm:w-8 bg-gradient-to-l from-transparent to-amber-400/80 rounded-full" />
@@ -57,12 +57,12 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
               <img
                 src={settings.logoHorizontalUrl || '/bummi-logo.webp'}
                 alt={settings.name || 'Bummi'}
-                className="h-24 min-[420px]:h-28 sm:h-36 md:h-40 lg:h-44 w-auto max-w-full object-contain drop-shadow-[0_6px_18px_rgba(234,88,12,0.18)] select-none"
+                className="h-24 min-[420px]:h-28 sm:h-36 md:h-40 lg:h-44 w-auto max-w-full object-contain drop-shadow-[0_6px_18px_rgba(234,88,12,0.18)] dark:drop-shadow-[0_6px_22px_rgba(251,146,60,0.30)] select-none"
               />
             </div>
 
             {/* Subtitle / Slogan */}
-            <div className="flex items-center justify-center gap-2.5 sm:gap-3 text-slate-700 font-semibold text-xs sm:text-base md:text-lg tracking-wide pt-0.5">
+            <div className="flex items-center justify-center gap-2.5 sm:gap-3 text-slate-700 dark:text-amber-200 font-semibold text-xs sm:text-base md:text-lg tracking-wide pt-0.5">
               <span className="w-1.5 h-1.5 rounded-full bg-orange-400/85" />
               <span className="italic font-serif">Đậm Đà Chuẩn Vị • Ăn Vặt Cực Mê</span>
               <span className="w-1.5 h-1.5 rounded-full bg-orange-400/85" />
@@ -70,7 +70,7 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
           </div>
 
           {/* Subtitle Centered */}
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl mx-auto px-2 pt-0.5">
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto px-2 pt-0.5">
             {displaySubtitle}
           </p>
 

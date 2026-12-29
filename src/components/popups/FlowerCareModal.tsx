@@ -10,24 +10,24 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
   return (
     <div className="space-y-4">
       <div className="text-center space-y-1.5 px-8">
-        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-50/90 via-white to-amber-50/80 mx-auto flex items-center justify-center mb-1.5 border border-white shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(234,88,12,0.12)] shrink-0">
+        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-50/90 via-white to-amber-50/80 dark:from-orange-950/80 dark:via-[#261f18] dark:to-amber-950/70 mx-auto flex items-center justify-center mb-1.5 border border-white dark:border-orange-400/25 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_4px_12px_rgba(234,88,12,0.12)] shrink-0">
           <img src="/icons/clay/icon-book-open-3d.webp" alt="Cẩm nang Bummi" className="w-8 h-8 object-contain" />
         </div>
-        <h3 className="font-extrabold text-lg sm:text-xl text-slate-900">
+        <h3 className="font-extrabold text-lg sm:text-xl text-slate-900 dark:text-white">
           Cẩm Nang Thưởng Thức Món Ngon Bummi
         </h3>
-        <p className="text-xs text-slate-500 max-w-md mx-auto">
+        <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
           Bí quyết ăn ngon chuẩn vị từ Bếp Bummi Cầu Giấy
         </p>
       </div>
 
       {/* Tabs Switcher */}
-      <div className="flex p-1 bg-slate-100/90 rounded-2xl border border-white max-w-md mx-auto">
+      <div className="flex p-1 bg-slate-100/90 dark:bg-[#14110e]/90 rounded-2xl border border-white dark:border-white/15 max-w-md mx-auto">
         <button
           type="button"
           onClick={() => setCareTab('noodles')}
           className={`flex-1 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-            careTab === 'noodles' ? 'bg-white text-orange-600 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+            careTab === 'noodles' ? 'bg-white dark:bg-orange-600/90 text-orange-600 dark:text-white shadow-sm' : 'text-slate-500 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white'
           }`}
         >
           Mỳ Cay &amp; Mỳ Trộn
@@ -36,7 +36,7 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
           type="button"
           onClick={() => setCareTab('hotpot')}
           className={`flex-1 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-            careTab === 'hotpot' ? 'bg-white text-orange-600 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+            careTab === 'hotpot' ? 'bg-white dark:bg-orange-600/90 text-orange-600 dark:text-white shadow-sm' : 'text-slate-500 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white'
           }`}
         >
           Lẩu Mini Mang Về
@@ -45,7 +45,7 @@ export const FlowerCareModal: React.FC<FlowerCareModalProps> = ({ onClose }) => 
           type="button"
           onClick={() => setCareTab('snacks')}
           className={`flex-1 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-            careTab === 'snacks' ? 'bg-white text-orange-600 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+            careTab === 'snacks' ? 'bg-white dark:bg-orange-600/90 text-orange-600 dark:text-white shadow-sm' : 'text-slate-500 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white'
           }`}
         >
           Đồ Chiên &amp; Ăn Vặt

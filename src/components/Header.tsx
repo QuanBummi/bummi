@@ -597,16 +597,16 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
               onClick={() => setIsMobileSearchOpen(false)}
             />
             <div className="absolute top-full left-2 right-2 mt-2 z-[70] md:fixed md:inset-0 md:mt-0 md:z-[9992] md:flex md:items-center md:justify-center md:p-6 pointer-events-none animate-in fade-in slide-in-from-top-2 md:slide-in-from-top-0 duration-200">
-              <div className="pointer-events-auto w-full md:max-w-[540px] md:p-5 md:rounded-[28px] md:bg-white/95 md:backdrop-blur-2xl md:border md:border-white/95 md:shadow-[0_24px_60px_rgba(0,0,0,0.22)]">
-                <div className="hidden md:flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+              <div className="pointer-events-auto w-full md:max-w-[540px] md:p-5 md:rounded-[28px] md:bg-white/95 dark:md:bg-[#1c1814]/95 md:backdrop-blur-2xl md:border md:border-white/95 dark:md:border-white/15 md:shadow-[0_24px_60px_rgba(0,0,0,0.22)]">
+                <div className="hidden md:flex items-center justify-between pb-3 mb-3 border-b border-slate-100 dark:border-white/10">
                   <div className="flex items-center gap-2">
                     <img src="/icons/2d-clean/icon-search-2d.webp" alt="Tìm kiếm" className="w-5 h-5 object-contain" />
-                    <span className="font-extrabold text-xs text-slate-900 uppercase tracking-wider">Tìm Kiếm Món Ngon</span>
+                    <span className="font-extrabold text-xs text-slate-900 dark:text-white uppercase tracking-wider">Tìm Kiếm Món Ngon</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => setIsMobileSearchOpen(false)}
-                    className="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer"
+                    className="w-7 h-7 rounded-full bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/15 text-slate-500 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                     title="Đóng"
                   >
                     <X className="w-4 h-4" />
@@ -616,7 +616,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                   onSubmit={(e) => {
                     handleSearchSubmit(e);
                   }}
-                  className="flex items-center relative w-full p-1.5 rounded-2xl bg-white/95 md:bg-slate-50/80 backdrop-blur-2xl border border-white/95 md:border-orange-200/80 shadow-[0_16px_36px_rgba(0,0,0,0.18),inset_0_1.5px_1px_rgba(255,255,255,1)] md:shadow-none"
+                  className="flex items-center relative w-full p-1.5 rounded-2xl bg-white/95 dark:bg-[#1c1814]/95 md:bg-slate-50/80 dark:md:bg-[#241f19]/90 backdrop-blur-2xl border border-white/95 dark:border-white/15 md:border-orange-200/80 dark:md:border-orange-400/25 shadow-[0_16px_36px_rgba(0,0,0,0.18),inset_0_1.5px_1px_rgba(255,255,255,1)] md:shadow-none"
                 >
                   <div className="relative flex-1 flex items-center">
                     <input
@@ -625,7 +625,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenPopup, isScrolled: propIsS
                       placeholder="Tìm mỳ cay, mỳ trộn, lẩu mini, chân gà, trà đào..."
                       value={localSearch}
                       onChange={(e) => setLocalSearch(e.target.value)}
-                      className="w-full pr-16 pl-3 text-xs md:text-sm py-2 md:py-2.5 rounded-xl bg-slate-50/90 md:bg-white border border-orange-300/80 shadow-inner focus:outline-none focus:ring-2 focus:ring-orange-500/30 text-slate-900 placeholder:text-slate-400"
+                      className="w-full pr-16 pl-3 text-xs md:text-sm py-2 md:py-2.5 rounded-xl bg-slate-50/90 dark:bg-[#13100d]/90 md:bg-white dark:md:bg-[#13100d]/90 border border-orange-300/80 dark:border-orange-400/25 shadow-inner focus:outline-none focus:ring-2 focus:ring-orange-500/30 text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
                     />
                     {localSearch && (
                       <button

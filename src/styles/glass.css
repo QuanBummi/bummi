@@ -1113,29 +1113,35 @@ html.dark .glass-panel {
 
 /* ==========================================================================
    Universal Dark Surface & Typography Overrides (Overrides Play CDN utilities)
+   Uses space-boundary matching ([class^="..."], [class*=" ..."]) so hover-only
+   utilities (hover:bg-white/40) are NEVER activated at rest!
    Skips elements with explicit dark:* utilities or inside .keep-light-surface.
    ========================================================================== */
-html.dark :is([class*="bg-white"]):not([class*="dark:bg-"]):not(.keep-light-surface):not(.btn-primary):not(.btn-buy-now):not(.active-category-pill):not(.btn-view-all-flowers) {
-  background-color: rgba(32, 29, 26, 0.88);
+html.dark :is([class^="bg-white"], [class*=" bg-white"]):not([class*="dark:bg-"]):not(.keep-light-surface):not(.btn-primary):not(.btn-buy-now):not(.active-category-pill):not(.btn-view-all-flowers) {
+  background-color: rgba(31, 28, 24, 0.88);
 }
-html.dark :is([class*="bg-white/95"], [class*="bg-white/90"]).fixed:not([class*="dark:bg-"]),
-html.dark .pointer-events-auto:is([class*="bg-white/95"], [class*="bg-white/90"]):not([class*="dark:bg-"]) {
+html.dark :is([class^="bg-white/95"], [class*=" bg-white/95"], [class^="bg-white/90"], [class*=" bg-white/90"]).fixed:not([class*="dark:bg-"]),
+html.dark .pointer-events-auto:is([class^="bg-white/95"], [class*=" bg-white/95"], [class^="bg-white/90"], [class*=" bg-white/90"]):not([class*="dark:bg-"]) {
   background-color: rgba(22, 20, 18, 0.96);
 }
-html.dark :is([class*="bg-slate-50"], [class*="bg-slate-100"], [class*="bg-gray-50"], [class*="bg-gray-100"]):not([class*="dark:bg-"]):not(.keep-light-surface) {
-  background-color: rgba(34, 31, 27, 0.82);
+html.dark :is([class^="bg-slate-50"], [class*=" bg-slate-50"], [class^="bg-slate-100"], [class*=" bg-slate-100"], [class^="bg-slate-200"], [class*=" bg-slate-200"], [class^="bg-gray-50"], [class*=" bg-gray-50"], [class^="bg-gray-100"], [class*=" bg-gray-100"], [class^="bg-gray-200"], [class*=" bg-gray-200"]):not([class*="dark:bg-"]):not(.keep-light-surface) {
+  background-color: rgba(34, 31, 27, 0.84);
 }
-html.dark :is([class*="from-white"], [class*="from-emerald-50"], [class*="from-amber-50"], [class*="from-rose-50"], [class*="from-purple-50"], [class*="from-sky-50"], [class*="from-teal-50"], [class*="from-orange-50"], [class*="from-slate-50"]):not([class*="dark:from-"]):not(.keep-light-surface):not(.btn-primary):not(.btn-buy-now) {
-  background-image: linear-gradient(135deg, rgba(24, 22, 19, 0.88) 0%, rgba(28, 25, 22, 0.80) 52%, rgba(19, 17, 15, 0.86) 100%) !important;
-  background-color: rgba(24, 22, 19, 0.84) !important;
+html.dark :is([class^="from-white"], [class*=" from-white"], [class^="from-emerald-50"], [class*=" from-emerald-50"], [class^="from-emerald-100"], [class*=" from-emerald-100"], [class^="from-amber-50"], [class*=" from-amber-50"], [class^="from-amber-100"], [class*=" from-amber-100"], [class^="from-rose-50"], [class*=" from-rose-50"], [class^="from-rose-100"], [class*=" from-rose-100"], [class^="from-purple-50"], [class*=" from-purple-50"], [class^="from-purple-100"], [class*=" from-purple-100"], [class^="from-sky-50"], [class*=" from-sky-50"], [class^="from-sky-100"], [class*=" from-sky-100"], [class^="from-teal-50"], [class*=" from-teal-50"], [class^="from-teal-100"], [class*=" from-teal-100"], [class^="from-orange-50"], [class*=" from-orange-50"], [class^="from-orange-100"], [class*=" from-orange-100"], [class^="from-slate-50"], [class*=" from-slate-50"]):not([class*="dark:from-"]):not(.keep-light-surface):not(.btn-primary):not(.btn-buy-now) {
+  background-image: linear-gradient(135deg, rgba(22, 20, 17, 0.88) 0%, rgba(27, 24, 21, 0.82) 52%, rgba(18, 16, 14, 0.88) 100%) !important;
+  background-color: rgba(22, 20, 17, 0.86) !important;
 }
-html.dark :is([class*="bg-rose-50"], [class*="bg-amber-50"], [class*="bg-sky-50"], [class*="bg-orange-50"], [class*="bg-purple-50"], [class*="bg-indigo-50"], [class*="bg-teal-50"], [class*="bg-lime-50"], [class*="bg-pink-50"], [class*="bg-emerald-50"]):not([class*="dark:bg-"]):not(.keep-light-surface):not(.btn-primary) {
-  background-color: rgba(36, 32, 28, 0.78);
+html.dark .glass-card:is([class*="from-white"], [class*="from-amber-"], [class*="from-orange-"], [class*="from-rose-"]):not([class*="dark:from-"]) {
+  background-image: linear-gradient(135deg, rgba(31, 28, 24, 0.90) 0%, rgba(36, 32, 27, 0.86) 52%, rgba(26, 23, 20, 0.90) 100%) !important;
+  background-color: rgba(31, 28, 24, 0.90) !important;
 }
-html.dark :is([class*="hover:bg-white"], [class*="hover:bg-slate-50"], [class*="hover:bg-orange-50"], [class*="hover:bg-emerald-50"]):hover:not([class*="dark:hover:bg-"]):not(.keep-light-surface):not(.btn-primary) {
-  background-color: rgba(42, 37, 32, 0.94);
+html.dark :is([class^="bg-rose-50"], [class*=" bg-rose-50"], [class^="bg-rose-100"], [class*=" bg-rose-100"], [class^="bg-amber-50"], [class*=" bg-amber-50"], [class^="bg-amber-100"], [class*=" bg-amber-100"], [class^="bg-sky-50"], [class*=" bg-sky-50"], [class^="bg-sky-100"], [class*=" bg-sky-100"], [class^="bg-orange-50"], [class*=" bg-orange-50"], [class^="bg-orange-100"], [class*=" bg-orange-100"], [class^="bg-purple-50"], [class*=" bg-purple-50"], [class^="bg-purple-100"], [class*=" bg-purple-100"], [class^="bg-indigo-50"], [class*=" bg-indigo-50"], [class^="bg-indigo-100"], [class*=" bg-indigo-100"], [class^="bg-teal-50"], [class*=" bg-teal-50"], [class^="bg-teal-100"], [class*=" bg-teal-100"], [class^="bg-lime-50"], [class*=" bg-lime-50"], [class^="bg-pink-50"], [class*=" bg-pink-50"], [class^="bg-pink-100"], [class*=" bg-pink-100"], [class^="bg-emerald-50"], [class*=" bg-emerald-50"], [class^="bg-emerald-100"], [class*=" bg-emerald-100"]):not([class*="dark:bg-"]):not(.keep-light-surface):not(.btn-primary) {
+  background-color: rgba(36, 32, 28, 0.82);
 }
-html.dark :is(.text-slate-900, .text-slate-800, .text-gray-900, .text-gray-800):not([class*="dark:text-"]):not(.keep-light-surface *) {
+html.dark :is([class*="hover:bg-white"], [class*="hover:bg-slate-50"], [class*="hover:bg-slate-100"], [class*="hover:bg-slate-200"], [class*="hover:bg-orange-50"], [class*="hover:bg-amber-50"], [class*="hover:bg-rose-50"], [class*="hover:bg-emerald-50"]):hover:not([class*="dark:hover:bg-"]):not(.keep-light-surface):not(.btn-primary) {
+  background-color: rgba(44, 39, 34, 0.94);
+}
+html.dark :is(.text-slate-950, .text-slate-900, .text-slate-800, .text-gray-900, .text-gray-800):not([class*="dark:text-"]):not(.keep-light-surface *) {
   color: #f1f5f9;
 }
 html.dark :is(.text-slate-700, .text-gray-700):not([class*="dark:text-"]):not(.keep-light-surface *) {
@@ -1144,25 +1150,28 @@ html.dark :is(.text-slate-700, .text-gray-700):not([class*="dark:text-"]):not(.k
 html.dark :is(.text-slate-600, .text-gray-600):not([class*="dark:text-"]):not(.keep-light-surface *) {
   color: #cbd5e1;
 }
-html.dark :is(.text-slate-500, .text-gray-500):not([class*="dark:text-"]):not(.keep-light-surface *) {
+html.dark :is(.text-slate-500, .text-slate-400, .text-gray-500, .text-gray-400):not([class*="dark:text-"]):not(.keep-light-surface *) {
   color: #94a3b8;
 }
-html.dark :is(.border-white, [class*="border-white/"], [class*="border-slate-100"], [class*="border-slate-200"], [class*="border-slate-300"], [class*="border-emerald-100"], [class*="border-emerald-200"], [class*="border-teal-100"], [class*="border-teal-200"], [class*="border-sky-100"], [class*="border-sky-200"], [class*="border-amber-100"], [class*="border-amber-200"], [class*="border-amber-300"], [class*="border-orange-100"], [class*="border-orange-200"], [class*="border-purple-200"], [class*="border-rose-100"], [class*="border-rose-200"]):not([class*="dark:border-"]) {
+html.dark :is(.text-slate-300, .text-gray-300):not([class*="dark:text-"]):not(.keep-light-surface *) {
+  color: #475569;
+}
+html.dark :is(.border-white, [class^="border-white/"], [class*=" border-white/"], [class*="border-slate-100"], [class*="border-slate-200"], [class*="border-slate-300"], [class*="border-emerald-100"], [class*="border-emerald-200"], [class*="border-emerald-300"], [class*="border-teal-100"], [class*="border-teal-200"], [class*="border-sky-100"], [class*="border-sky-200"], [class*="border-amber-100"], [class*="border-amber-200"], [class*="border-amber-300"], [class*="border-orange-100"], [class*="border-orange-200"], [class*="border-orange-300"], [class*="border-purple-100"], [class*="border-purple-200"], [class*="border-rose-100"], [class*="border-rose-200"], [class*="border-pink-100"], [class*="border-pink-200"], [class*="border-indigo-100"], [class*="border-indigo-200"]):not([class*="dark:border-"]) {
   border-color: rgba(255, 255, 255, 0.14) !important;
 }
-html.dark :is(.text-emerald-950, .text-emerald-900, .text-emerald-800, .text-emerald-700):not([class*="dark:text-"]):not(.keep-light-surface *) {
+html.dark :is(.text-emerald-950, .text-emerald-900, .text-emerald-800, .text-emerald-700, .text-emerald-600, .text-teal-950, .text-teal-900, .text-teal-800, .text-teal-700):not([class*="dark:text-"]):not(.keep-light-surface *) {
   color: #6ee7b7;
 }
-html.dark :is(.text-purple-950, .text-purple-900, .text-purple-800, .text-purple-700):not([class*="dark:text-"]):not(.keep-light-surface *) {
+html.dark :is(.text-purple-950, .text-purple-900, .text-purple-800, .text-purple-700, .text-purple-600, .text-indigo-950, .text-indigo-900, .text-indigo-800, .text-indigo-700):not([class*="dark:text-"]):not(.keep-light-surface *) {
   color: #ddd6fe;
 }
-html.dark :is(.text-orange-950, .text-orange-900, .text-orange-800, .text-orange-700, .text-amber-950, .text-amber-900, .text-amber-800, .text-amber-700):not([class*="dark:text-"]):not(.keep-light-surface *) {
+html.dark :is(.text-orange-950, .text-orange-900, .text-orange-800, .text-orange-700, .text-orange-600, .text-amber-950, .text-amber-900, .text-amber-800, .text-amber-700, .text-amber-600):not([class*="dark:text-"]):not(.keep-light-surface *) {
   color: #fb923c;
 }
-html.dark :is(.text-rose-950, .text-rose-900, .text-rose-800, .text-rose-700, .text-rose-600):not([class*="dark:text-"]):not(.keep-light-surface *) {
+html.dark :is(.text-rose-950, .text-rose-900, .text-rose-800, .text-rose-700, .text-rose-600, .text-pink-950, .text-pink-900, .text-pink-800, .text-pink-700, .text-pink-600):not([class*="dark:text-"]):not(.keep-light-surface *) {
   color: #fda4af;
 }
-html.dark :is(.text-sky-900, .text-sky-800, .text-sky-700, .text-sky-600):not([class*="dark:text-"]):not(.keep-light-surface *) {
+html.dark :is(.text-sky-950, .text-sky-900, .text-sky-800, .text-sky-700, .text-sky-600, .text-blue-900, .text-blue-800, .text-blue-700):not([class*="dark:text-"]):not(.keep-light-surface *) {
   color: #7dd3fc;
 }
 

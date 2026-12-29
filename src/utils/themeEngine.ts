@@ -466,11 +466,11 @@ export const applyTheme = (config: ThemeConfig) => {
       color: ${darkReadablePrimary} !important;
     }
 
-    html.dark .theme-light-bg:not(.keep-light-surface),
-    html.dark .bg-emerald-50:not(.keep-light-surface),
-    html.dark .bg-emerald-100:not(.keep-light-surface),
-    html.dark [class~="bg-emerald-50"]:not(.keep-light-surface),
-    html.dark [class~="bg-emerald-100"]:not(.keep-light-surface) {
+    html.dark .theme-light-bg:not(.keep-light-surface):not([class*="dark:bg-"]),
+    html.dark .bg-emerald-50:not(.keep-light-surface):not([class*="dark:bg-"]),
+    html.dark .bg-emerald-100:not(.keep-light-surface):not([class*="dark:bg-"]),
+    html.dark [class~="bg-emerald-50"]:not(.keep-light-surface):not([class*="dark:bg-"]),
+    html.dark [class~="bg-emerald-100"]:not(.keep-light-surface):not([class*="dark:bg-"]) {
       background-color: ${darkTintBg} !important;
     }
 

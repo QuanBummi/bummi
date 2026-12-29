@@ -381,17 +381,17 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
           />
           {/* Wrapper responsive: Mobile nổi sát trên Dock | Desktop căn giữa màn hình */}
           <div className="fixed inset-x-3 bottom-[74px] sm:bottom-[82px] md:inset-0 md:flex md:items-center md:justify-center md:p-6 z-[9992] pointer-events-none">
-            <div className="pointer-events-auto w-full max-w-[420px] md:max-w-[520px] mx-auto p-4 md:p-5 bg-white/95 backdrop-blur-2xl rounded-[28px] border border-white/90 shadow-[0_16px_40px_rgba(0,0,0,0.18)] md:shadow-[0_24px_60px_rgba(0,0,0,0.22)] space-y-3 max-h-[74vh] md:max-h-[82vh] overflow-y-auto animate-in fade-in zoom-in-95 slide-in-from-bottom-3 md:slide-in-from-bottom-0 duration-200">
+            <div className="pointer-events-auto w-full max-w-[420px] md:max-w-[520px] mx-auto p-4 md:p-5 bg-white/95 dark:bg-[#1c1814]/95 backdrop-blur-2xl rounded-[28px] border border-white/90 dark:border-white/15 shadow-[0_16px_40px_rgba(0,0,0,0.18)] md:shadow-[0_24px_60px_rgba(0,0,0,0.22)] space-y-3 max-h-[74vh] md:max-h-[82vh] overflow-y-auto animate-in fade-in zoom-in-95 slide-in-from-bottom-3 md:slide-in-from-bottom-0 duration-200">
             {/* Header popup */}
-            <div className="relative flex items-center justify-between pb-2 border-b border-slate-100">
+            <div className="relative flex items-center justify-between pb-2 border-b border-slate-100 dark:border-white/10">
               <div className="flex items-center gap-2">
                 <img src="/icons/clay/icon-catalog-bummi-3d.webp" alt="Thực đơn" className="w-5 h-5 object-contain" />
-                <span className="font-extrabold text-xs text-slate-900 uppercase tracking-wider">Thực Đơn &amp; Dịch Vụ</span>
+                <span className="font-extrabold text-xs text-slate-900 dark:text-white uppercase tracking-wider">Thực Đơn &amp; Dịch Vụ</span>
               </div>
               <button
                 type="button"
                 onClick={() => setIsCategorySheetOpen(false)}
-                className="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer"
+                className="w-7 h-7 rounded-full bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/15 text-slate-500 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                 title="Đóng"
               >
                 <X className="w-4 h-4" />
@@ -404,20 +404,20 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                 setIsCategorySheetOpen(false);
                 navigateToCatalog('all');
               }}
-              className="p-3.5 rounded-2xl bg-gradient-to-r from-amber-50/90 to-orange-50/80 border border-orange-200/80 text-slate-900 cursor-pointer shadow-xs flex items-center justify-between hover:shadow-md hover:border-orange-300 transition-all active:scale-[0.98]"
+              className="p-3.5 rounded-2xl bg-gradient-to-r from-amber-50/90 to-orange-50/80 dark:from-orange-950/70 dark:to-amber-950/60 border border-orange-200/80 dark:border-orange-400/25 text-slate-900 dark:text-white cursor-pointer shadow-xs flex items-center justify-between hover:shadow-md hover:border-orange-300 dark:hover:border-orange-400/40 transition-all active:scale-[0.98]"
             >
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-white/90 border border-orange-100 flex items-center justify-center shrink-0 shadow-2xs">
+                <div className="w-9 h-9 rounded-xl bg-white/90 dark:bg-orange-900/60 border border-orange-100 dark:border-orange-400/25 flex items-center justify-center shrink-0 shadow-2xs">
                   <img src="/icons/clay/icon-catalog-bummi-3d.webp" alt="Tất cả món" className="w-6 h-6 object-contain" />
                 </div>
                 <div>
-                  <div className="font-extrabold text-xs text-slate-900">
+                  <div className="font-extrabold text-xs text-slate-900 dark:text-white">
                     Tất Cả Món Ngon
                   </div>
-                  <div className="text-[10px] text-slate-600">Bộ lọc chi tiết, sắp xếp giá &amp; tìm kiếm món</div>
+                  <div className="text-[10px] text-slate-600 dark:text-slate-300">Bộ lọc chi tiết, sắp xếp giá &amp; tìm kiếm món</div>
                 </div>
               </div>
-              <ChevronRight className="w-4 h-4 text-orange-600 shrink-0" />
+              <ChevronRight className="w-4 h-4 text-orange-600 dark:text-orange-400 shrink-0" />
             </div>
 
             {/* Mục 2: Danh Mục Món Ăn */}
@@ -431,10 +431,10 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                       setIsCategorySheetOpen(false);
                       handleSelectCategory(cat.id);
                     }}
-                    className="p-2.5 rounded-xl bg-slate-50 hover:bg-orange-50 border border-slate-100 flex items-center gap-2 cursor-pointer active:scale-95 transition-all"
+                    className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/5 hover:bg-orange-50 dark:hover:bg-orange-900/35 border border-slate-100 dark:border-white/10 flex items-center gap-2 cursor-pointer active:scale-95 transition-all"
                   >
                     <img src="/icons/clay/icon-catalog-bummi-3d.webp" alt={cat.name} className="w-5 h-5 object-contain shrink-0" />
-                    <span className="text-xs font-semibold text-slate-800 truncate">{cat.name}</span>
+                    <span className="text-xs font-semibold text-slate-800 dark:text-slate-100 truncate">{cat.name}</span>
                   </div>
                 ))}
               </div>
@@ -453,14 +453,14 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                       onOpenPopup('custom-design');
                     }
                   }}
-                  className="p-2.5 rounded-xl bg-slate-50 hover:bg-orange-50 border border-slate-100 flex items-center justify-between cursor-pointer active:scale-95 transition-all"
+                  className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/5 hover:bg-orange-50 dark:hover:bg-orange-900/35 border border-slate-100 dark:border-white/10 flex items-center justify-between cursor-pointer active:scale-95 transition-all"
                 >
                   <div className="flex items-center gap-2">
-                    <span className="w-7 h-7 rounded-lg bg-orange-50 flex items-center justify-center shrink-0">
+                    <span className="w-7 h-7 rounded-lg bg-orange-50 dark:bg-orange-950/60 flex items-center justify-center shrink-0">
                       <img src="/icons/clay/icon-award-3d.webp" alt="Combo tiệc" className="w-5 h-5 object-contain" />
                     </span>
                     <div>
-                      <div className="text-xs font-bold text-slate-800">
+                      <div className="text-xs font-bold text-slate-800 dark:text-slate-100">
                         {featureFlags.canUseCart ? 'Đặt Combo Tiệc / Nhóm Bạn' : 'Tư Vấn Combo Tiệc / Nhóm Bạn'}
                       </div>
                       <div className="text-[10px] text-slate-400">
@@ -468,7 +468,7 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                       </div>
                     </div>
                   </div>
-                  <span className="text-[10px] font-bold text-orange-600 shrink-0">
+                  <span className="text-[10px] font-bold text-orange-600 dark:text-orange-400 shrink-0">
                     {featureFlags.canUseCart ? 'Lên món →' : 'Nhắn Zalo →'}
                   </span>
                 </div>
@@ -575,15 +575,15 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                 setIsUtilityMenuOpen(false);
                 if (onOpenPopup) onOpenPopup('care');
               }}
-              className="p-3 rounded-2xl bg-white hover:bg-emerald-50/80 border border-slate-200/80 flex items-center justify-between cursor-pointer active:scale-95 transition-all shadow-2xs"
+              className="p-3 rounded-2xl bg-white dark:bg-white/5 hover:bg-orange-50/80 dark:hover:bg-orange-900/35 border border-slate-200/80 dark:border-white/10 flex items-center justify-between cursor-pointer active:scale-95 transition-all shadow-2xs"
             >
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-amber-50 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/60 flex items-center justify-center shrink-0">
                   <img src="/icons/clay/icon-book-open-3d.webp" alt="Cẩm nang" className="w-6 h-6 object-contain" />
                 </div>
                 <div>
-                  <div className="font-bold text-xs text-slate-900">Cẩm Nang &amp; Bí Quyết Ăn Ngon</div>
-                  <div className="text-[10px] text-slate-500">Bí quyết thưởng thức món ngon &amp; câu chuyện ẩm thực</div>
+                  <div className="font-bold text-xs text-slate-900 dark:text-white">Cẩm Nang &amp; Bí Quyết Ăn Ngon</div>
+                  <div className="text-[10px] text-slate-500 dark:text-slate-400">Bí quyết thưởng thức món ngon &amp; câu chuyện ẩm thực</div>
                 </div>
               </div>
               <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
@@ -596,17 +596,17 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                 setCurrentView('contact');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="p-3 rounded-2xl bg-white hover:bg-emerald-50/80 border border-slate-200/80 flex items-center justify-between cursor-pointer active:scale-95 transition-all shadow-2xs"
+              className="p-3 rounded-2xl bg-white dark:bg-white/5 hover:bg-orange-50/80 dark:hover:bg-orange-900/35 border border-slate-200/80 dark:border-white/10 flex items-center justify-between cursor-pointer active:scale-95 transition-all shadow-2xs"
             >
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-rose-50 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-950/60 flex items-center justify-center shrink-0">
                   <img src="/icons/clay/icon-contact-3d.webp" alt="Liên hệ" className="w-6 h-6 object-contain" />
                 </div>
                 <div>
-                  <div className="font-bold text-xs text-slate-900">
+                  <div className="font-bold text-xs text-slate-900 dark:text-white">
                     {featureFlags.canUseCart ? 'Thông Tin Liên Hệ & Tiệm' : 'Thông Tin Liên Hệ'}
                   </div>
-                  <div className="text-[10px] text-slate-500">Hotline: {settings.hotline || '0973.973.161'} • Mở cửa {settings.openingHours || '08:00 - 23:00'}</div>
+                  <div className="text-[10px] text-slate-500 dark:text-slate-400">Hotline: {settings.hotline || '0973.973.161'} • Mở cửa {settings.openingHours || '08:00 - 23:00'}</div>
                 </div>
               </div>
               <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
@@ -619,15 +619,15 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                 setIsUtilityMenuOpen(false);
                 handleOrderLookupClick();
               }}
-              className="p-3 rounded-2xl bg-white hover:bg-emerald-50/80 border border-slate-200/80 flex items-center justify-between cursor-pointer active:scale-95 transition-all shadow-2xs"
+              className="p-3 rounded-2xl bg-white dark:bg-white/5 hover:bg-orange-50/80 dark:hover:bg-orange-900/35 border border-slate-200/80 dark:border-white/10 flex items-center justify-between cursor-pointer active:scale-95 transition-all shadow-2xs"
             >
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-sky-50 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-sky-50 dark:bg-sky-950/60 flex items-center justify-center shrink-0">
                   <img src="/icons/clay/icon-orders-3d.webp" alt="Tra cứu đơn" className="w-6 h-6 object-contain" />
                 </div>
                 <div>
-                  <div className="font-bold text-xs text-slate-900">Tra Cứu Tình Trạng Đơn Hàng</div>
-                  <div className="text-[10px] text-slate-500">Xem tiến độ nấu món &amp; đối soát cọc VietQR</div>
+                  <div className="font-bold text-xs text-slate-900 dark:text-white">Tra Cứu Tình Trạng Đơn Hàng</div>
+                  <div className="text-[10px] text-slate-500 dark:text-slate-400">Xem tiến độ nấu món &amp; đối soát cọc VietQR</div>
                 </div>
               </div>
               <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
@@ -640,15 +640,15 @@ export const MobileBottomDock: React.FC<MobileBottomDockProps> = ({
                 setIsUtilityMenuOpen(false);
                 if (onOpenPopup) onOpenPopup('app-download');
               }}
-              className="p-3 rounded-2xl bg-orange-50/90 border border-orange-200 flex items-center justify-between cursor-pointer active:scale-95 transition-all"
+              className="p-3 rounded-2xl bg-orange-50/90 dark:bg-orange-950/60 border border-orange-200 dark:border-orange-400/25 flex items-center justify-between cursor-pointer active:scale-95 transition-all"
             >
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-orange-50 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-orange-50 dark:bg-orange-900/60 flex items-center justify-center shrink-0">
                   <img src="/icons/2d-clean/icon-smartphone-2d.webp" alt="Tải App APK" className="w-6 h-6 object-contain" />
                 </div>
                 <div>
-                  <span className="font-bold text-xs text-orange-950 block">Tải App APK Android</span>
-                  <div className="text-[10px] text-slate-600">File cài đặt chính thức cho điện thoại</div>
+                  <span className="font-bold text-xs text-orange-950 dark:text-orange-200 block">Tải App APK Android</span>
+                  <div className="text-[10px] text-slate-600 dark:text-slate-300">File cài đặt chính thức cho điện thoại</div>
                 </div>
               </div>
               <img src="/icons/2d-clean/icon-download-2d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />

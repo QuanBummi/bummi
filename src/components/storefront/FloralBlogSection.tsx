@@ -31,14 +31,14 @@ export const FloralBlogSection: React.FC<FloralBlogSectionProps> = ({
   return (
     <>
       <section className="container">
-        <div className="glass-panel p-4 sm:p-6 md:p-8 bg-gradient-to-br from-amber-50/70 via-white/85 to-orange-50/60 rounded-[28px] sm:rounded-[34px] border border-orange-100/85 space-y-4">
+        <div className="glass-panel p-4 sm:p-6 md:p-8 bg-gradient-to-br from-amber-50/70 via-white/85 to-orange-50/60 dark:from-[#1f1a15]/90 dark:via-[#1a1714]/85 dark:to-[#14120f]/90 rounded-[28px] sm:rounded-[34px] border border-orange-100/85 dark:border-orange-400/20 space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-base sm:text-xl font-bold text-slate-900 flex items-center gap-2.5">
+            <h3 className="text-base sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
               <img src="/icons/clay/icon-book-open-3d.webp" alt="Cẩm nang" className="w-7 h-7 sm:w-8 sm:h-8 object-contain shrink-0" />
               <span>Cẩm Nang Món Ngon &amp; Ẩm Thực Giới Trẻ</span>
             </h3>
-            <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
+            <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Bí quyết chọn cấp độ mỳ cay, mỳ trộn chuẩn vị và thưởng thức lẩu mini tại gia
             </p>
           </div>
@@ -53,7 +53,7 @@ export const FloralBlogSection: React.FC<FloralBlogSectionProps> = ({
           {heroArticle && (
             <div
               onClick={() => setSelectedArticle(heroArticle)}
-              className="glass-card rounded-[24px] overflow-hidden border border-orange-200/90 shadow-sm active:scale-98 transition-all cursor-pointer bg-white/95"
+              className="glass-card rounded-[24px] overflow-hidden border border-orange-200/90 dark:border-white/15 shadow-sm active:scale-98 transition-all cursor-pointer bg-white/95 dark:bg-[#25201b]/90"
             >
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100">
                 <img
@@ -92,9 +92,9 @@ export const FloralBlogSection: React.FC<FloralBlogSectionProps> = ({
               <div
                 key={art.id}
                 onClick={() => setSelectedArticle(art)}
-                className="glass-card p-2 rounded-2xl border border-slate-200/80 bg-white/90 active:scale-95 transition-all cursor-pointer flex flex-col justify-between space-y-1.5"
+                className="glass-card p-2 rounded-2xl border border-slate-200/80 dark:border-white/15 bg-white/90 dark:bg-[#25201b]/90 active:scale-95 transition-all cursor-pointer flex flex-col justify-between space-y-1.5"
               >
-                <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100">
+                <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100 dark:bg-[#14120f]">
                   <img
                     src={art.imageUrl}
                     alt={art.title}
@@ -106,7 +106,7 @@ export const FloralBlogSection: React.FC<FloralBlogSectionProps> = ({
                   </div>
                 </div>
                 <div className="space-y-1">
-                  <h5 className="font-bold text-[11.5px] text-slate-800 line-clamp-2 leading-tight">
+                  <h5 className="font-bold text-[11.5px] text-slate-800 dark:text-white line-clamp-2 leading-tight">
                     {art.title}
                   </h5>
                   <div className="flex items-center text-[9.5px] text-slate-400 gap-1">
@@ -127,9 +127,9 @@ export const FloralBlogSection: React.FC<FloralBlogSectionProps> = ({
             <div
               key={art.id}
               onClick={() => setSelectedArticle(art)}
-              className="glass-card rounded-[24px] overflow-hidden bg-white/95 border border-orange-100/80 cursor-pointer group hover:shadow-xl transition-all flex flex-col justify-between"
+              className="glass-card rounded-[24px] overflow-hidden bg-white/95 dark:bg-[#25201b]/90 border border-orange-100/80 dark:border-white/15 cursor-pointer group hover:shadow-xl transition-all flex flex-col justify-between"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-[#14120f]">
                 <img
                   src={art.imageUrl}
                   alt={art.title}
@@ -148,15 +148,15 @@ export const FloralBlogSection: React.FC<FloralBlogSectionProps> = ({
                     <span>{art.readTime}</span>
                     <span>• {art.publishedAt}</span>
                   </div>
-                  <h4 className="font-bold text-sm text-slate-900 group-hover:text-orange-700 transition-colors leading-snug">
+                  <h4 className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-orange-700 dark:group-hover:text-orange-300 transition-colors leading-snug">
                     {art.title}
                   </h4>
-                  <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-slate-500 dark:text-slate-300 line-clamp-2 leading-relaxed">
                     {art.summary}
                   </p>
                 </div>
 
-                <div className="pt-2 border-t border-slate-100 flex items-center text-xs font-semibold text-orange-700 gap-1 group-hover:translate-x-1 transition-transform">
+                <div className="pt-2 border-t border-slate-100 dark:border-white/10 flex items-center text-xs font-semibold text-orange-700 dark:text-orange-300 gap-1 group-hover:translate-x-1 transition-transform">
                   <span>Đọc tiếp</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </div>

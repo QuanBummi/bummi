@@ -116,14 +116,14 @@ export const ProductDetailModal: React.FC = () => {
         {/* Fixed Header with Title & Close button */}
         <div className="glass-modal-header relative flex items-center justify-center text-center">
           <div className="flex items-center justify-center gap-2 mx-auto">
-            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-900 border border-orange-200">
+            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-orange-100 dark:bg-orange-950/70 text-orange-900 dark:text-orange-200 border border-orange-200 dark:border-orange-400/25">
               {featureFlags.canUseCart ? 'Chi Tiết Món Ăn & Đặt Nóng' : 'Chi Tiết Món Ăn Bummi'}
             </span>
-            <span className="text-xs text-slate-500 font-medium hidden sm:inline">Bummi</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium hidden sm:inline">Bummi</span>
           </div>
           <button
             onClick={() => setSelectedProduct(null)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+            className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
             title="Đóng chi tiết"
           >
             <X className="w-5 h-5" />
@@ -135,7 +135,7 @@ export const ProductDetailModal: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Left: Real Food Photography & Guarantee */}
           <div>
-            <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-slate-100 shadow-md">
+            <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-slate-100 dark:bg-[#1e1915] shadow-md">
               {!imageError && selectedProduct.imageUrl ? (
                 <img
                   src={selectedProduct.imageUrl}
@@ -144,10 +144,10 @@ export const ProductDetailModal: React.FC = () => {
                   onError={() => setImageError(true)}
                 />
               ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-amber-50/90 via-orange-50/50 to-yellow-50/70 text-orange-900 p-4 text-center select-none">
+                <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-amber-50/90 via-orange-50/50 to-yellow-50/70 dark:from-[#211c17] dark:via-[#26201a] dark:to-[#2c251d] text-orange-900 dark:text-orange-200 p-4 text-center select-none">
                   <img src="/icons/clay/icon-catalog-bummi-3d.webp" alt="Bummi" className="w-14 h-14 object-contain mb-2 drop-shadow-sm" />
-                  <span className="text-sm font-bold text-slate-800">Bummi</span>
-                  <span className="text-xs text-orange-700 font-medium mt-0.5">Món Ăn Vặt Chế Biến Nóng Hổi</span>
+                  <span className="text-sm font-bold text-slate-800 dark:text-slate-100">Bummi</span>
+                  <span className="text-xs text-orange-700 dark:text-orange-300 font-medium mt-0.5">Món Ăn Vặt Chế Biến Nóng Hổi</span>
                 </div>
               )}
 
@@ -159,7 +159,7 @@ export const ProductDetailModal: React.FC = () => {
               )}
             </div>
 
-            <div className="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200/60 space-y-2 text-xs text-slate-600">
+            <div className="mt-4 p-3.5 rounded-xl bg-slate-50 dark:bg-[#241f1a] border border-slate-200/60 dark:border-orange-400/20 space-y-2 text-xs text-slate-600 dark:text-slate-300">
               <div className="flex items-center gap-2">
                 <img src="/icons/clay/icon-delivery-moto-3d.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
                 <span>
