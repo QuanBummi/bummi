@@ -34,7 +34,7 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
       : heroConfig.ctaSecondaryText;
   return (
     <section className="container pt-4 sm:pt-6">
-      <div className="glass-panel px-4 pt-3.5 pb-6 sm:px-10 sm:pt-4 sm:pb-10 relative overflow-hidden bg-gradient-to-br from-white/95 via-sky-50/40 to-lime-50/30 dark:from-[#0c1d1a]/95 dark:via-[#112420]/90 dark:to-[#171a13]/92 backdrop-blur-2xl rounded-[32px] sm:rounded-[40px] border border-sky-100/80 dark:border-orange-400/20 shadow-[0_20px_50px_-15px_rgba(14,165,233,0.12),inset_0_1.5px_2px_rgba(255,255,255,1),inset_0_0_24px_rgba(163,230,53,0.06)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.12)] text-center transition-all duration-300">
+      <div className="glass-panel px-4 pt-3.5 pb-6 sm:px-10 sm:pt-4 sm:pb-10 relative overflow-hidden bg-white/88 dark:bg-[#171614]/90 backdrop-blur-2xl rounded-[32px] sm:rounded-[40px] border border-white/95 dark:border-orange-400/18 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.08),inset_0_1.5px_2px_rgba(255,255,255,1)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.12)] text-center transition-all duration-300">
         {/* 1. ARTISTIC CORNER GRAPHICS - 2 LINH VẬT ĐẦU TRANG */}
         <FloralCornerTopLeft className="absolute top-1 left-1 sm:top-2 sm:left-2 w-16 h-16 sm:w-24 sm:h-24 lg:w-32 lg:h-32 z-0 opacity-95 transition-transform duration-500 hover:scale-110 pointer-events-none" />
         <FloralCornerTopRight className="absolute top-1 right-1 sm:top-2 sm:right-2 w-16 h-16 sm:w-24 sm:h-24 lg:w-32 lg:h-32 z-0 opacity-95 transition-transform duration-500 hover:scale-110 pointer-events-none" />
@@ -110,7 +110,7 @@ export const HeroBannerSection: React.FC<HeroBannerSectionProps> = ({
         </div>
 
         {/* Subtle background ambient graphic decoration */}
-        <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-[550px] h-[320px] rounded-full bg-gradient-to-tr from-sky-300/18 via-amber-200/15 to-transparent blur-3xl pointer-events-none" />
+        <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-[550px] h-[320px] rounded-full bg-gradient-to-tr from-orange-200/10 to-transparent dark:from-orange-500/6 blur-3xl pointer-events-none" />
       </div>
     </section>
   );

@@ -975,49 +975,49 @@ html.dark {
   --text-muted: #94a3b8;
   --text-light: #64748b;
 
-  --glass-bg: rgba(9, 22, 20, 0.74);
-  --glass-bg-subtle: rgba(12, 27, 24, 0.58);
-  --glass-bg-card: rgba(12, 27, 24, 0.78);
-  --glass-bg-hover: rgba(16, 36, 32, 0.90);
-  --glass-bg-modal: rgba(10, 22, 20, 0.92);
+  --glass-bg: rgba(24, 23, 21, 0.78);
+  --glass-bg-subtle: rgba(28, 26, 23, 0.62);
+  --glass-bg-card: rgba(26, 24, 22, 0.80);
+  --glass-bg-hover: rgba(34, 31, 28, 0.92);
+  --glass-bg-modal: rgba(20, 19, 17, 0.94);
 
   --glass-border: rgba(255, 255, 255, 0.14);
   --glass-border-subtle: rgba(255, 255, 255, 0.10);
 
-  --glass-shadow: 0 14px 38px -8px rgba(0, 0, 0, 0.48), 0 4px 14px -2px rgba(249, 115, 22, 0.10), inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
-  --glass-shadow-lg: 0 25px 60px -15px rgba(0, 0, 0, 0.58), 0 10px 25px -5px rgba(234, 88, 12, 0.14), inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
-  --glass-shadow-hover: 0 22px 48px -10px rgba(0, 0, 0, 0.60), 0 8px 20px -4px rgba(249, 115, 22, 0.24), inset 0 1px 0 0 rgba(255, 255, 255, 0.20);
+  --glass-shadow: 0 14px 38px -8px rgba(0, 0, 0, 0.50), 0 4px 14px -2px rgba(249, 115, 22, 0.06), inset 0 1px 0 0 rgba(255, 255, 255, 0.13);
+  --glass-shadow-lg: 0 25px 60px -15px rgba(0, 0, 0, 0.60), 0 10px 25px -5px rgba(234, 88, 12, 0.08), inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+  --glass-shadow-hover: 0 22px 48px -10px rgba(0, 0, 0, 0.62), 0 8px 20px -4px rgba(249, 115, 22, 0.18), inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
 }
 
 html.dark .glass-nav-luminous {
-  background: rgba(9, 22, 20, 0.68);
+  background: rgba(20, 19, 17, 0.72);
   border-color: rgba(255, 255, 255, 0.14);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
     inset 0 -1px 0 0 rgba(255, 255, 255, 0.05),
     0 12px 36px -6px rgba(0, 0, 0, 0.48);
 }
 
 html.dark .glass-footer-luminous {
-  background: rgba(8, 20, 18, 0.80);
+  background: rgba(18, 17, 15, 0.82);
   border-top-color: rgba(255, 255, 255, 0.14);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14), 0 -12px 40px -8px rgba(0, 0, 0, 0.42);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 -12px 40px -8px rgba(0, 0, 0, 0.42);
 }
 
 html.dark .glass-nav {
-  background: rgba(10, 24, 21, 0.82);
+  background: rgba(22, 21, 19, 0.84);
   border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.16), 0 14px 36px -8px rgba(0, 0, 0, 0.5);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14), 0 14px 36px -8px rgba(0, 0, 0, 0.5);
 }
 
 html.dark .glass-btn-base {
-  background: linear-gradient(180deg, rgba(22, 42, 38, 0.90) 0%, rgba(12, 27, 24, 0.78) 100%);
+  background: linear-gradient(180deg, rgba(34, 32, 29, 0.90) 0%, rgba(22, 21, 19, 0.78) 100%);
   border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.16), 0 4px 14px 0 rgba(0, 0, 0, 0.28);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14), 0 4px 14px 0 rgba(0, 0, 0, 0.28);
   color: #e2e8f0;
 }
 html.dark .glass-btn-base:hover {
-  background: linear-gradient(180deg, rgba(26, 54, 48, 0.96) 0%, rgba(15, 34, 30, 0.88) 100%);
+  background: linear-gradient(180deg, rgba(44, 40, 36, 0.96) 0%, rgba(28, 26, 23, 0.88) 100%);
   border-color: rgba(251, 146, 60, 0.45);
   color: #fdba74;
 }
@@ -1132,22 +1132,22 @@ html.dark .glass-footer-luminous {
    Skips elements with explicit dark:* utilities or inside .keep-light-surface.
    ========================================================================== */
 html.dark :is([class*="bg-white"]):not([class*="dark:bg-"]):not(.keep-light-surface):not(.btn-primary):not(.btn-buy-now):not(.active-category-pill):not(.btn-view-all-flowers) {
-  background-color: rgba(13, 29, 26, 0.80);
+  background-color: rgba(24, 23, 21, 0.82);
 }
 html.dark :is([class*="bg-slate-50"], [class*="bg-slate-100"], [class*="bg-gray-50"], [class*="bg-gray-100"]):not([class*="dark:bg-"]):not(.keep-light-surface) {
-  background-color: rgba(18, 38, 34, 0.78);
+  background-color: rgba(30, 28, 25, 0.78);
 }
 html.dark :is([class*="from-white"], [class*="from-emerald-50"], [class*="from-amber-50"], [class*="from-rose-50"], [class*="from-purple-50"], [class*="from-sky-50"], [class*="from-teal-50"], [class*="from-orange-50"]):not([class*="dark:from-"]) {
-  --tw-gradient-from: rgba(12, 28, 25, 0.92) var(--tw-gradient-from-position);
+  --tw-gradient-from: rgba(24, 23, 21, 0.92) var(--tw-gradient-from-position);
 }
 html.dark :is([class*="via-white"], [class*="via-emerald-50"], [class*="via-sky-50"], [class*="via-slate-50"], [class*="via-rose-50"], [class*="via-amber-50"]):not([class*="dark:via-"]) {
-  --tw-gradient-via: rgba(14, 34, 30, 0.82) var(--tw-gradient-via-position);
+  --tw-gradient-via: rgba(28, 26, 23, 0.82) var(--tw-gradient-via-position);
 }
 html.dark :is([class*="to-white"], [class*="to-rose-50"], [class*="to-teal-50"], [class*="to-lime-50"], [class*="to-amber-50"], [class*="to-orange-50"], [class*="to-emerald-50"], [class*="to-pink-50"]):not([class*="dark:to-"]) {
-  --tw-gradient-to: rgba(10, 24, 22, 0.86) var(--tw-gradient-to-position);
+  --tw-gradient-to: rgba(20, 19, 17, 0.86) var(--tw-gradient-to-position);
 }
 html.dark :is([class*="bg-rose-50"], [class*="bg-amber-50"], [class*="bg-sky-50"], [class*="bg-orange-50"], [class*="bg-purple-50"], [class*="bg-indigo-50"], [class*="bg-teal-50"], [class*="bg-lime-50"], [class*="bg-pink-50"], [class*="bg-emerald-50"]):not([class*="dark:bg-"]):not(.keep-light-surface):not(.btn-primary) {
-  background-color: rgba(20, 38, 36, 0.74);
+  background-color: rgba(34, 31, 28, 0.74);
 }
 html.dark :is(.text-slate-900, .text-slate-800, .text-gray-900, .text-gray-800):not([class*="dark:text-"]):not(.keep-light-surface *) {
   color: #f1f5f9;
