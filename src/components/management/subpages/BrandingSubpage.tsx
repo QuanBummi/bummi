@@ -175,47 +175,76 @@ export const BrandingSubpage: React.FC<BrandingSubpageProps> = ({
   const { settings, updateSettings } = useStore();
 
   const [draft, setDraft] = useState<BrandingData>(() => {
-    const saved = localStorage.getItem('vv_anvat_branding_config');
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        return {
-          brandName: parsed.brandName || settings?.name || 'Bummi',
-          tagline: parsed.tagline || settings?.tagline || settings?.slogan || 'Món Ngon Giới Trẻ • Mỳ Cay & Lẩu Mini Ship Nóng',
-          logoHorizontalUrl: parsed.logoHorizontalUrl || parsed.logoUrl || settings?.logoHorizontalUrl || '/bummi-logo.svg',
-          logoVerticalUrl: parsed.logoVerticalUrl || settings?.logoVerticalUrl || '/bummi-logo.svg',
-          faviconUrl: parsed.faviconUrl || parsed.miniLogoUrl || settings?.faviconUrl || '/bummi-icon.svg',
-          floralCornerTopImage: parsed.floralCornerTopImage || settings?.floralCornerTopImage || '',
-          floralCornerTopLeftImage: parsed.floralCornerTopLeftImage || settings?.floralCornerTopLeftImage || '',
-          floralCornerTopRightImage: parsed.floralCornerTopRightImage || settings?.floralCornerTopRightImage || '',
-          floralCornerTopRightFlip: parsed.floralCornerTopRightFlip !== undefined ? parsed.floralCornerTopRightFlip : false,
-          primaryColor: parsed.primaryColor || settings?.primaryColor || '#ea580c',
-          secondaryColor: parsed.secondaryColor || settings?.secondaryColor || '#f59e0b',
-          bgColor: parsed.bgColor || '#fff7ed',
-          navGlassColor: parsed.navGlassColor || 'rgba(255, 255, 255, 0.94)',
-          fontFamily: parsed.fontFamily || settings?.fontFamily || 'Plus Jakarta Sans',
-          customFontUrl: parsed.customFontUrl,
-          customFontName: parsed.customFontName
-        };
-      } catch {}
-    }
+    let parsed: any = {};
+    try {
+      const saved = localStorage.getItem('vv_anvat_branding_config');
+      if (saved) parsed = JSON.parse(saved) || {};
+    } catch {}
     return {
-      brandName: settings?.name || 'Bummi',
-      tagline: settings?.tagline || settings?.slogan || 'Món Ngon Giới Trẻ • Mỳ Cay & Lẩu Mini Ship Nóng',
-      logoHorizontalUrl: settings?.logoHorizontalUrl || '/bummi-logo.svg',
-      logoVerticalUrl: settings?.logoVerticalUrl || '/bummi-logo.svg',
-      faviconUrl: settings?.faviconUrl || '/bummi-icon.svg',
-      floralCornerTopImage: settings?.floralCornerTopImage || '',
-      floralCornerTopLeftImage: settings?.floralCornerTopLeftImage || '',
-      floralCornerTopRightImage: settings?.floralCornerTopRightImage || '',
-      floralCornerTopRightFlip: false,
-      primaryColor: settings?.primaryColor || '#ea580c',
-      secondaryColor: settings?.secondaryColor || '#f59e0b',
-      bgColor: '#fff7ed',
-      navGlassColor: 'rgba(255, 255, 255, 0.94)',
-      fontFamily: settings?.fontFamily || 'Plus Jakarta Sans'
+      brandName: settings?.name || parsed.brandName || 'Bummi',
+      tagline: settings?.tagline || settings?.slogan || parsed.tagline || 'Món Ngon Giới Trẻ • Mỳ Cay & Lẩu Mini Ship Nóng',
+      logoHorizontalUrl: settings?.logoHorizontalUrl || parsed.logoHorizontalUrl || parsed.logoUrl || '/bummi-logo.svg',
+      logoVerticalUrl: settings?.logoVerticalUrl || parsed.logoVerticalUrl || '/bummi-logo.svg',
+      faviconUrl: settings?.faviconUrl || parsed.faviconUrl || parsed.miniLogoUrl || '/bummi-icon.svg',
+      floralCornerTopImage: settings?.floralCornerTopImage ?? parsed.floralCornerTopImage ?? '',
+      floralCornerTopLeftImage: settings?.floralCornerTopLeftImage ?? parsed.floralCornerTopLeftImage ?? '',
+      floralCornerTopRightImage: settings?.floralCornerTopRightImage ?? parsed.floralCornerTopRightImage ?? '',
+      floralCornerTopRightFlip:
+        settings?.floralCornerTopRightFlip !== undefined
+          ? settings.floralCornerTopRightFlip
+          : parsed.floralCornerTopRightFlip !== undefined
+          ? parsed.floralCornerTopRightFlip
+          : false,
+      primaryColor: settings?.primaryColor || parsed.primaryColor || '#ea580c',
+      secondaryColor: settings?.secondaryColor || parsed.secondaryColor || '#f59e0b',
+      bgColor: parsed.bgColor || '#fff7ed',
+      navGlassColor: parsed.navGlassColor || 'rgba(255, 255, 255, 0.94)',
+      fontFamily: settings?.fontFamily || parsed.fontFamily || 'Plus Jakarta Sans',
+      customFontUrl: parsed.customFontUrl,
+      customFontName: parsed.customFontName
     };
   });
+
+  // Đồng bộ form Admin ngay khi cấu hình quán mới tải về từ Neon
+  const syncedSignature = [
+    settings?.name,
+    settings?.tagline,
+    settings?.logoHorizontalUrl,
+    settings?.logoVerticalUrl,
+    settings?.faviconUrl,
+    settings?.floralCornerTopImage,
+    settings?.floralCornerTopLeftImage,
+    settings?.floralCornerTopRightImage,
+    settings?.floralCornerTopRightFlip,
+    settings?.primaryColor,
+    settings?.secondaryColor,
+    settings?.fontFamily
+  ].join('|');
+
+  React.useEffect(() => {
+    setDraft((prev) => {
+      const next: BrandingData = {
+        ...prev,
+        brandName: settings?.name || prev.brandName,
+        tagline: settings?.tagline || settings?.slogan || prev.tagline,
+        logoHorizontalUrl: settings?.logoHorizontalUrl || prev.logoHorizontalUrl,
+        logoVerticalUrl: settings?.logoVerticalUrl || prev.logoVerticalUrl,
+        faviconUrl: settings?.faviconUrl || prev.faviconUrl,
+        floralCornerTopImage: settings?.floralCornerTopImage ?? prev.floralCornerTopImage,
+        floralCornerTopLeftImage: settings?.floralCornerTopLeftImage ?? prev.floralCornerTopLeftImage,
+        floralCornerTopRightImage: settings?.floralCornerTopRightImage ?? prev.floralCornerTopRightImage,
+        floralCornerTopRightFlip:
+          settings?.floralCornerTopRightFlip !== undefined ? settings.floralCornerTopRightFlip : prev.floralCornerTopRightFlip,
+        primaryColor: settings?.primaryColor || prev.primaryColor,
+        secondaryColor: settings?.secondaryColor || prev.secondaryColor,
+        fontFamily: settings?.fontFamily || prev.fontFamily
+      };
+      try {
+        localStorage.setItem('vv_anvat_branding_config', JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  }, [syncedSignature]);
 
   const [saving, setSaving] = useState(false);
   const [activeFloralTab, setActiveFloralTab] = useState<'both' | 'left' | 'right'>('both');

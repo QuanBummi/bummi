@@ -31,7 +31,7 @@ export const FloralBlogSection: React.FC<FloralBlogSectionProps> = ({
   return (
     <>
       <section className="container">
-        <div className="glass-panel p-4 sm:p-6 md:p-8 bg-gradient-to-br from-amber-50/70 via-white/85 to-orange-50/60 dark:from-[#1f1a15]/90 dark:via-[#1a1714]/85 dark:to-[#14120f]/90 rounded-[28px] sm:rounded-[34px] border border-orange-100/85 dark:border-orange-400/20 space-y-4">
+        <div className="glass-panel p-4 sm:p-6 md:p-8 bg-gradient-to-br from-amber-50/70 via-white/85 to-orange-50/60 dark:from-[#161b22]/65 dark:via-[#1a2029]/60 dark:to-[#13181f]/70 rounded-[28px] sm:rounded-[34px] border border-orange-100/85 dark:border-white/15 dark:shadow-[0_22px_55px_-15px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.20)] space-y-4">
         <div className="flex items-center justify-between">
           <div>
             <h3 className="text-base sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
@@ -53,7 +53,7 @@ export const FloralBlogSection: React.FC<FloralBlogSectionProps> = ({
           {heroArticle && (
             <div
               onClick={() => setSelectedArticle(heroArticle)}
-              className="glass-card rounded-[24px] overflow-hidden border border-orange-200/90 dark:border-white/15 shadow-sm active:scale-98 transition-all cursor-pointer bg-white/95 dark:bg-[#25201b]/90"
+              className="glass-card rounded-[24px] overflow-hidden border border-orange-200/90 dark:border-white/15 shadow-sm active:scale-98 transition-all cursor-pointer bg-white/95 dark:bg-[#262e38]/80"
             >
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100">
                 <img
@@ -92,9 +92,9 @@ export const FloralBlogSection: React.FC<FloralBlogSectionProps> = ({
               <div
                 key={art.id}
                 onClick={() => setSelectedArticle(art)}
-                className="glass-card p-2 rounded-2xl border border-slate-200/80 dark:border-white/15 bg-white/90 dark:bg-[#25201b]/90 active:scale-95 transition-all cursor-pointer flex flex-col justify-between space-y-1.5"
+                className="glass-card p-2 rounded-2xl border border-slate-200/80 dark:border-white/15 bg-white/90 dark:bg-[#262e38]/80 active:scale-95 transition-all cursor-pointer flex flex-col justify-between space-y-1.5"
               >
-                <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100 dark:bg-[#14120f]">
+                <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100 dark:bg-[#161b22]">
                   <img
                     src={art.imageUrl}
                     alt={art.title}
@@ -127,9 +127,9 @@ export const FloralBlogSection: React.FC<FloralBlogSectionProps> = ({
             <div
               key={art.id}
               onClick={() => setSelectedArticle(art)}
-              className="glass-card rounded-[24px] overflow-hidden bg-white/95 dark:bg-[#25201b]/90 border border-orange-100/80 dark:border-white/15 cursor-pointer group hover:shadow-xl transition-all flex flex-col justify-between"
+              className="glass-card rounded-[24px] overflow-hidden bg-white/95 dark:bg-[#262e38]/80 border border-orange-100/80 dark:border-white/15 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_10px_28px_rgba(0,0,0,0.42)] cursor-pointer group hover:shadow-xl transition-all flex flex-col justify-between"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-[#14120f]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-[#161b22]">
                 <img
                   src={art.imageUrl}
                   alt={art.title}

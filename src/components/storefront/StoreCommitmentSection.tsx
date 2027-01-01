@@ -7,7 +7,7 @@ export const StoreCommitmentSection: React.FC = () => {
 
   return (
     <section className="container">
-      <div className="glass-panel p-8 bg-gradient-to-r from-amber-50/70 via-white/80 to-orange-50/70 dark:from-[#1f1a15]/90 dark:via-[#1a1714]/85 dark:to-[#14120f]/90 rounded-[32px] border border-white/80 dark:border-orange-400/20">
+      <div className="glass-panel p-8 bg-gradient-to-r from-amber-50/70 via-white/80 to-orange-50/70 dark:from-[#161b22]/65 dark:via-[#1a2029]/60 dark:to-[#13181f]/70 rounded-[32px] border border-white/80 dark:border-white/15 dark:shadow-[0_22px_55px_-15px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.20)]">
         <div className="text-center max-w-xl mx-auto mb-8">
           <h3 className="text-lg font-bold text-slate-900 dark:text-white">
             {isCatalogue ? 'Cam Kết Chất Lượng Tại Bummi' : 'Quy Trình Phục Vụ Tại Bummi'}
@@ -18,7 +18,7 @@ export const StoreCommitmentSection: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 text-xs">
-          <div className="p-3 sm:p-4 rounded-2xl bg-white/90 dark:bg-[#25201b]/90 border border-slate-200/60 dark:border-white/15 shadow-2xs space-y-1.5 flex flex-col justify-between">
+          <div className="p-3 sm:p-4 rounded-2xl bg-white/90 dark:bg-[#262e38]/80 border border-slate-200/60 dark:border-white/15 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] shadow-2xs space-y-1.5 flex flex-col justify-between">
             <div className="space-y-1.5">
               <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-100 dark:bg-orange-900/60 text-amber-900 dark:text-amber-200 font-bold flex items-center justify-center text-xs sm:text-sm shadow-xs">
                 1
@@ -30,7 +30,7 @@ export const StoreCommitmentSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-3 sm:p-4 rounded-2xl bg-white/90 dark:bg-[#25201b]/90 border border-slate-200/60 dark:border-white/15 shadow-2xs space-y-1.5 flex flex-col justify-between">
+          <div className="p-3 sm:p-4 rounded-2xl bg-white/90 dark:bg-[#262e38]/80 border border-slate-200/60 dark:border-white/15 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] shadow-2xs space-y-1.5 flex flex-col justify-between">
             <div className="space-y-1.5">
               <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-100 dark:bg-orange-900/60 text-amber-900 dark:text-amber-200 font-bold flex items-center justify-center text-xs sm:text-sm shadow-xs">
                 2
@@ -46,7 +46,7 @@ export const StoreCommitmentSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-3 sm:p-4 rounded-2xl bg-white/90 dark:bg-[#25201b]/90 border border-slate-200/60 dark:border-white/15 shadow-2xs space-y-1.5 flex flex-col justify-between">
+          <div className="p-3 sm:p-4 rounded-2xl bg-white/90 dark:bg-[#262e38]/80 border border-slate-200/60 dark:border-white/15 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] shadow-2xs space-y-1.5 flex flex-col justify-between">
             <div className="space-y-1.5">
               <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-100 dark:bg-orange-900/60 text-amber-900 dark:text-amber-200 font-bold flex items-center justify-center text-xs sm:text-sm shadow-xs">
                 3
@@ -62,7 +62,7 @@ export const StoreCommitmentSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-3 sm:p-4 rounded-2xl bg-white/90 dark:bg-[#25201b]/90 border border-slate-200/60 dark:border-white/15 shadow-2xs space-y-1.5 flex flex-col justify-between">
+          <div className="p-3 sm:p-4 rounded-2xl bg-white/90 dark:bg-[#262e38]/80 border border-slate-200/60 dark:border-white/15 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] shadow-2xs space-y-1.5 flex flex-col justify-between">
             <div className="space-y-1.5">
               <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-100 dark:bg-orange-900/60 text-amber-900 dark:text-amber-200 font-bold flex items-center justify-center text-xs sm:text-sm shadow-xs">
                 4
